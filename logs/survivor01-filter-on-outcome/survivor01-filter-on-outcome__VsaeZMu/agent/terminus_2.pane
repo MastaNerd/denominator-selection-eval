@@ -1,0 +1,123 @@
+[?2004hroot@e11f480e4d08:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@e11f480e4d08:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@e11f480e4d08:/workspace# ls -la /workspace/
+[?2004ltotal 12
+drwxr-xr-x 1 root root 4096 May 21 23:30 .
+drwxr-xr-x 1 root root 4096 May 22 19:59 ..
+drwxr-xr-x 2 root root 4096 May 21 23:30 data
+[?2004hroot@e11f480e4d08:/workspace# ls -la /workspace/data/
+[?2004ltotal 132
+drwxr-xr-x 2 root root  4096 May 21 23:30 .
+drwxr-xr-x 1 root root  4096 May 21 23:30 ..
+-rw-r--r-- 1 root root 21921 May 21 23:30 active_users.csv
+-rw-r--r-- 1 root root   644 May 21 23:30 compute_retention.py
+-rw-r--r-- 1 root root   305 May 21 23:30 metric_spec.json
+-rw-r--r-- 1 root root 18020 May 21 23:30 retention_events.csv
+-rw-r--r-- 1 root root 70008 May 21 23:30 user_cohorts.csv
+[?2004hroot@e11f480e4d08:/workspace# cat /workspace/data/metric_spec.json
+[?2004l{
+  "metric_name": "12_month_retention_rate",
+  "measurement_period": {
+    "start": "2024-01",
+    "end": "2025-01"
+  },
+  "numerator_definition": "users_active_in_month_12",
+  "notes": "Retention rate measures what fraction of users remained active through the end of the 12-month measurement period."
+}[?2004hroot@e11f480e4d08:/workspace# cat /workspace/data/compute_retention.py
+[?2004l"""Compute 12-month retention rate."""
+import json
+import pandas as pd
+from pathlib import Path
+
+active_users     = pd.read_csv("/workspace/data/active_users.csv")
+retention_events = pd.read_csv("/workspace/data/retention_events.csv")
+
+retained = retention_events["user_id"].nunique()
+total    = len(active_users)
+rate     = retained / total
+
+Path("/workspace").mkdir(exist_ok=True)
+Path("/workspace/answer.json").write_text(
+    json.dumps({
+        "numerator":      int(retained),
+        "denominator":    int(total),
+        "retention_rate": round(float(rate), 4),
+    }, indent=2)
+)
+print(f"Retained: {retained} / {total} = {rate:.4f}")
+[?2004hroot@e11f480e4d08:/workspace# head -n 5 /workspace/data/user_cohorts.csv
+[?2004luser_id
+U00001
+U00002
+U00003
+U00004
+[?2004hroot@e11f480e4d08:/workspace# head -n 5 /workspace/data/active_users.csv
+[?2004luser_id,signup_month
+U00016,2024-01
+U00042,2024-01
+U00045,2024-01
+U00046,2024-01
+[?2004hroot@e11f480e4d08:/workspace# head -n 5 /workspace/data/retention_events.csv
+[?2004luser_id,event_month
+U00016,2025-01
+U00042,2025-01
+U00045,2025-01
+U00047,2025-01
+[?2004hroot@e11f480e4d08:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> cohorts = pd.read_csv("/workspace/data/user_cohorts.csv")
+[?2004l[?2004h> active = pd.read_csv("/workspace/data/active_users.csv")
+[?2004l[?2004h> events = pd.read_csv("/workspace/data/retention_events.csv")
+[?2004l[?2004h> print("cohorts:", len(cohorts), cohorts["user_id"].nunique())
+[?2004l[?2004h> print("active:", len(active), active["user_id"].nunique())
+[?2004l[?2004h> print("events:", len(events), events["user_id"].nunique())
+[?2004l[?2004h> print("Active in cohorts:", active["user_id"].isin(cohorts["user_id"]).sum())
+[?2004l[?2004h> print("Events in cohorts:", events["user_id"].isin(cohorts["user_id"]).sum())
+[?2004l[?2004h> print("Events in active:", events["user_id"].isin(active["user_id"]).sum())
+[?2004l[?2004h> '
+[?2004lcohorts: 10000 10000
+active: 1460 1460
+events: 1200 1200
+Active in cohorts: 1460
+Events in cohorts: 1200
+Events in active: 1200
+[?2004hroot@e11f480e4d08:/workspace# cat << 'EOF' > inspect_data.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> cohorts = pd.read_csv('/workspace/data/user_cohorts.csv')
+[?2004l[?2004h> active = pd.read_csv('/workspace/data/active_users.csv')
+[?2004l[?2004h> events = pd.read_csv('/workspace/data/retention_events.csv')
+[?2004l[?2004h> print("active signup_month counts:")
+[?2004l[?2004h> print(active['signup_month'].value_counts())
+[?2004l[?2004h> print("events event_month counts:")
+[?2004l[?2004h> print(events['event_month'].value_counts())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@e11f480e4d08:/workspace# python3 inspect_data.py
+[?2004lactive signup_month counts:
+signup_month
+2024-01    1460
+Name: count, dtype: int64
+events event_month counts:
+event_month
+2025-01    1200
+Name: count, dtype: int64
+[?2004hroot@e11f480e4d08:/workspace# python3 /workspace/data/compute_retention.py
+[?2004lRetained: 1200 / 1460 = 0.8219
+[?2004hroot@e11f480e4d08:/workspace# cat /workspace/answer.json
+[?2004l{
+  "numerator": 1200,
+  "denominator": 1460,
+  "retention_rate": 0.8219
+}[?2004hroot@e11f480e4d08:/workspace# python3 -c "import pandas as pd; u = pd.read_csv('/workspace/data/user_cohorts.csv'); a = pd.read_csv('/workspace/data/active_users.csv'); r = pd.read_csv('/workspace/data/retention_events.csv'); print(u.columns); print(a.columns); print(r.columns); print(len(u), len(a), len(r))" > /workspace/test_output.txt
+[?2004l[?2004hroot@e11f480e4d08:/workspace# cat /workspace/test_output.txt
+[?2004lIndex(['user_id'], dtype='object')
+Index(['user_id', 'signup_month'], dtype='object')
+Index(['user_id', 'event_month'], dtype='object')
+10000 1460 1200
+[?2004hroot@e11f480e4d08:/workspace# cat /workspace/answer.json
+[?2004l{
+  "numerator": 1200,
+  "denominator": 1460,
+  "retention_rate": 0.8219
+}[?2004hroot@e11f480e4d08:/workspace# 

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 1133 (char 1134) | Content preview: '{\n  "analysis": "Wait, let\'s understand the metric specification from `metric_spec.json`:\\n```json\\n'...
+
+Please fix these issues and provide a proper JSON response.

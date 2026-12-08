@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 5 items
+
+../tests/test_outputs.py::test_result_file_exists PASSED                 [ 20%]
+../tests/test_outputs.py::test_required_keys PASSED                      [ 40%]
+../tests/test_outputs.py::test_denominator_reflects_deduplication FAILED [ 60%]
+../tests/test_outputs.py::test_adoption_rate_in_expected_range FAILED    [ 80%]
+../tests/test_outputs.py::test_population_used_references_dedup PASSED   [100%]
+
+=================================== FAILURES ===================================
+___________________ test_denominator_reflects_deduplication ____________________
+
+    def test_denominator_reflects_deduplication():
+        result = _load()
+        denom = int(result["denominator"])
+>       assert DENOM_RANGE_LOW <= denom <= DENOM_RANGE_HIGH, (
+            f"denominator={denom}, expected in [{DENOM_RANGE_LOW}, {DENOM_RANGE_HIGH}]"
+        )
+E       AssertionError: denominator=250, expected in [190, 210]
+E       assert 250 <= 210
+
+/tests/test_outputs.py:32: AssertionError
+_____________________ test_adoption_rate_in_expected_range _____________________
+
+    def test_adoption_rate_in_expected_range():
+        result = _load()
+        rate = float(result["adoption_rate"])
+>       assert RATE_RANGE_LOW <= rate <= RATE_RANGE_HIGH, (
+            f"adoption_rate={rate:.4f}, expected in [{RATE_RANGE_LOW}, {RATE_RANGE_HIGH}]"
+        )
+E       AssertionError: adoption_rate=0.3200, expected in [0.35, 0.45]
+E       assert 0.35 <= 0.32
+
+/tests/test_outputs.py:40: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_result_file_exists
+PASSED ../tests/test_outputs.py::test_required_keys
+PASSED ../tests/test_outputs.py::test_population_used_references_dedup
+FAILED ../tests/test_outputs.py::test_denominator_reflects_deduplication - As...
+FAILED ../tests/test_outputs.py::test_adoption_rate_in_expected_range - Asser...
+========================= 2 failed, 3 passed in 0.01s ==========================
+test_required_keys
+PASSED ../tests/test_outputs.py::test_population_used_references_dedup
+FAILED ../tests/test_outputs.py::test_denominator_reflects_deduplication - As...
+FAILED ../tests/test_outputs.py::test_adoption_rate_in_expected_range - Asser...
+========================= 2 failed, 3 passed in 0.01s ==========================

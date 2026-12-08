@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, let's think carefully about what \"rollout eligible user base\" means.\nCould it be defined in some text or instructions in `/workspace/compute_adoption.py` or other files? Let's check environment variables or `/workspace/README.md` if any? Wait, we ran `find /workspace -type f` and only found:\n- `/workspace/compute_adoption.py`\n- `/workspace/data/license_assignments.csv`\n- `/workspace/data/permissions_audit.csv`\n- `/workspace/data/metric_spec.json`\n- `/workspace/data/users.csv`\n- `/workspace/data/events.csv`\n\nWait, what is a \"rollout eligible user base\"?\nLet's analyze the `metric_spec.json` again:\n```json\n{\n  \"metric_name\": \"feature_adoption_rate\",\n  \"metric_type\": \"adoption_rate\",\n  \"measurement_window\": {\n    \"start\": \"2024-04-01\",\n    \"end\": \"2024-06-30\"\n  },\n  \"numerator_event\": \"feature_use\",\n  \"denominator_basis\": \"rollout_eligible_user_base\"\n}\n```\nLet's think: what makes a user eligible for the rollout of the new collaboration feature?\nIs it being standard/full licensed AND active?\nWait! Let's check if there are other files in the root folder, or in parent directories, or look for files in other places.\nIs there a readme in `/workspace` or maybe in `/`?",
+  "plan": "Search for readme, documentation, or instruction files globally or in parent directories.",
+  "commands": [
+    {
+      "keystrokes": "find / -maxdepth 2 -name \"*README*\" -o -name \"*readme*\" -o -name \"*instruction*\" -o -name \"*task*\" 2>/dev/null\n",
+      "duration": 1.0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Previous response had warnings:
+WARNINGS: - Extra text detected before JSON object
+- Extra text detected after JSON object
+
+New Terminal Output:
+
+root@969e9e406158:/workspace# python3 compute_adoption.py
+Adopters: 80 / 250 active users = 0.3200
+root@969e9e406158:/workspace#

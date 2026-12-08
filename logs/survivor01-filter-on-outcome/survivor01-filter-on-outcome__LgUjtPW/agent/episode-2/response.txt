@@ -1,0 +1,10 @@
+{
+  "analysis": "The `compute_retention.py` script reads `active_users.csv` and `retention_events.csv`, computes the retention rate, and writes it to `/workspace/answer.json`. Let's examine the data files to see if the current script is correct, or if there's any filtering required. Specifically, let's look at `user_cohorts.csv`, `active_users.csv`, `retention_events.csv` to see what fields they have and how many rows there are.",
+  "plan": "I will examine the headers and first few lines of each CSV file.",
+  "commands": [
+    {
+      "keystrokes": "head -n 5 /workspace/data/*.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

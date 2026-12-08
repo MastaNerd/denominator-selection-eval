@@ -1,0 +1,50 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# head -n 10 /workspace/data/exposures.csv
+user_id,variant,exposure_start,exposure_end
+C0001,control,2024-01-01,2024-01-30
+C0002,control,2024-01-01,2024-01-30
+C0003,control,2024-01-01,2024-01-30
+C0004,control,2024-01-01,2024-01-30
+C0005,control,2024-01-01,2024-01-30
+C0006,control,2024-01-01,2024-01-30
+C0007,control,2024-01-01,2024-01-30
+C0008,control,2024-01-01,2024-01-30
+C0009,control,2024-01-01,2024-01-30
+root@3a9b605abe37:/workspace# head -n 10 /workspace/data/events.csv
+user_id,event_time,event_type
+T0002,2024-01-14 09:00:00,engagement_action
+C0237,2024-01-02 12:00:00,engagement_action
+C0228,2024-01-15 00:00:00,engagement_action
+C0244,2024-01-22 03:00:00,engagement_action
+T0072,2024-01-06 10:00:00,engagement_action
+T0050,2024-01-16 12:00:00,engagement_action
+T0191,2024-01-26 14:00:00,engagement_action
+C0109,2024-01-21 10:00:00,engagement_action
+T0033,2024-01-20 09:00:00,engagement_action
+root@3a9b605abe37:/workspace# python3 -c "import pandas as pd; exp=pd.read_csv('/workspace/data/exposures.csv'); ev=pd.read_csv('/workspace/data/events.csv'); p
+rint(exp.info()); print(ev.info())"
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 600 entries, 0 to 599
+Data columns (total 4 columns):
+ #   Column          Non-Null Count  Dtype
+---  ------          --------------  -----
+ 0   user_id         600 non-null    object
+ 1   variant         600 non-null    object
+ 2   exposure_start  600 non-null    object
+ 3   exposure_end    600 non-null    object
+dtypes: object(4)
+memory usage: 18.9+ KB
+None
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 14873 entries, 0 to 14872
+Data columns (total 3 columns):
+ #   Column      Non-Null Count  Dtype
+---  ------      --------------  -----
+ 0   user_id     14873 non-null  object
+ 1   event_time  14873 non-null  object
+ 2   event_type  14873 non-null  object
+dtypes: object(3)
+memory usage: 348.7+ KB
+None
+root@3a9b605abe37:/workspace#

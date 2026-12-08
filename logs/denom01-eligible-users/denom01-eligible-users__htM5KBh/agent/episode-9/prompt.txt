@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+>
+> l_p = l.merge(p, on="user_id", how="outer")
+> print(l_p.groupby(["account_status", "entitlement_level", l_p["record_ts"].isna()]).size())
+> '
+account_status  entitlement_level  record_ts
+active          full               False        106
+                                   True           1
+                standard           False        244
+                                   True           9
+suspended       full               True          13
+                standard           True          27
+dtype: int64
+root@40c6df502b32:/workspace#

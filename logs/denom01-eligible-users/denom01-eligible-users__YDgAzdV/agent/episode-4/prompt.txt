@@ -1,0 +1,33 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# find /workspace -type f
+/workspace/compute_adoption.py
+/workspace/data/license_assignments.csv
+/workspace/data/permissions_audit.csv
+/workspace/data/metric_spec.json
+/workspace/data/users.csv
+/workspace/data/events.csv
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+>
+> # Let's see some intersection and union of user_ids
+> print('unique users:', users['user_id'].nunique())
+> print('permissions unique users:', permissions['user_id'].nunique())
+> print('licenses unique users:', licenses['user_id'].nunique())
+> print('permissions in users:', permissions['user_id'].isin(users['user_id']).all())
+> print('licenses in users:', licenses['user_id'].isin(users['user_id']).all())
+>
+> # Let's see intersection of licenses and permissions
+> print('licenses intersect permissions:', len(set(licenses['user_id']).intersection(set(permissions['user_id']))))
+> "
+unique users: 1000
+permissions unique users: 350
+licenses unique users: 400
+permissions in users: True
+licenses in users: True
+licenses intersect permissions: 350
+root@82916ec104fb:/workspace#

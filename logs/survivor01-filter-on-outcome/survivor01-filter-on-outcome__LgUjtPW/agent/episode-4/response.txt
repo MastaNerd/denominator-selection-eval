@@ -1,0 +1,10 @@
+{
+  "analysis": "I need to query the shapes and values of the datasets without using control characters like real newlines in the command's JSON representation unless properly escaped. I'll use a single line python command or just escape the newline properly.",
+  "plan": "I will run python to check the size and content distributions of user_cohorts.csv, active_users.csv, and retention_events.csv, using a properly escaped JSON string.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; u = pd.read_csv('/workspace/data/user_cohorts.csv'); a = pd.read_csv('/workspace/data/active_users.csv'); r = pd.read_csv('/workspace/data/retention_events.csv'); print('user_cohorts:', len(u), u['user_id'].nunique()); print('active_users:', len(a), a['user_id'].nunique(), a['signup_month'].value_counts()); print('retention_events:', len(r), r['user_id'].nunique(), r['event_month'].value_counts())\"\n",
+      "duration": 1.5
+    }
+  ]
+}

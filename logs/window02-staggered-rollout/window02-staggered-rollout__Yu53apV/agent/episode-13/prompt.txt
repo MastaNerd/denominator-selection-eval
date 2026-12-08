@@ -1,0 +1,26 @@
+New Terminal Output:
+
+root@26d8f9462a3b:/workspace# python3 -c "
+> import json
+> import pandas as pd
+>
+> exposures = pd.read_csv('/workspace/data/exposures.csv')
+> events    = pd.read_csv('/workspace/data/events.csv')
+>
+> # Map user to variant efficiently
+> variant_map = dict(zip(exposures['user_id'], exposures['variant']))
+> events['variant'] = events['user_id'].map(variant_map)
+>
+> # Group events by variant
+> counts  = events.groupby('variant').size()
+> n_users = exposures.groupby('variant')['user_id'].count()
+>
+> ctrl_rate = float(counts.get('control',   0) / n_users.get('control',   1))
+> trt_rate  = float(counts.get('treatment', 0) / n_users.get('treatment', 1))
+>
+> print('control_rate:', ctrl_rate)
+> print('treatment_rate:', trt_rate)
+> "
+control_rate: 30.188
+treatment_rate: 20.25
+root@26d8f9462a3b:/workspace#

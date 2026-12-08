@@ -1,0 +1,18 @@
+New Terminal Output:
+
+}root@26d8f9462a3b:/workspace# python3 -c "
+> import pandas as pd
+> exposures = pd.read_csv('/workspace/data/exposures.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+> # Find unique users
+> print('Total unique users in exposures:', exposures['user_id'].nunique())
+> print('Total unique users in events:', events['user_id'].nunique())
+> # Are there users in exposures with zero events?
+> users_with_events = set(events['user_id'])
+> users_in_exposures = set(exposures['user_id'])
+> print('Users in exposures not in events:', len(users_in_exposures - users_with_events))
+> "
+Total unique users in exposures: 550
+Total unique users in events: 550
+Users in exposures not in events: 0
+root@26d8f9462a3b:/workspace#

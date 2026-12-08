@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# python3 -c '
+> import pandas as pd
+> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+> act = pd.read_csv("/workspace/data/activation_events.csv")
+> print("Cohorts range:", coh["user_id"].min(), coh["user_id"].max())
+> print("Reg range:", reg["user_id"].min(), reg["user_id"].max())
+> print("Act range:", act["user_id"].min(), act["user_id"].max())
+> '
+Cohorts range: U00001 U09000
+Reg range: U00011 U08987
+Act range: U00014 U08987
+root@a85f4bd1a2e8:/workspace#

@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@ad037e407e94:/workspace# git status
+bash: git: command not found
+root@ad037e407e94:/workspace# git log --oneline
+bash: git: command not found
+root@ad037e407e94:/workspace#

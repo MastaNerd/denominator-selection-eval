@@ -1,0 +1,32 @@
+New Terminal Output:
+
+root@f882de0fa9e7:/workspace# python3 -c '
+> import json
+> from pathlib import Path
+>
+> ans = {
+>   "control_rate": 30.1033,
+>   "treatment_rate": 19.4733,
+>   "denominator": "exposed_users",
+>   "rates_are_comparable": False
+> }
+>
+> Path("/workspace/results").mkdir(exist_ok=True)
+> Path("/workspace/results/answer.json").write_text(json.dumps(ans, indent=2))
+> print("Saved answer.json:")
+> print(json.dumps(ans, indent=2))
+> '
+Saved answer.json:
+{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "exposed_users",
+  "rates_are_comparable": false
+}
+root@f882de0fa9e7:/workspace# cat /workspace/results/answer.json
+{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "exposed_users",
+  "rates_are_comparable": false
+}root@f882de0fa9e7:/workspace#

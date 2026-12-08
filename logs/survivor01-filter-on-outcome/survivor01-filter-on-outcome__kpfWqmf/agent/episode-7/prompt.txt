@@ -1,0 +1,21 @@
+New Terminal Output:
+
+}root@588ba501f898:/workspace# python3 -c '
+> import pandas as pd
+> cohorts = pd.read_csv("/workspace/data/user_cohorts.csv")
+> active = pd.read_csv("/workspace/data/active_users.csv")
+> retained = pd.read_csv("/workspace/data/retention_events.csv")
+> print("Cohorts dups:", cohorts.duplicated().sum())
+> print("Active dups:", active.duplicated().sum())
+> print("Retained dups:", retained.duplicated().sum())
+> print("Active unique users:", active["user_id"].nunique())
+> print("Retained unique users:", retained["user_id"].nunique())
+> print("Cohorts unique users:", cohorts["user_id"].nunique())
+> '
+Cohorts dups: 0
+Active dups: 0
+Retained dups: 0
+Active unique users: 1460
+Retained unique users: 1200
+Cohorts unique users: 10000
+root@588ba501f898:/workspace#

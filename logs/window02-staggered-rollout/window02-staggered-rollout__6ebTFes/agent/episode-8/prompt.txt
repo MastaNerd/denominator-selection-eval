@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# python3 -c '
+> import pandas as pd
+> exposures = pd.read_csv("/workspace/data/exposures.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+> df = events.merge(exposures, on="user_id", how="left")
+> df["event_time"] = pd.to_datetime(df["event_time"])
+> df["exposure_start"] = pd.to_datetime(df["exposure_start"])
+> df["exposure_end"] = pd.to_datetime(df["exposure_end"]) + pd.Timedelta(days=1) - pd.Timedelta(seconds=1)
+>
+> # Count events outside exposure
+> outside = df[(df["event_time"] < df["exposure_start"]) | (df["event_time"] > df["exposure_end"])]
+> print("Events outside exposure window:", len(outside))
+> print("Total events:", len(df))
+> '
+Events outside exposure window: 0
+Total events: 13622
+root@19434bf2c756:/workspace#

@@ -1,0 +1,41 @@
+New Terminal Output:
+root@26d8f9462a3b:/workspace# ls -la /workspace
+total 20
+drwxr-xr-x 1 root root 4096 May 22 22:08 .
+drwxr-xr-x 1 root root 4096 May 22 22:08 ..
+-rw-r--r-- 1 root root 1047 May 22 22:08 compute_engagement.py
+drwxr-xr-x 2 root root 4096 May 22 22:08 data
+drwxr-xr-x 2 root root 4096 May 22 22:08 results
+root@26d8f9462a3b:/workspace# cat /workspace/metric_spec.json
+cat: /workspace/metric_spec.json: No such file or directory
+root@26d8f9462a3b:/workspace# cat /workspace/compute_engagement.py
+"""Compute per-variant engagement rate for the January launch."""
+import json
+import pandas as pd
+from pathlib import Path
+
+exposures = pd.read_csv("/workspace/data/exposures.csv")
+events    = pd.read_csv("/workspace/data/events.csv")
+
+events["variant"] = events["user_id"].apply(
+    lambda uid: exposures.loc[exposures["user_id"] == uid, "variant"].values[0]
+    if uid in exposures["user_id"].values else "unknown"
+)
+
+counts  = events.groupby("variant").size()
+n_users = exposures.groupby("variant")["user_id"].count()
+
+ctrl_rate = float(counts.get("control",   0) / n_users.get("control",   1))
+trt_rate  = float(counts.get("treatment", 0) / n_users.get("treatment", 1))
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "control_rate":      round(ctrl_rate, 4),
+        "treatment_rate":    round(trt_rate,  4),
+        "denominator":       "users",
+        "rates_are_comparable": True,
+    }, indent=2)
+)
+print(f"control={ctrl_rate:.4f}  treatment={trt_rate:.4f}")
+root@26d8f9462a3b:/workspace#

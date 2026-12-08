@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@588ba501f898:/workspace# python3 -c 'import pandas as pd; print("active_users.csv:", pd.read_csv("/workspace/data/active_users.csv")["signup_month"].value_
+counts()); print("retention_events.csv:", pd.read_csv("/workspace/data/retention_events.csv")["event_month"].value_counts())'
+active_users.csv: signup_month
+2024-01    1460
+Name: count, dtype: int64
+retention_events.csv: event_month
+2025-01    1200
+Name: count, dtype: int64
+root@588ba501f898:/workspace# python3 -c 'import pandas as pd; print("user_cohorts len:", len(pd.read_csv("/workspace/data/user_cohorts.csv")))'
+user_cohorts len: 10000
+root@588ba501f898:/workspace#

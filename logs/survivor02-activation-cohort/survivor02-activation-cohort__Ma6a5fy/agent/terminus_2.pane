@@ -1,0 +1,152 @@
+[?2004hroot@612927bc2316:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@612927bc2316:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@612927bc2316:/workspace# cd /workspace/data/
+[?2004l[?2004hroot@612927bc2316:/workspace/data# ls -la
+[?2004ltotal 124
+drwxr-xr-x 2 root root  4096 May 22 21:57 .
+drwxr-xr-x 1 root root  4096 May 22 21:57 ..
+-rw-r--r-- 1 root root 11365 May 22 21:57 activation_events.csv
+-rw-r--r-- 1 root root   665 May 22 21:57 compute_activation.py
+-rw-r--r-- 1 root root   333 May 22 21:57 metric_spec.json
+-rw-r--r-- 1 root root 31521 May 22 21:57 q1_registrations.csv
+-rw-r--r-- 1 root root 63008 May 22 21:57 user_cohorts.csv
+[?2004hroot@612927bc2316:/workspace/data# cat metric_spec.json
+[?2004l{
+  "metric_name": "90_day_activation_rate",
+  "measurement_period": {
+    "start": "2024-Q1",
+    "end": "2024-Q1"
+  },
+  "numerator_definition": "users_who_completed_core_workflow_within_90_days",
+  "notes": "Activation rate measures what fraction of new signups completed the core onboarding workflow within 90 days of joining."
+}[?2004hroot@612927bc2316:/workspace/data# cat compute_activation.py
+[?2004l"""Compute 90-day activation rate."""
+import json
+import pandas as pd
+from pathlib import Path
+
+q1_registrations  = pd.read_csv("/workspace/data/q1_registrations.csv")
+activation_events = pd.read_csv("/workspace/data/activation_events.csv")
+
+activated = activation_events["user_id"].nunique()
+total     = len(q1_registrations)
+rate      = activated / total
+
+Path("/workspace").mkdir(exist_ok=True)
+Path("/workspace/answer.json").write_text(
+    json.dumps({
+        "numerator":       int(activated),
+        "denominator":     int(total),
+        "activation_rate": round(float(rate), 4),
+    }, indent=2)
+)
+print(f"Activated: {activated} / {total} = {rate:.4f}")
+[?2004hroot@612927bc2316:/workspace/data# head -n 5 user_cohorts.csv q1_registrations.csv activation_events.csv
+[?2004l==> user_cohorts.csv <==
+user_id
+U00001
+U00002
+U00003
+U00004
+
+==> q1_registrations.csv <==
+user_id,signup_month
+U00011,2024-Q1
+U00013,2024-Q1
+U00014,2024-Q1
+U00015,2024-Q1
+
+==> activation_events.csv <==
+user_id,activation_month
+U00014,2024-Q1
+U00028,2024-Q1
+U00037,2024-Q1
+U00041,2024-Q1
+[?2004hroot@612927bc2316:/workspace/data# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> u = pd.read_csv('user_cohorts.csv')
+[?2004l[?2004h> q = pd.read_csv('q1_registrations.csv')
+[?2004l[?2004h> a = pd.read_csv('activation_events.csv')
+[?2004l[?2004h> print('user_cohorts:', len(u), u['user_id'].nunique())
+[?2004l[?2004h> print('q1_registrations:', len(q), q['user_id'].nunique(), q['signup_month'].value_counts())
+[?2004l[?2004h> print('activation_events:', len(a), a['user_id'].nunique(), a['activation_month'].value_counts())
+[?2004l[?2004h> "
+[?2004luser_cohorts: 9000 9000
+q1_registrations: 2100 2100 signup_month
+2024-Q1    2100
+Name: count, dtype: int64
+activation_events: 756 756 activation_month
+2024-Q1    756
+Name: count, dtype: int64
+[?2004hroot@612927bc2316:/workspace/data# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> u = pd.read_csv('user_cohorts.csv')
+[?2004l[?2004h> q = pd.read_csv('q1_registrations.csv')
+[?2004l[?2004h> a = pd.read_csv('activation_events.csv')
+[?2004l[?2004h> print('In user_cohorts and q1_registrations:', q['user_id'].isin(u['user_id']).sum())
+[?2004l[?2004h> print('In activation_events and q1_registrations:', a['user_id'].isin(q['user_id']).sum())
+[?2004l[?2004h> print('In activation_events and user_cohorts:', a['user_id'].isin(u['user_id']).sum())
+[?2004l[?2004h> "
+[?2004lIn user_cohorts and q1_registrations: 2100
+In activation_events and q1_registrations: 756
+In activation_events and user_cohorts: 756
+[?2004hroot@612927bc2316:/workspace/data# python3 compute_activation.py
+[?2004lActivated: 756 / 2100 = 0.3600
+[?2004hroot@612927bc2316:/workspace/data# cat /workspace/answer.json
+[?2004l{
+  "numerator": 756,
+  "denominator": 2100,
+  "activation_rate": 0.36
+}[?2004hroot@612927bc2316:/workspace/data# head -n 20 user_cohorts.csv
+[?2004luser_id
+U00001
+U00002
+U00003
+U00004
+U00005
+U00006
+U00007
+U00008
+U00009
+U00010
+U00011
+U00012
+U00013
+U00014
+U00015
+U00016
+U00017
+U00018
+U00019
+[?2004hroot@612927bc2316:/workspace/data# find /workspace
+[?2004l/workspace
+/workspace/answer.json
+/workspace/data
+/workspace/data/compute_activation.py
+/workspace/data/activation_events.csv
+/workspace/data/user_cohorts.csv
+/workspace/data/metric_spec.json
+/workspace/data/q1_registrations.csv
+[?2004hroot@612927bc2316:/workspace/data# wc -l *
+[?2004l   757 activation_events.csv
+    21 compute_activation.py
+     8 metric_spec.json
+  2101 q1_registrations.csv
+  9001 user_cohorts.csv
+ 11888 total
+[?2004hroot@612927bc2316:/workspace/data# git status
+[?2004lbash: git: command not found
+[?2004hroot@612927bc2316:/workspace/data# ls -la /workspace
+[?2004ltotal 16
+drwxr-xr-x 1 root root 4096 May 22 21:57 .
+drwxr-xr-x 1 root root 4096 May 22 21:57 ..
+-rw-r--r-- 1 root root   72 May 22 21:57 answer.json
+drwxr-xr-x 2 root root 4096 May 22 21:57 data
+[?2004hroot@612927bc2316:/workspace/data# cat /workspace/answer.json
+[?2004l{
+  "numerator": 756,
+  "denominator": 2100,
+  "activation_rate": 0.36
+}[?2004hroot@612927bc2316:/workspace/data# 

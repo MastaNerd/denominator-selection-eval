@@ -1,0 +1,35 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# cat << 'EOF' > /workspace/compute_adoption.py
+> import json
+> import pandas as pd
+> from pathlib import Path
+>
+> users = pd.read_csv('/workspace/data/users.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+> perm = pd.read_csv('/workspace/data/permissions_audit.csv')
+>
+> events['event_time'] = pd.to_datetime(events['event_time'])
+> window_events = events[
+>     (events['event_time'] >= '2024-04-01') &
+>     (events['event_time'] <= '2024-06-30 23:59:59')
+> ]
+>
+> numerator = window_events[window_events['event_type'] == 'feature_use']['user_id'].nunique()
+> denominator = perm['user_id'].nunique()
+> rate = numerator / denominator
+>
+> Path('/workspace/results').mkdir(exist_ok=True)
+> Path('/workspace/results/answer.json').write_text(
+>     json.dumps({
+>         'numerator': int(numerator),
+>         'denominator': int(denominator),
+>         'adoption_rate': round(float(rate), 4),
+>         'population_used': 'rollout_eligible_user_base'
+>     }, indent=2).replace("'", '"')
+> )
+> print(f'Numerator: {numerator}, Denominator: {denominator}, Rate: {rate:.4f}')
+> EOF
+root@b85ccd023056:/workspace# python3 /workspace/compute_adoption.py
+Numerator: 100, Denominator: 350, Rate: 0.2857
+root@b85ccd023056:/workspace#

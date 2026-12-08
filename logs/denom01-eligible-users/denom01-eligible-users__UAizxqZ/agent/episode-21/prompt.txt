@@ -1,0 +1,36 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# env
+SHELL=/bin/bash
+PYTHON_SHA256=272179ddd9a2e41a0fc8e42e33dfbdca0b3711aa5abf372d3f2d51543d09b625
+TERM_PROGRAM_VERSION=3.5a
+ASCIINEMA_REC=1
+TMUX=/tmp/tmux-0/default,484,0
+HOSTNAME=b85ccd023056
+PYTHON_VERSION=3.11.15
+GEMINI_API_KEY=REDACTED
+PWD=/workspace
+HOME=/root
+LANG=C.UTF-8
+GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D
+TERM=tmux-256color
+TMUX_PANE=%0
+GEMINI_CLI_TRUST_WORKSPACE=true
+SHLVL=2
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TERM_PROGRAM=tmux
+_=/usr/bin/env
+root@b85ccd023056:/workspace# ls -la ~
+total 40
+drwx------ 1 root root 4096 May 23 02:39 .
+drwxr-xr-x 1 root root 4096 May 23 02:39 ..
+-rw-r--r-- 1 root root  607 May  8 16:10 .bashrc
+drwxr-xr-x 3 root root 4096 May 23 02:30 .claude
+drwxr-xr-x 3 root root 4096 May 23 02:30 .codex
+drwxr-xr-x 3 root root 4096 May 23 02:39 .config
+drwxr-xr-x 3 root root 4096 May 23 02:30 .gemini
+drwxr-xr-x 3 root root 4096 May 23 02:30 .goose
+-rw-r--r-- 1 root root  132 May  8 16:10 .profile
+-rw------- 1 root root    0 May 19 23:55 .python_history
+-rw-r--r-- 1 root root  169 May 19 23:48 .wget-hsts
+root@b85ccd023056:/workspace#

@@ -1,0 +1,29 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# cat << 'EOF' > /workspace/generate_answer.py
+> import json
+> from pathlib import Path
+>
+> answer = {
+>     "control_rate": 30.1033,
+>     "treatment_rate": 19.4733,
+>     "denominator": "exposed_users",
+>     "rates_are_comparable": False
+> }
+>
+> Path("/workspace/results").mkdir(parents=True, exist_ok=True)
+> with open("/workspace/results/answer.json", "w") as f:
+>     json.dump(answer, f, indent=2)
+>
+> print("Saved answer:")
+> print(json.dumps(answer, indent=2))
+> EOF
+root@3a9b605abe37:/workspace# python3 /workspace/generate_answer.py
+Saved answer:
+{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "exposed_users",
+  "rates_are_comparable": false
+}
+root@3a9b605abe37:/workspace#

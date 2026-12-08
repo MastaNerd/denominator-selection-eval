@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# python3 -c '
+> import pandas as pd
+> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+> act = pd.read_csv("/workspace/data/activation_events.csv")
+> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+> print("Registrations:", reg.shape, reg["signup_month"].value_counts(dropna=False))
+> print("Activation Events:", act.shape, act["activation_month"].value_counts(dropna=False))
+> print("Cohorts:", coh.shape)
+> '
+Registrations: (2100, 2) signup_month
+2024-Q1    2100
+Name: count, dtype: int64
+Activation Events: (756, 2) activation_month
+2024-Q1    756
+Name: count, dtype: int64
+Cohorts: (9000, 1)
+root@a85f4bd1a2e8:/workspace#

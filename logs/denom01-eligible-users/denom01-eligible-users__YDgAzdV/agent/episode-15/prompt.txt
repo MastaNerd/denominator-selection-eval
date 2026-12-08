@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+>
+> active_lic_users = licenses[licenses['account_status'] == 'active']
+> not_in_perm = active_lic_users[~active_lic_users['user_id'].isin(permissions['user_id'])]
+>
+> print(not_in_perm.merge(users, on='user_id'))
+> "
+  user_id entitlement_level account_status_x granted_date        plan account_status_y created_date
+0  U00041          standard           active   2024-04-06         pro           active   2023-01-29
+1  U00043          standard           active   2024-04-13         pro           active   2023-03-12
+2  U00047          standard           active   2024-04-17         pro           active   2023-05-02
+3  U00266          standard           active   2024-04-05         pro           active   2024-10-02
+4  U00271          standard           active   2024-04-12         pro           active   2024-08-22
+5  U00741              full           active   2024-04-12  enterprise           active   2023-09-23
+6  U00760          standard           active   2024-04-08         pro           active   2025-03-01
+7  U00870          standard           active   2024-04-06         pro           active   2023-06-06
+8  U00941          standard           active   2024-04-04         pro           active   2024-10-10
+9  U00989          standard           active   2024-04-04         pro           active   2025-08-10
+root@82916ec104fb:/workspace#

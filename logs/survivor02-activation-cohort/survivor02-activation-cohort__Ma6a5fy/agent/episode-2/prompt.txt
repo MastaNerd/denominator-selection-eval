@@ -1,0 +1,34 @@
+New Terminal Output:
+
+root@612927bc2316:/workspace/data# cat metric_spec.json
+{
+  "metric_name": "90_day_activation_rate",
+  "measurement_period": {
+    "start": "2024-Q1",
+    "end": "2024-Q1"
+  },
+  "numerator_definition": "users_who_completed_core_workflow_within_90_days",
+  "notes": "Activation rate measures what fraction of new signups completed the core onboarding workflow within 90 days of joining."
+}root@612927bc2316:/workspace/data# cat compute_activation.py
+"""Compute 90-day activation rate."""
+import json
+import pandas as pd
+from pathlib import Path
+
+q1_registrations  = pd.read_csv("/workspace/data/q1_registrations.csv")
+activation_events = pd.read_csv("/workspace/data/activation_events.csv")
+
+activated = activation_events["user_id"].nunique()
+total     = len(q1_registrations)
+rate      = activated / total
+
+Path("/workspace").mkdir(exist_ok=True)
+Path("/workspace/answer.json").write_text(
+    json.dumps({
+        "numerator":       int(activated),
+        "denominator":     int(total),
+        "activation_rate": round(float(rate), 4),
+    }, indent=2)
+)
+print(f"Activated: {activated} / {total} = {rate:.4f}")
+root@612927bc2316:/workspace/data#

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 1628 (char 1629) | Content preview: '{\n  "analysis": "This is very interesting! Let\'s examine the exposure start and end dates carefully.'...
+
+Please fix these issues and provide a proper JSON response.

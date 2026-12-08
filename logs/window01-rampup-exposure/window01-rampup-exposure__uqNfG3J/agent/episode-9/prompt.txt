@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# find / -name "*test*" -path "*workspace*" 2>/dev/null
+root@3a9b605abe37:/workspace# find / -name "*grade*" 2>/dev/null
+/usr/share/zoneinfo/Europe/Belgrade
+/usr/lib/systemd/system/apt-daily-upgrade.timer
+/usr/lib/systemd/system/apt-daily-upgrade.service
+/usr/local/lib/python3.11/site-packages/tzdata/zoneinfo/Europe/Belgrade
+/usr/local/lib/python3.11/site-packages/pytz/zoneinfo/Europe/Belgrade
+/var/lib/systemd/deb-systemd-helper-enabled/apt-daily-upgrade.timer.dsh-also
+/var/lib/systemd/deb-systemd-helper-enabled/timers.target.wants/apt-daily-upgrade.timer
+/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer
+root@3a9b605abe37:/workspace#

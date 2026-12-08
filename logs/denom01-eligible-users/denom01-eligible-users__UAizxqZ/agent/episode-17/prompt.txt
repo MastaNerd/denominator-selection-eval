@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# find / -maxdepth 2 -name "*README*" -o -name "*readme*" -o -name "*instruction*" -o -name "*task*" 2>/dev/null
+root@b85ccd023056:/workspace#

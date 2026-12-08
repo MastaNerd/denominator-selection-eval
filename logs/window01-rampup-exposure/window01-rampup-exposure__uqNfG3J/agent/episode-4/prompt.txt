@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 980 (char 981) | Content preview: '{\n  "analysis": "Aha! Look at the control group: all 300 control users are exposed from 2024-01-01 t'...
+
+Please fix these issues and provide a proper JSON response.

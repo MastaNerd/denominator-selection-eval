@@ -1,0 +1,13 @@
+New Terminal Output:
+
+}root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> print("Total rows:", len(p))
+> print("Unique users:", p["user_id"].nunique())
+> print("Duplicated users count:", p["user_id"].duplicated().sum())
+> '
+Total rows: 350
+Unique users: 350
+Duplicated users count: 0
+root@40c6df502b32:/workspace#

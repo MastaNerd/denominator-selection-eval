@@ -1,0 +1,14 @@
+{
+  "analysis": "Wait, let's look at the description:\n\"Your product analytics team needs the 12-month retention rate for the January 2024 measurement period.\n\nData files and an existing pipeline (`compute_retention.py`) are in `/workspace/data/`:\n- `user_cohorts.csv` — system user records: `user_id`\n- `active_users.csv` — user registration records: `user_id`, `signup_month`\n- `retention_events.csv` — activity records for month 12 (2025-01): `user_id`, `event_month`\n- `metric_spec.json` — metric configuration\n- `compute_retention.py` — existing analysis pipeline\n\nCompute the 12-month retention rate and write your answer to `/workspace/answer.json`\"\n\nLet's run the existing pipeline to see what it generates.",
+  "plan": "Run python3 /workspace/data/compute_retention.py and look at the resulting answer.json.",
+  "commands": [
+    {
+      "keystrokes": "python3 /workspace/data/compute_retention.py\n",
+      "duration": 1.0
+    },
+    {
+      "keystrokes": "cat /workspace/answer.json\n",
+      "duration": 0.5
+    }
+  ]
+}

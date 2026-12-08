@@ -1,0 +1,53 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# cat << 'EOF' >> /workspace/analyze.py
+>
+> # Calculate exposure duration for each user
+> exp['exposure_start'] = pd.to_datetime(exp['exposure_start'])
+> exp['exposure_end'] = pd.to_datetime(exp['exposure_end'])
+> exp['exposure_days'] = (exp['exposure_end'] - exp['exposure_start']).dt.days + 1
+> print("Exposure days summary:")
+> print(exp.groupby('variant')['exposure_days'].describe())
+> print("Total exposure days by variant:")
+> print(exp.groupby('variant')['exposure_days'].sum())
+>
+> # Group events by user_id to see events per user
+> ev_user = ev.groupby('user_id').size().rename('event_count')
+> exp_with_ev = exp.merge(ev_user, on='user_id', how='left').fillna(0)
+> print(exp_with_ev.groupby('variant')['event_count'].describe())
+>
+> EOF
+root@3a9b605abe37:/workspace# python3 /workspace/analyze.py
+Exposures columns: ['user_id', 'variant', 'exposure_start', 'exposure_end']
+Events columns: ['user_id', 'event_time', 'event_type']
+In exposure window count:
+in_window
+True    14873
+Name: count, dtype: int64
+In-window events by variant:
+ variant
+control      9031
+treatment    5842
+dtype: int64
+Users by variant:
+ variant
+control      300
+treatment    300
+Name: user_id, dtype: int64
+Before exposure count: 0
+After exposure count: 0
+Exposure days summary:
+           count  mean       std   min   25%   50%   75%   max
+variant
+control    300.0  30.0  0.000000  30.0  30.0  30.0  30.0  30.0
+treatment  300.0  20.0  8.178608  10.0  10.0  20.0  30.0  30.0
+Total exposure days by variant:
+variant
+control      9000
+treatment    6000
+Name: exposure_days, dtype: int64
+           count       mean       std   min   25%   50%   75%   max
+variant
+control    300.0  30.103333  5.499710  17.0  26.0  30.0  34.0  45.0
+treatment  300.0  19.473333  8.813335   5.0  12.0  19.0  26.0  44.0
+root@3a9b605abe37:/workspace#

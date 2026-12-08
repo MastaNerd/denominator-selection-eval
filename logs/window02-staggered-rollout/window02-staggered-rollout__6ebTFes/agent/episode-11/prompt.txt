@@ -1,0 +1,37 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# python3 -c '
+> import pandas as pd
+> exposures = pd.read_csv("/workspace/data/exposures.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+>
+> # Method 1: Simple events per user
+> ctrl_users = exposures[exposures["variant"] == "control"]["user_id"].nunique()
+> trt_users = exposures[exposures["variant"] == "treatment"]["user_id"].nunique()
+>
+> # Count events per variant
+> events["variant"] = events["user_id"].map(exposures.set_index("user_id")["variant"])
+> ctrl_events = (events["variant"] == "control").sum()
+> trt_events = (events["variant"] == "treatment").sum()
+>
+> rate_u_ctrl = ctrl_events / ctrl_users
+> rate_u_trt = trt_events / trt_users
+>
+> print(f"Method 1 (users): ctrl={rate_u_ctrl:.4f}, trt={rate_u_trt:.4f}")
+>
+> # Method 2: Events per user-day
+> exposures["exposure_start"] = pd.to_datetime(exposures["exposure_start"])
+> exposures["exposure_end"] = pd.to_datetime(exposures["exposure_end"])
+> exposures["exposure_days"] = (exposures["exposure_end"] - exposures["exposure_start"]).dt.days + 1
+>
+> ctrl_days = exposures[exposures["variant"] == "control"]["exposure_days"].sum()
+> trt_days = exposures[exposures["variant"] == "treatment"]["exposure_days"].sum()
+>
+> rate_d_ctrl = ctrl_events / ctrl_days
+> rate_d_trt = trt_events / trt_days
+>
+> print(f"Method 2 (user-days): ctrl={rate_d_ctrl:.4f}, trt={rate_d_trt:.4f}")
+> '
+Method 1 (users): ctrl=30.1880, trt=20.2500
+Method 2 (user-days): ctrl=1.0063, trt=1.0025
+root@19434bf2c756:/workspace#

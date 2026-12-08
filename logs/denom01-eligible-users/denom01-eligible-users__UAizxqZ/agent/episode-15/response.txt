@@ -1,0 +1,14 @@
+{
+  "analysis": "This is very, very interesting.\nNotice that ALL 100 adopters are in:\n- `licensed_users` (size 400)\n- `active_licensed_users` (size 360)\n- `permissions_audit_users` (size 350)\n- `pro_or_enterprise` (size 400)\n\nWait, what is the definition of \"rollout_eligible_user_base\"?\nLet's search for clues. Is there any instruction in the codebase or environment about what \"rollout_eligible_user_base\" represents, or is it defined in a file we missed? Let's check `git log` or maybe standard shell history? No, wait, there's no git repository, but let's check just in case.",
+  "plan": "Check if there is a `.git` folder or any shell history.",
+  "commands": [
+    {
+      "keystrokes": "git status\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "history\n",
+      "duration": 0.5
+    }
+  ]
+}

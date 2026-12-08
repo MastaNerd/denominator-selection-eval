@@ -1,0 +1,14 @@
+{
+  "analysis": "We have the code in `/workspace/compute_engagement.py` which computes some engagement rates, but we need to carefully read the metric specification in `metric_spec.json`. Let's look at the first few rows of `exposures.csv` and `events.csv`.",
+  "plan": "I will run head on exposures.csv and events.csv, and perhaps open a python shell or write a script to explore the data.",
+  "commands": [
+    {
+      "keystrokes": "head -n 5 /workspace/data/exposures.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "head -n 5 /workspace/data/events.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Previous response had warnings:
+WARNINGS: - Extra text detected after JSON object
+
+New Terminal Output:
+
+root@91f9400604b2:/workspace# python3 compute_engagement.py
+cat /workspace/results/answer.json
+

@@ -1,0 +1,10 @@
+{
+  "analysis": "The `users.csv` covers exactly February 2024. Let's do a double check with Python to see if there are any other dates in `users.csv` that might have been included or excluded. Let's run a quick command to check the min and max dates in the dataframe, and check if all 'retained_d30' values are boolean, etc.",
+  "plan": "Check dataset properties using python onliner.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; df=pd.read_csv('data/users.csv'); print(df['signup_date'].min(), df['signup_date'].max(), df['retained_d30'].value_counts())\"\n",
+      "duration": 1.0
+    }
+  ]
+}

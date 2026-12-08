@@ -1,0 +1,27 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+>
+> adopters_all = events[events['event_type'] == 'feature_use']['user_id'].nunique()
+>
+> print('Adopters:', adopters_all)
+> print('Possible denominators:')
+> print('1. All users in users.csv:', len(users))
+> print('2. Active users in users.csv:', (users['account_status'] == 'active').sum())
+> print('3. Users with any license assignment:', licenses['user_id'].nunique())
+> print('4. Users with active license assignment:', (licenses['account_status'] == 'active').sum())
+> print('5. Users in permissions audit:', permissions['user_id'].nunique())
+> "
+Adopters: 100
+Possible denominators:
+1. All users in users.csv: 1000
+2. Active users in users.csv: 950
+3. Users with any license assignment: 400
+4. Users with active license assignment: 360
+5. Users in permissions audit: 350
+root@82916ec104fb:/workspace#

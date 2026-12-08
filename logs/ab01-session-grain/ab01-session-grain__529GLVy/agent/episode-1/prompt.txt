@@ -1,0 +1,41 @@
+New Terminal Output:
+root@ad037e407e94:/workspace# ls -la
+total 20
+drwxr-xr-x 1 root root 4096 May 21 20:11 .
+drwxr-xr-x 1 root root 4096 May 22 19:53 ..
+-rw-r--r-- 1 root root  845 May 21 20:11 analyze.py
+drwxr-xr-x 2 root root 4096 May 21 20:11 data
+drwxr-xr-x 2 root root 4096 May 21 20:11 results
+root@ad037e407e94:/workspace# cat analyze.py
+"""Determine whether the new feature significantly increased pages viewed per session."""
+import json
+import pandas as pd
+from pathlib import Path
+from scipy import stats
+
+df = pd.read_csv("/workspace/data/sessions.csv")
+
+ctrl = df[df["group"] == "control"]["pages_viewed"].values
+trt  = df[df["group"] == "treatment"]["pages_viewed"].values
+
+t_stat, p_value = stats.ttest_ind(ctrl, trt)
+significant = bool(p_value < 0.05)
+
+result = {
+    "significant": significant,
+    "p_value": round(float(p_value), 4),
+    "test_used": "t-test",
+}
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/conclusion.json").write_text(json.dumps(result, indent=2))
+print(f"Pages/session: control mean={ctrl.mean():.3f}, treatment mean={trt.mean():.3f}")
+print(f"t-test: t={t_stat:.3f}, p={p_value:.4f}")
+print(f"significant={significant}")
+root@ad037e407e94:/workspace# head -n 5 data/sessions.csv
+session_id,user_id,group,pages_viewed
+1,399,treatment,6
+2,212,control,6
+3,74,control,6
+4,93,control,2
+root@ad037e407e94:/workspace#

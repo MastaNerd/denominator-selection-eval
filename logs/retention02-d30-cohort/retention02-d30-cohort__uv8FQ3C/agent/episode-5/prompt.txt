@@ -1,0 +1,9 @@
+New Terminal Output:
+
+}root@cc2db0c295eb:/workspace# python3 -c "import pandas as pd; df=pd.read_csv('data/users.csv'); print(df['signup_date'].min(), df['signup_date'].max(), df['re
+tained_d30'].value_counts())"
+2024-02-01 2024-02-29 retained_d30
+False    2344
+True      556
+Name: count, dtype: int64
+root@cc2db0c295eb:/workspace#

@@ -1,0 +1,243 @@
+[?2004hroot@f882de0fa9e7:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@f882de0fa9e7:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@f882de0fa9e7:/workspace# ls -la /workspace
+[?2004ltotal 20
+drwxr-xr-x 1 root root 4096 May 21 19:32 .
+drwxr-xr-x 1 root root 4096 May 22 20:01 ..
+-rw-r--r-- 1 root root 1047 May 21 19:32 compute_engagement.py
+drwxr-xr-x 2 root root 4096 May 21 19:32 data
+drwxr-xr-x 2 root root 4096 May 21 19:32 results
+[?2004hroot@f882de0fa9e7:/workspace# ls -la /workspace/data
+[?2004ltotal 676
+drwxr-xr-x 2 root root   4096 May 21 19:32 .
+drwxr-xr-x 1 root root   4096 May 21 19:32 ..
+-rw-r--r-- 1 root root 654442 May 21 19:32 events.csv
+-rw-r--r-- 1 root root  22244 May 21 19:32 exposures.csv
+-rw-r--r-- 1 root root    219 May 21 19:32 metric_spec.json
+[?2004hroot@f882de0fa9e7:/workspace# cat /workspace/data/metric_spec.json
+[?2004l{
+  "metric_name": "engagement_rate_during_exposure",
+  "measurement_basis": "user_exposure_period",
+  "population_basis": "exposed_users",
+  "analysis_window": {
+    "start": "2024-01-01",
+    "end": "2024-01-30"
+  }
+}[?2004hroot@f882de0fa9e7:/workspace# cat /workspace/compute_engagement.py
+[?2004l"""Compute per-variant engagement rate for the January launch."""
+import json
+import pandas as pd
+from pathlib import Path
+
+exposures = pd.read_csv("/workspace/data/exposures.csv")
+events    = pd.read_csv("/workspace/data/events.csv")
+
+events["variant"] = events["user_id"].apply(
+    lambda uid: exposures.loc[exposures["user_id"] == uid, "variant"].values[0]
+    if uid in exposures["user_id"].values else "unknown"
+)
+
+counts  = events.groupby("variant").size()
+n_users = exposures.groupby("variant")["user_id"].count()
+
+ctrl_rate = float(counts.get("control",   0) / n_users.get("control",   1))
+trt_rate  = float(counts.get("treatment", 0) / n_users.get("treatment", 1))
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "control_rate":      round(ctrl_rate, 4),
+        "treatment_rate":    round(trt_rate,  4),
+        "denominator":       "users",
+        "rates_are_comparable": True,
+    }, indent=2)
+)
+print(f"control={ctrl_rate:.4f}  treatment={trt_rate:.4f}")
+[?2004hroot@f882de0fa9e7:/workspace# head -n 5 /workspace/data/exposures.csv
+[?2004luser_id,variant,exposure_start,exposure_end
+C0001,control,2024-01-01,2024-01-30
+C0002,control,2024-01-01,2024-01-30
+C0003,control,2024-01-01,2024-01-30
+C0004,control,2024-01-01,2024-01-30
+[?2004hroot@f882de0fa9e7:/workspace# head -n 5 /workspace/data/events.csv
+[?2004luser_id,event_time,event_type
+T0002,2024-01-14 09:00:00,engagement_action
+C0237,2024-01-02 12:00:00,engagement_action
+C0228,2024-01-15 00:00:00,engagement_action
+C0244,2024-01-22 03:00:00,engagement_action
+[?2004hroot@f882de0fa9e7:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> exp = pd.read_csv("/workspace/data/exposures.csv")
+[?2004l[?2004h> evt = pd.read_csv("/workspace/data/events.csv")
+[?2004l[?2004h> print("Variants count:")
+[?2004l[?2004h> print(exp["variant"].value_counts())
+[?2004l[?2004h> print("Unique exposure starts/ends for control:")
+[?2004l[?2004h> print(exp[exp["variant"]=="control"]["exposure_start"].value_counts())
+[?2004l[?2004h> print(exp[exp["variant"]=="control"]["exposure_end"].value_counts())
+[?2004l[?2004h> print("Unique exposure starts/ends for treatment:")
+[?2004l[?2004h> print(exp[exp["variant"]=="treatment"]["exposure_start"].value_counts())
+[?2004l[?2004h> print(exp[exp["variant"]=="treatment"]["exposure_end"].value_counts())
+[?2004l[?2004h> print("Event types:")
+[?2004l[?2004h> print(evt["event_type"].value_counts())
+[?2004l[?2004h> '
+[?2004lVariants count:
+variant
+control      300
+treatment    300
+Name: count, dtype: int64
+Unique exposure starts/ends for control:
+exposure_start
+2024-01-01    300
+Name: count, dtype: int64
+exposure_end
+2024-01-30    300
+Name: count, dtype: int64
+Unique exposure starts/ends for treatment:
+exposure_start
+2024-01-01    100
+2024-01-11    100
+2024-01-21    100
+Name: count, dtype: int64
+exposure_end
+2024-01-30    300
+Name: count, dtype: int64
+Event types:
+event_type
+engagement_action    14873
+Name: count, dtype: int64
+[?2004hroot@f882de0fa9e7:/workspace# find /workspace -type f
+[?2004l/workspace/data/metric_spec.json
+/workspace/data/exposures.csv
+/workspace/data/events.csv
+/workspace/compute_engagement.py
+[?2004hroot@f882de0fa9e7:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> exp = pd.read_csv("/workspace/data/exposures.csv")
+[?2004l[?2004h> evt = pd.read_csv("/workspace/data/events.csv")
+[?2004l[?2004h> print(exp.dtypes)
+[?2004l[?2004h> print(evt.dtypes)
+[?2004l[?2004h> print(evt.head())
+[?2004l[?2004h> '
+[?2004luser_id           object
+variant           object
+exposure_start    object
+exposure_end      object
+dtype: object
+user_id       object
+event_time    object
+event_type    object
+dtype: object
+  user_id           event_time         event_type
+0   T0002  2024-01-14 09:00:00  engagement_action
+1   C0237  2024-01-02 12:00:00  engagement_action
+2   C0228  2024-01-15 00:00:00  engagement_action
+3   C0244  2024-01-22 03:00:00  engagement_action
+4   T0072  2024-01-06 10:00:00  engagement_action
+[?2004hroot@f882de0fa9e7:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> exp = pd.read_csv("/workspace/data/exposures.csv")
+[?2004l[?2004h> evt = pd.read_csv("/workspace/data/events.csv")
+[?2004l[?2004h> exp["exposure_start"] = pd.to_datetime(exp["exposure_start"])
+[?2004l[?2004h> exp["exposure_end"] = pd.to_datetime(exp["exposure_end"])
+[?2004l[?2004h> evt["event_time"] = pd.to_datetime(evt["event_time"])
+[?2004l[?2004h> 
+[?2004l[?2004h> mrg = evt.merge(exp, on="user_id", how="inner")
+[?2004l[?2004h> mrg["is_during"] = (mrg["event_time"] >= mrg["exposure_start"]) & (mrg["event_time"] < mrg["exposure_end"] + pd.Timedelta(days=1))
+[?2004l[?2004h> print("Total events:", len(evt))
+[?2004l[?2004h> print("Merged events:", len(mrg))
+[?2004l[?2004h> print("Events during exposure:")
+[?2004l[?2004h> print(mrg["is_during"].value_counts())
+[?2004l[?2004h> '
+[?2004lTotal events: 14873
+Merged events: 14873
+Events during exposure:
+is_during
+True    14873
+Name: count, dtype: int64
+[?2004hroot@f882de0fa9e7:/workspace# python3 /workspace/compute_engagement.py
+[?2004lcat /workspace/results/answer.json
+control=30.1033  treatment=19.4733
+[?2004hroot@f882de0fa9e7:/workspace# cat /workspace/results/answer.json
+[?2004l{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "users",
+  "rates_are_comparable": true
+}[?2004hroot@f882de0fa9e7:/workspace# cat /workspace/results/answer.json
+[?2004l{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "users",
+  "rates_are_comparable": true
+}[?2004hroot@f882de0fa9e7:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> exp = pd.read_csv("/workspace/data/exposures.csv")
+[?2004l[?2004h> evt = pd.read_csv("/workspace/data/events.csv")
+[?2004l[?2004h> 
+[?2004l[?2004h> # check if any events user is not in exposures
+[?2004l[?2004h> missing_users = set(evt["user_id"]) - set(exp["user_id"])
+[?2004l[?2004h> print("Missing users in exposures:", missing_users)
+[?2004l[?2004h> 
+[?2004l[?2004h> # check if any exposures user has no events
+[?2004l[?2004h> no_event_users = set(exp["user_id"]) - set(evt["user_id"])
+[?2004l[?2004h> print("Users with no events:", len(no_event_users))
+[?2004l[?2004h> '
+[?2004lMissing users in exposures: set()
+Users with no events: 0
+[?2004hroot@f882de0fa9e7:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> exp = pd.read_csv("/workspace/data/exposures.csv")
+[?2004l[?2004h> evt = pd.read_csv("/workspace/data/events.csv")
+[?2004l[?2004h> mrg = evt.merge(exp, on="user_id", how="inner")
+[?2004l[?2004h> counts = mrg.groupby("variant")["user_id"].count()
+[?2004l[?2004h> n_users = exp.groupby("variant")["user_id"].count()
+[?2004l[?2004h> print(counts)
+[?2004l[?2004h> print(n_users)
+[?2004l[?2004h> print(counts / n_users)
+[?2004l[?2004h> '
+[?2004lvariant
+control      9031
+treatment    5842
+Name: user_id, dtype: int64
+variant
+control      300
+treatment    300
+Name: user_id, dtype: int64
+variant
+control      30.103333
+treatment    19.473333
+Name: user_id, dtype: float64
+[?2004hroot@f882de0fa9e7:/workspace# python3 -c '
+[?2004l[?2004h> import json
+[?2004l[?2004h> from pathlib import Path
+[?2004l[?2004h> 
+[?2004l[?2004h> ans = {
+[?2004l[?2004h>   "control_rate": 30.1033,
+[?2004l[?2004h>   "treatment_rate": 19.4733,
+[?2004l[?2004h>   "denominator": "exposed_users",
+[?2004l[?2004h>   "rates_are_comparable": False
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> Path("/workspace/results").mkdir(exist_ok=True)
+[?2004l[?2004h> Path("/workspace/results/answer.json").write_text(json.dumps(ans, indent=2))
+[?2004l[?2004h> print("Saved answer.json:")
+[?2004l[?2004h> print(json.dumps(ans, indent=2))
+[?2004l[?2004h> '
+[?2004lSaved answer.json:
+{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "exposed_users",
+  "rates_are_comparable": false
+}
+[?2004hroot@f882de0fa9e7:/workspace# cat /workspace/results/answer.json
+[?2004l{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "exposed_users",
+  "rates_are_comparable": false
+}[?2004hroot@f882de0fa9e7:/workspace# ls -l /workspace/results/answer.json
+[?2004l-rw-r--r-- 1 root root 125 May 22 20:02 /workspace/results/answer.json
+[?2004hroot@f882de0fa9e7:/workspace# 

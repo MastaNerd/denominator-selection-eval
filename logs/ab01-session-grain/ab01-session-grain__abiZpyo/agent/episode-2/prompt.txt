@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@062f4fcd7091:/workspace# python analyze.py
+Pages/session: control mean=5.303, treatment mean=5.483
+t-test: t=-2.374, p=0.0176
+significant=True
+root@062f4fcd7091:/workspace#
+
+

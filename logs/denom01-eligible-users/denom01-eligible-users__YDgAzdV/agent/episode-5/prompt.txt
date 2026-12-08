@@ -1,0 +1,23 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+>
+> merged = users.merge(licenses, on='user_id', how='left', suffixes=('', '_lic'))
+> merged['has_permission'] = merged['user_id'].isin(permissions['user_id'])
+>
+> print(merged.groupby(['plan', 'entitlement_level', 'account_status_lic', 'has_permission'], dropna=False).size())
+> "
+plan        entitlement_level  account_status_lic  has_permission
+enterprise  full               active              False               1
+                                                   True              106
+                               suspended           False              13
+free        NaN                NaN                 False             600
+pro         standard           active              False               9
+                                                   True              244
+                               suspended           False              27
+dtype: int64
+root@82916ec104fb:/workspace#

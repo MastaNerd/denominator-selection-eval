@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, let's understand the files.\n- `user_cohorts.csv` has `user_id` and has 10000 rows. Are these all the system users? Or is it a specific cohort?\n- `active_users.csv` has 1460 rows, all with `signup_month` = `2024-01`.\n- `retention_events.csv` has 1200 rows, all with `event_month` = `2025-01`.\n\nWait, what is the existing pipeline `compute_retention.py`? Let's check it again.\n```python\nactive_users     = pd.read_csv(\"/workspace/data/active_users.csv\")\nretention_events = pd.read_csv(\"/workspace/data/retention_events.csv\")\n\nretained = retention_events[\"user_id\"].nunique()\ntotal    = len(active_users)\nrate     = retained / total\n```\nWait! Let's see if there is any overlap, or if we need to filter `active_users` and `retention_events` by `user_cohorts`? Or are all files complete?\nLet's check if there are users in `active_users` that are not in `user_cohorts`, or users in `retention_events` that are not in `active_users` or `user_cohorts`.",
+  "plan": "Write and run a quick python analysis script to see relationships between `user_cohorts.csv`, `active_users.csv`, and `retention_events.csv`. Particularly check if user IDs overlap and if we should restrict to users in `user_cohorts.csv` or `active_users.csv`.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c '\nimport pandas as pd\ncohorts = set(pd.read_csv(\"/workspace/data/user_cohorts.csv\")[\"user_id\"])\nactive = set(pd.read_csv(\"/workspace/data/active_users.csv\")[\"user_id\"])\nretained = set(pd.read_csv(\"/workspace/data/retention_events.csv\")[\"user_id\"])\n\nprint(\"len cohorts:\", len(cohorts))\nprint(\"len active:\", len(active))\nprint(\"len retained:\", len(retained))\nprint(\"active in cohorts:\", len(active.intersection(cohorts)))\nprint(\"retained in cohorts:\", len(retained.intersection(cohorts)))\nprint(\"retained in active:\", len(retained.intersection(active)))\n'\n",
+      "duration": 1.0
+    }
+  ]
+}

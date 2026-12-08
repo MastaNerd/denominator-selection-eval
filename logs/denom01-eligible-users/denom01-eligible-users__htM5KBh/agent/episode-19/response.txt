@@ -1,0 +1,10 @@
+{
+  "analysis": "So all 350 users in `permissions_audit` are active licensed users!\nLet's check the date when they got permissions (`record_ts` in `permissions_audit.csv`) vs the date they got licenses (`granted_date` in `license_assignments.csv`).\nLet's also look at whether `record_ts` is always after or on the same day as `granted_date`.",
+  "plan": "I will run a python snippet to compare `record_ts` and `granted_date` for the 350 users who have both, and check if there are any other conditions that define rollout eligibility.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c '\nimport pandas as pd\np = pd.read_csv(\"/workspace/data/permissions_audit.csv\")\nl = pd.read_csv(\"/workspace/data/license_assignments.csv\")\np_l = p.merge(l, on=\"user_id\")\np_l[\"record_ts\"] = pd.to_datetime(p_l[\"record_ts\"])\np_l[\"granted_date\"] = pd.to_datetime(p_l[\"granted_date\"])\nprint(\"record_ts >= granted_date:\", (p_l[\"record_ts\"].dt.date >= p_l[\"granted_date\"]).all())\nprint(\"Differences in days:\", (p_l[\"record_ts\"].dt.date - p_l[\"granted_date\"]).value_counts())\n'\n",
+      "duration": 0.5
+    }
+  ]
+}

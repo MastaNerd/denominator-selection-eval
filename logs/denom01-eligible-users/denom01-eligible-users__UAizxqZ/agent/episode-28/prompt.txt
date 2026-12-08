@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c "import pandas as pd; perm = pd.read_csv('/workspace/data/permissions_audit.csv'); print(perm['user_id'].nunique()); pr
+int(perm.head())"
+350
+  user_id                      record_ts
+0  U00004  2024-04-01T07:00:00.000000000
+1  U00006  2024-04-06T17:00:00.000000000
+2  U00007  2024-04-13T10:00:00.000000000
+3  U00010  2024-04-14T23:00:00.000000000
+4  U00011  2024-04-13T18:00:00.000000000
+root@b85ccd023056:/workspace#

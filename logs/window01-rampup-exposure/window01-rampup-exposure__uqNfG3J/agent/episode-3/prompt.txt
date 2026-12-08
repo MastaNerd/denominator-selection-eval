@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# python3 -c "import pandas as pd; exp=pd.read_csv('/workspace/data/exposures.csv'); ev=pd.read_csv('/workspace/data/events.csv'); p
+rint(exp.groupby(['variant', 'exposure_start', 'exposure_end']).size()); print(ev['event_type'].value_counts())"
+variant    exposure_start  exposure_end
+control    2024-01-01      2024-01-30      300
+treatment  2024-01-01      2024-01-30      100
+           2024-01-11      2024-01-30      100
+           2024-01-21      2024-01-30      100
+dtype: int64
+event_type
+engagement_action    14873
+Name: count, dtype: int64
+root@3a9b605abe37:/workspace#

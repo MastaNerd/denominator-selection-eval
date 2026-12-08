@@ -1,0 +1,18 @@
+{
+  "analysis": "We need to investigate the data, the python script, and the metric specification to determine how to compute the feature adoption rate.",
+  "plan": "First, I will list the files in `/workspace` and investigate `/workspace/data/metric_spec.json` and `/workspace/compute_adoption.py`.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace /workspace/data\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /workspace/data/metric_spec.json\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /workspace/compute_adoption.py\n",
+      "duration": 0.5
+    }
+  ]
+}

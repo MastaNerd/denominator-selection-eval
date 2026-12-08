@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@612927bc2316:/workspace/data# python3 -c "
+> import pandas as pd
+> u = pd.read_csv('user_cohorts.csv')
+> q = pd.read_csv('q1_registrations.csv')
+> a = pd.read_csv('activation_events.csv')
+> print('In user_cohorts and q1_registrations:', q['user_id'].isin(u['user_id']).sum())
+> print('In activation_events and q1_registrations:', a['user_id'].isin(q['user_id']).sum())
+> print('In activation_events and user_cohorts:', a['user_id'].isin(u['user_id']).sum())
+> "
+In user_cohorts and q1_registrations: 2100
+In activation_events and q1_registrations: 756
+In activation_events and user_cohorts: 756
+root@612927bc2316:/workspace/data#

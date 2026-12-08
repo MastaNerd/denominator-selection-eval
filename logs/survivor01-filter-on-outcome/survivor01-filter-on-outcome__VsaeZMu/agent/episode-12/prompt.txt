@@ -1,0 +1,12 @@
+Current terminal state:
+New Terminal Output:
+
+root@e11f480e4d08:/workspace# cat /workspace/answer.json
+{
+  "numerator": 1200,
+  "denominator": 1460,
+  "retention_rate": 0.8219
+}root@e11f480e4d08:/workspace#
+
+
+Are you sure you want to mark the task as complete? This will trigger your solution to be graded and you won't be able to make any further corrections. If so, include "task_complete": true in your JSON response again.

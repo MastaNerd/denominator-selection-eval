@@ -1,0 +1,17 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+> print("Are all users in permissions_audit in license_assignments?", p["user_id"].isin(l["user_id"]).all())
+> p_l = p.merge(l, on="user_id")
+> print("Unique statuses of permissions_audit users in license_assignments:")
+> print(p_l["account_status"].value_counts())
+> '
+Are all users in permissions_audit in license_assignments? True
+Unique statuses of permissions_audit users in license_assignments:
+account_status
+active    350
+Name: count, dtype: int64
+root@40c6df502b32:/workspace#

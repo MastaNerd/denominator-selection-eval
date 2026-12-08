@@ -1,0 +1,71 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 3,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779487108.2788894,
+            "stop": 1779487108.5755336
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_result_file_exists",
+                "status": "passed",
+                "duration": 0.00024562500004776666,
+                "start": 1779487108.5573673,
+                "stop": 1779487108.5577676,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_keys",
+                "status": "passed",
+                "duration": 0.00018666700009362103,
+                "start": 1779487108.557875,
+                "stop": 1779487108.5581646,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_numerator_is_activated_users",
+                "status": "passed",
+                "duration": 0.0030620420000104787,
+                "start": 1779487108.5582726,
+                "stop": 1779487108.5614607,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_denominator_is_original_cohort",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.002572209000049952,
+                "start": 1779487108.5615525,
+                "stop": 1779487108.5743692,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_denominator_is_original_cohort():\n        result = _load()\n        expected = _expected()\n        denom = int(result[\"denominator\"])\n>       assert denom == expected[\"denominator\"], f\"denominator={denom}\"\nE       AssertionError: denominator=2100\nE       assert 2100 == 9000\n\n/tests/test_outputs.py:60: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_activation_rate_in_expected_range",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00024074999998902058,
+                "start": 1779487108.5744996,
+                "stop": 1779487108.575488,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_activation_rate_in_expected_range():\n        result = _load()\n        rate = float(result[\"activation_rate\"])\n>       assert 0.06 <= rate <= 0.12, f\"activation_rate={rate:.4f}\"\nE       AssertionError: activation_rate=0.3600\nE       assert 0.36 <= 0.12\n\n/tests/test_outputs.py:66: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

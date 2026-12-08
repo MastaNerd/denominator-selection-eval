@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@588ba501f898:/workspace# head -n 5 /workspace/data/active_users.csv
+user_id,signup_month
+U00016,2024-01
+U00042,2024-01
+U00045,2024-01
+U00046,2024-01
+root@588ba501f898:/workspace# head -n 5 /workspace/data/user_cohorts.csv
+user_id
+U00001
+U00002
+U00003
+U00004
+root@588ba501f898:/workspace# head -n 5 /workspace/data/retention_events.csv
+user_id,event_month
+U00016,2025-01
+U00042,2025-01
+U00045,2025-01
+U00047,2025-01
+root@588ba501f898:/workspace#

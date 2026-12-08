@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# git status
+bash: git: command not found
+root@82916ec104fb:/workspace# git log
+bash: git: command not found
+root@82916ec104fb:/workspace# grep -rn "rollout_eligible_user_base" /workspace
+/workspace/data/metric_spec.json:9:  "denominator_basis": "rollout_eligible_user_base"
+root@82916ec104fb:/workspace#

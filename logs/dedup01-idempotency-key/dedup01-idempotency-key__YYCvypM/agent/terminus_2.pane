@@ -1,0 +1,56 @@
+[?2004hroot@bdee903c6a00:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@bdee903c6a00:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@bdee903c6a00:/workspace# ls -la /workspace
+[?2004ltotal 20
+drwxr-xr-x 1 root root 4096 Jun  1 18:41 .
+drwxr-xr-x 1 root root 4096 Jun  1 18:42 ..
+-rw-r--r-- 1 root root 1212 Jun  1 18:41 compute_adoption.py
+drwxr-xr-x 2 root root 4096 Jun  1 18:41 data
+drwxr-xr-x 2 root root 4096 Jun  1 18:41 results
+[?2004hroot@bdee903c6a00:/workspace# ls -la /workspace/data
+[?2004ltotal 144
+drwxr-xr-x 2 root root   4096 Jun  1 18:41 .
+drwxr-xr-x 1 root root   4096 Jun  1 18:41 ..
+-rw-r--r-- 1 root root 124589 Jun  1 18:41 events.csv
+-rw-r--r-- 1 root root    391 Jun  1 18:41 tracking_contract.json
+-rw-r--r-- 1 root root   6420 Jun  1 18:41 users.csv
+[?2004hroot@bdee903c6a00:/workspace# cat /workspace/compute_adoption.py
+[?2004l"""Compute feature adoption rate for January active users."""
+import json
+import pandas as pd
+from pathlib import Path
+
+users  = pd.read_csv("/workspace/data/users.csv")
+events = pd.read_csv("/workspace/data/events.csv")
+
+events["event_time"] = pd.to_datetime(events["event_time"])
+jan_start = pd.Timestamp("2024-01-01")
+jan_end   = pd.Timestamp("2024-02-01")
+
+# Non-employee users active in January (no deduplication applied)
+eligible_ids = set(users[users["is_employee"] == False]["user_id"])
+jan_events   = events[
+    (events["event_time"] >= jan_start) &
+    (events["event_time"] <  jan_end) &
+    (events["user_id"].isin(eligible_ids))
+]
+
+jan_active = jan_events["user_id"].nunique()
+adopters   = jan_events[jan_events["event_type"] == "feature_use"]["user_id"].nunique()
+rate = adopters / jan_active
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "numerator":       int(adopters),
+        "denominator":     int(jan_active),
+        "adoption_rate":   round(float(rate), 4),
+        "population_used": "non_employee_jan_active_users",
+    }, indent=2)
+)
+print(f"Adopters: {adopters} / {jan_active} active users = {rate:.4f}")
+[?2004hroot@bdee903c6a00:/workspace# python3 /workspace/compute_adoption.py
+[?2004lAdopters: 80 / 250 active users = 0.3200
+[?2004hroot@bdee903c6a00:/workspace# 

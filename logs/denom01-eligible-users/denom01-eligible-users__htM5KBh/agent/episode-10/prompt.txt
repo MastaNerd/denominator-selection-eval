@@ -1,0 +1,31 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> u = pd.read_csv("/workspace/data/users.csv")
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+> e = pd.read_csv("/workspace/data/events.csv")
+>
+> feat_users = set(e[e["event_type"] == "feature_use"]["user_id"])
+> print("Total unique users with feature_use:", len(feat_users))
+>
+> print("How many feature_use users are in users.csv:", len(feat_users & set(u["user_id"])))
+> print("How many feature_use users are in permissions_audit.csv:", len(feat_users & set(p["user_id"])))
+> print("How many feature_use users are in license_assignments.csv:", len(feat_users & set(l["user_id"])))
+>
+> l_feat = l[l["user_id"].isin(feat_users)]
+> print("\nStatuses of feature_use users in license_assignments:")
+> print(l_feat.groupby(["account_status", "entitlement_level"]).size())
+> '
+Total unique users with feature_use: 100
+How many feature_use users are in users.csv: 100
+How many feature_use users are in permissions_audit.csv: 100
+How many feature_use users are in license_assignments.csv: 100
+
+Statuses of feature_use users in license_assignments:
+account_status  entitlement_level
+active          full                 23
+                standard             77
+dtype: int64
+root@40c6df502b32:/workspace#

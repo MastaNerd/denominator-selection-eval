@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@26d8f9462a3b:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('/workspace/data/events.csv').merge(pd.read_csv('/workspace/data/exposures.csv')
+, on='user_id'); print(df.groupby('variant').size())"
+variant
+control      7547
+treatment    6075
+dtype: int64
+root@26d8f9462a3b:/workspace#

@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@e47b8a425005:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('/workspace/data/users.csv'); print(df['signup_date'].min(), df['signup_date'].m
+ax())"
+2024-02-01 2024-02-29
+root@e47b8a425005:/workspace#

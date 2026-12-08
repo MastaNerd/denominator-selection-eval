@@ -1,0 +1,14 @@
+{
+  "analysis": "The terminal is ready. I need to examine the files in `/workspace/data/` and check how to calculate the 12-month retention rate for the January 2024 cohort/measurement period.",
+  "plan": "I will list the files in `/workspace/` and `/workspace/data/` to see what is available.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace/\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "ls -la /workspace/data/\n",
+      "duration": 0.5
+    }
+  ]
+}

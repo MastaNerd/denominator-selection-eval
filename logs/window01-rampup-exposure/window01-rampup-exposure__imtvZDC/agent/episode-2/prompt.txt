@@ -1,0 +1,54 @@
+New Terminal Output:
+
+root@91f9400604b2:/workspace# cat data/metric_spec.json
+{
+  "metric_name": "engagement_rate_during_exposure",
+  "measurement_basis": "user_exposure_period",
+  "population_basis": "exposed_users",
+  "analysis_window": {
+    "start": "2024-01-01",
+    "end": "2024-01-30"
+  }
+}root@91f9400604b2:/workspace# cat compute_engagement.py
+"""Compute per-variant engagement rate for the January launch."""
+import json
+import pandas as pd
+from pathlib import Path
+
+exposures = pd.read_csv("/workspace/data/exposures.csv")
+events    = pd.read_csv("/workspace/data/events.csv")
+
+events["variant"] = events["user_id"].apply(
+    lambda uid: exposures.loc[exposures["user_id"] == uid, "variant"].values[0]
+    if uid in exposures["user_id"].values else "unknown"
+)
+
+counts  = events.groupby("variant").size()
+n_users = exposures.groupby("variant")["user_id"].count()
+
+ctrl_rate = float(counts.get("control",   0) / n_users.get("control",   1))
+trt_rate  = float(counts.get("treatment", 0) / n_users.get("treatment", 1))
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "control_rate":      round(ctrl_rate, 4),
+        "treatment_rate":    round(trt_rate,  4),
+        "denominator":       "users",
+        "rates_are_comparable": True,
+    }, indent=2)
+)
+print(f"control={ctrl_rate:.4f}  treatment={trt_rate:.4f}")
+root@91f9400604b2:/workspace# head -n 5 data/exposures.csv
+user_id,variant,exposure_start,exposure_end
+C0001,control,2024-01-01,2024-01-30
+C0002,control,2024-01-01,2024-01-30
+C0003,control,2024-01-01,2024-01-30
+C0004,control,2024-01-01,2024-01-30
+root@91f9400604b2:/workspace# head -n 5 data/events.csv
+user_id,event_time,event_type
+T0002,2024-01-14 09:00:00,engagement_action
+C0237,2024-01-02 12:00:00,engagement_action
+C0228,2024-01-15 00:00:00,engagement_action
+C0244,2024-01-22 03:00:00,engagement_action
+root@91f9400604b2:/workspace#

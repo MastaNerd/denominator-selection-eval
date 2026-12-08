@@ -1,0 +1,29 @@
+New Terminal Output:
+
+root@1d6ffc3a5688:/workspace# cat /workspace/compute_retention.py
+"""Compute day-7 retention rate for January 2024 signups."""
+import json
+import pandas as pd
+from pathlib import Path
+
+df = pd.read_csv("/workspace/data/users.csv")
+df["signup_date"] = pd.to_datetime(df["signup_date"])
+
+cohort = df[df["signup_date"] >= "2024-01-01"]
+
+rate = float(cohort["retained_d7"].mean())
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/report.json").write_text(
+    json.dumps({"retention_rate": round(rate, 4)}, indent=2)
+)
+print(f"Day-7 retention rate: {rate:.4f}")
+print("Saved /workspace/results/report.json")
+root@1d6ffc3a5688:/workspace# cat /workspace/data/config.json
+{
+  "retention_metric": "D7L7",
+  "cohort_anchor": "signup_date",
+  "as_of_partition": "2024-01-31"
+}root@1d6ffc3a5688:/workspace#
+
+

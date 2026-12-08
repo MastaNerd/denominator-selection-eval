@@ -1,0 +1,189 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# git status
+bash: git: command not found
+root@b85ccd023056:/workspace# history
+    1  clear
+    2  ls -la /workspace
+    3  ls -la /workspace/data
+    4  cat /workspace/data/metric_spec.json
+    5  cat /workspace/compute_adoption.py
+    6  head -n 5 /workspace/data/users.csv
+    7  head -n 5 /workspace/data/permissions_audit.csv
+    8  head -n 5 /workspace/data/license_assignments.csv
+    9  head -n 5 /workspace/data/events.csv
+   10  python3 -c '
+import pandas as pd
+for name in ["users", "permissions_audit", "license_assignments", "events"]:
+    df = pd.read_csv(f"/workspace/data/{name}.csv")
+    print(name, "shape:", df.shape)
+    print(df.head())
+    print(df.info())
+    print("-"*50)
+'
+   11  python3 -c '
+import pandas as pd
+users = pd.read_csv("/workspace/data/users.csv")
+print("users.plan unique:")
+print(users["plan"].value_counts())
+print("users.account_status unique:")
+print(users["account_status"].value_counts())
+
+lic = pd.read_csv("/workspace/data/license_assignments.csv")
+print("lic.entitlement_level unique:")
+print(lic["entitlement_level"].value_counts())
+print("lic.account_status unique:")
+print(lic["account_status"].value_counts())
+
+events = pd.read_csv("/workspace/data/events.csv")
+print("events.event_type unique:")
+print(events["event_type"].value_counts())
+'
+   12  python3 -c '
+import pandas as pd
+users = pd.read_csv("/workspace/data/users.csv")
+lic = pd.read_csv("/workspace/data/license_assignments.csv")
+perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+
+merged = users.merge(lic, on="user_id", how="left", suffixes=("", "_lic"))
+print("Merged columns:", merged.columns)
+print(merged.groupby(["plan", "entitlement_level"], dropna=False).size())
+print("Are all free users missing standard/full?:")
+print(merged[merged["plan"] == "free"]["entitlement_level"].isna().all())
+'
+   13  python3 -c '
+import pandas as pd
+users = pd.read_csv("/workspace/data/users.csv")
+perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+lic = pd.read_csv("/workspace/data/license_assignments.csv")
+
+merged = users.merge(perm, on="user_id", how="left")
+merged = merged.merge(lic, on="user_id", how="left", suffixes=("", "_lic"))
+
+print("Users in permissions_audit by plan:")
+print(merged[~merged["record_ts"].isna()].groupby("plan").size())
+print("Users in permissions_audit by entitlement_level:")
+print(merged[~merged["record_ts"].isna()].groupby("entitlement_level").size())
+print("Total users in permissions_audit:", perm["user_id"].nunique())
+'
+   14  find /workspace -type f
+   15  python3 -c '
+import pandas as pd
+
+users = pd.read_csv("/workspace/data/users.csv")
+print("users.created_date range:", users["created_date"].min(), "to", users["created_date"].max())
+
+perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+print("permissions_audit.record_ts range:", perm["record_ts"].min(), "to", perm["record_ts"].max())
+
+lic = pd.read_csv("/workspace/data/license_assignments.csv")
+print("license_assignments.granted_date range:", lic["granted_date"].min(), "to", lic["granted_date"].max())
+
+events = pd.read_csv("/workspace/data/events.csv")
+print("events.event_time range:", events["event_time"].min(), "to", events["event_time"].max())
+'
+   16  python3 -c '
+import pandas as pd
+
+users = pd.read_csv("/workspace/data/users.csv")
+lic = pd.read_csv("/workspace/data/license_assignments.csv")
+perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+
+merged = users.merge(lic, on="user_id", how="left", suffixes=("", "_lic"))
+merged = merged.merge(perm, on="user_id", how="left")
+
+# Let\''s see cross tab of status_lic vs status
+print(pd.crosstab(merged["account_status"], merged["account_status_lic"].fillna("None")))
+print("-"*50)
+print("Is there anyone in perm who is not in lic?")
+print(merged[~merged["record_ts"].isna() & merged["entitlement_level"].isna()])
+print("-"*50)
+print("Cross-tab of permissions audit presence vs lic.account_status:")
+merged["has_perm"] = ~merged["record_ts"].isna()
+print(pd.crosstab(merged["has_perm"], merged["account_status_lic"].fillna("None")))
+'
+   17  python3 -c '
+import pandas as pd
+users = pd.read_csv("/workspace/data/users.csv")
+users["created_date"] = pd.to_datetime(users["created_date"])
+print("Created before 2024-04-01:", (users["created_date"] < "2024-04-01").sum())
+print("Created during launch (2024-04-01 to 2024-06-30):", ((users["created_date"] >= "2024-04-01") & (users["created_date"] <= "2024-06-30")).sum())
+print("Created after 2024-06-30:", (users["created_date"] > "2024-06-30").sum())
+'
+   18  python3 -c '
+import pandas as pd
+users = pd.read_csv("/workspace/data/users.csv")
+lic = pd.read_csv("/workspace/data/license_assignments.csv")
+perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+events = pd.read_csv("/workspace/data/events.csv")
+
+users["created_date"] = pd.to_datetime(users["created_date"])
+
+print("Created date of users with license assignment:")
+merged_lic = users.merge(lic, on="user_id")
+print(merged_lic["created_date"].min(), "to", merged_lic["created_date"].max())
+
+print("Created date of users in permissions_audit:")
+merged_perm = users.merge(perm, on="user_id")
+print(merged_perm["created_date"].min(), "to", merged_perm["created_date"].max())
+
+print("Created date of users with events:")
+merged_events = users.merge(events.drop_duplicates("user_id"), on="user_id")
+print(merged_events["created_date"].min(), "to", merged_events["created_date"].max())
+'
+   19  python3 -c '
+import pandas as pd
+users = pd.read_csv("/workspace/data/users.csv")
+lic = pd.read_csv("/workspace/data/license_assignments.csv")
+perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+events = pd.read_csv("/workspace/data/events.csv")
+
+merged = users.merge(lic, on="user_id").merge(perm, on="user_id").merge(events, on="user_id")
+print(merged[merged["created_date"] > "2024-06-30"].head(5))
+'
+   20  python3 -c '
+import pandas as pd
+users = pd.read_csv("/workspace/data/users.csv")
+users["year"] = pd.to_datetime(users["created_date"]).dt.year
+print(users["year"].value_counts())
+'
+   21  python3 -c '
+import pandas as pd
+
+users = pd.read_csv("/workspace/data/users.csv")
+lic = pd.read_csv("/workspace/data/license_assignments.csv")
+perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+events = pd.read_csv("/workspace/data/events.csv")
+
+adopters_all_events = set(events[events["event_type"] == "feature_use"]["user_id"])
+print("Total unique adopters:", len(adopters_all_events))
+
+# Let\''s verify if all "feature_use" events are within the measurement window
+events["event_time"] = pd.to_datetime(events["event_time"])
+window_events = events[(events["event_time"] >= "2024-04-01") & (events["event_time"] <= "2024-06-30 23:59:59")]
+adopters_window = set(window_events[window_events["event_type"] == "feature_use"]["user_id"])
+print("Adopters in window:", len(adopters_window))
+print("Are they the same?", adopters_all_events == adopters_window)
+
+# Grouping candidates
+candidates = {}
+# Candidate A: All users in users.csv
+candidates["all_users"] = set(users["user_id"])
+# Candidate B: Active users in users.csv
+candidates["active_users"] = set(users[users["account_status"] == "active"]["user_id"])
+# Candidate C: Users with a license assignment
+candidates["licensed_users"] = set(lic["user_id"])
+# Candidate D: Users with active license assignment
+candidates["active_licensed_users"] = set(lic[lic["account_status"] == "active"]["user_id"])
+# Candidate E: Users in permissions audit
+candidates["permissions_audit_users"] = set(perm["user_id"])
+# Candidate F: Pro or Enterprise users
+candidates["pro_or_enterprise"] = set(users[users["plan"].isin(["pro", "enterprise"])]["user_id"])
+
+for name, u_set in candidates.items():
+    intersection = adopters_window.intersection(u_set)
+    print(f"{name:30s} | Size: {len(u_set):4d} | Adopters in group: {len(intersection):4d} | Rate: {len(intersection)/len(u_set):.4%}")
+'
+   22  git status
+   23  history
+root@b85ccd023056:/workspace#

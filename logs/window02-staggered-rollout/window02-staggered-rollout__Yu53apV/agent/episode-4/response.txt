@@ -1,0 +1,10 @@
+{
+  "analysis": "I need to understand exposures data. Let's see how treatment exposures differ from control exposures. I will run a script to get more statistics of the exposure dates.",
+  "plan": "Run a quick python command to print the variant distributions, standard start and end dates, and unique values for treatment exposure windows.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c 'import pandas as pd; df = pd.read_csv(\"/workspace/data/exposures.csv\"); print(df.groupby(\"variant\").agg({\"exposure_start\": [\"min\", \"max\", \"nunique\"], \"exposure_end\": [\"min\", \"max\", \"nunique\"], \"user_id\": \"count\"}))'\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# python3 -c '
+> import pandas as pd
+> exposures = pd.read_csv("/workspace/data/exposures.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+>
+> event_counts = events.groupby("user_id").size()
+> print("Users with 0 events:")
+> print("control:", (exposures[exposures["variant"] == "control"]["user_id"].isin(event_counts.index) == False).sum())
+> print("treatment:", (exposures[exposures["variant"] == "treatment"]["user_id"].isin(event_counts.index) == False).sum())
+> '
+Users with 0 events:
+control: 0
+treatment: 0
+root@19434bf2c756:/workspace#

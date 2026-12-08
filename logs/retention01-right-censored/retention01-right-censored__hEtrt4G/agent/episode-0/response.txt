@@ -1,0 +1,14 @@
+{
+  "analysis": "Starting the task. We need to inspect the directory `/workspace` to locate the python script and the data.",
+  "plan": "I will run `ls -la` and view the contents of `/workspace/compute_retention.py` if it exists, as well as check the data directory.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "ls -la /workspace/data\n",
+      "duration": 0.5
+    }
+  ]
+}

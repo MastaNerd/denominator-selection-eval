@@ -1,0 +1,41 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> u = pd.read_csv("/workspace/data/users.csv")
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+> e = pd.read_csv("/workspace/data/events.csv")
+>
+> print("Users created date range:", u["created_date"].min(), "to", u["created_date"].max())
+> print("Permissions record_ts range:", p["record_ts"].min(), "to", p["record_ts"].max())
+> print("Licenses granted_date range:", l["granted_date"].min(), "to", l["granted_date"].max())
+> print("Events event_time range:", e["event_time"].min(), "to", e["event_time"].max())
+>
+> print("\nLicenses status check:")
+> print(l.groupby(["entitlement_level", "account_status"]).size())
+>
+> print("\nUsers plan and status check:")
+> print(u.groupby(["plan", "account_status"]).size())
+> '
+Users created date range: 2023-01-01 to 2025-09-26
+Permissions record_ts range: 2024-04-01T00:00:00.000000000 to 2024-04-15T13:00:00.000000000
+Licenses granted_date range: 2024-04-01 to 2024-04-17
+Events event_time range: 2024-04-01 00:00:00 to 2024-06-30 23:00:00
+
+Licenses status check:
+entitlement_level  account_status
+full               active            107
+                   suspended          13
+standard           active            253
+                   suspended          27
+dtype: int64
+
+Users plan and status check:
+plan        account_status
+enterprise  active            120
+free        active            550
+            inactive           50
+pro         active            280
+dtype: int64
+root@40c6df502b32:/workspace#

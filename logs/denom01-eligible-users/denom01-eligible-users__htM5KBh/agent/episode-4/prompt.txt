@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c 'import pandas as pd; df=pd.read_csv("/workspace/data/users.csv"); print("plan:", df["plan"].unique()); print("status:"
+, df["account_status"].unique())'
+plan: ['enterprise' 'pro' 'free']
+status: ['active' 'inactive']
+root@40c6df502b32:/workspace# python3 -c 'import pandas as pd; df=pd.read_csv("/workspace/data/license_assignments.csv"); print("entitlement:", df["entitlement_
+level"].unique()); print("status:", df["account_status"].unique())'
+entitlement: ['full' 'standard']
+status: ['suspended' 'active']
+root@40c6df502b32:/workspace# python3 -c 'import pandas as pd; df=pd.read_csv("/workspace/data/events.csv"); print("events:", df["event_type"].unique())'
+events: ['click' 'logout' 'feature_use' 'page_view' 'search']
+root@40c6df502b32:/workspace#

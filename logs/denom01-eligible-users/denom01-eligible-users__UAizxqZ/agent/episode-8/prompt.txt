@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# find /workspace -type f
+/workspace/compute_adoption.py
+/workspace/data/license_assignments.csv
+/workspace/data/permissions_audit.csv
+/workspace/data/metric_spec.json
+/workspace/data/users.csv
+/workspace/data/events.csv
+root@b85ccd023056:/workspace#

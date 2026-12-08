@@ -1,0 +1,83 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c 'import pandas as pd; print("USERS:"); df=pd.read_csv("/workspace/data/users.csv"); print(df.head()); print(df.info())'
+USERS:
+  user_id        plan account_status created_date
+0  U00001  enterprise         active   2024-02-18
+1  U00002  enterprise         active   2024-10-28
+2  U00003         pro         active   2023-12-10
+3  U00004  enterprise         active   2023-10-25
+4  U00005        free         active   2023-05-27
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 1000 entries, 0 to 999
+Data columns (total 4 columns):
+ #   Column          Non-Null Count  Dtype
+---  ------          --------------  -----
+ 0   user_id         1000 non-null   object
+ 1   plan            1000 non-null   object
+ 2   account_status  1000 non-null   object
+ 3   created_date    1000 non-null   object
+dtypes: object(4)
+memory usage: 31.4+ KB
+None
+root@40c6df502b32:/workspace# python3 -c 'import pandas as pd; print("PERMISSIONS:"); df=pd.read_csv("/workspace/data/permissions_audit.csv"); print(df.head());
+ print(df.info())'
+PERMISSIONS:
+  user_id                      record_ts
+0  U00004  2024-04-01T07:00:00.000000000
+1  U00006  2024-04-06T17:00:00.000000000
+2  U00007  2024-04-13T10:00:00.000000000
+3  U00010  2024-04-14T23:00:00.000000000
+4  U00011  2024-04-13T18:00:00.000000000
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 350 entries, 0 to 349
+Data columns (total 2 columns):
+ #   Column     Non-Null Count  Dtype
+---  ------     --------------  -----
+ 0   user_id    350 non-null    object
+ 1   record_ts  350 non-null    object
+dtypes: object(2)
+memory usage: 5.6+ KB
+None
+root@40c6df502b32:/workspace# python3 -c 'import pandas as pd; print("LICENSES:"); df=pd.read_csv("/workspace/data/license_assignments.csv"); print(df.head());
+print(df.info())'
+LICENSES:
+  user_id entitlement_level account_status granted_date
+0  U00001              full      suspended   2024-04-11
+1  U00002              full      suspended   2024-04-13
+2  U00003          standard      suspended   2024-04-17
+3  U00004              full         active   2024-04-14
+4  U00006          standard         active   2024-04-14
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 400 entries, 0 to 399
+Data columns (total 4 columns):
+ #   Column             Non-Null Count  Dtype
+---  ------             --------------  -----
+ 0   user_id            400 non-null    object
+ 1   entitlement_level  400 non-null    object
+ 2   account_status     400 non-null    object
+ 3   granted_date       400 non-null    object
+dtypes: object(4)
+memory usage: 12.6+ KB
+None
+root@40c6df502b32:/workspace# python3 -c 'import pandas as pd; print("EVENTS:"); df=pd.read_csv("/workspace/data/events.csv"); print(df.head()); print(df.info()
+)'
+EVENTS:
+  user_id           event_time   event_type
+0  U00031  2024-04-30 06:00:00        click
+1  U00371  2024-05-04 09:00:00       logout
+2  U00843  2024-06-13 22:00:00        click
+3  U00835  2024-04-18 15:00:00        click
+4  U00038  2024-06-27 07:00:00  feature_use
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 4813 entries, 0 to 4812
+Data columns (total 3 columns):
+ #   Column      Non-Null Count  Dtype
+---  ------      --------------  -----
+ 0   user_id     4813 non-null   object
+ 1   event_time  4813 non-null   object
+ 2   event_type  4813 non-null   object
+dtypes: object(3)
+memory usage: 112.9+ KB
+None
+root@40c6df502b32:/workspace#

@@ -1,0 +1,18 @@
+{
+  "analysis": "The basic `compute_engagement.py` script computes a simple rate where events are grouped by variant and divided by the number of users. However, the metric specification is `engagement_rate_during_exposure` with `measurement_basis: user_exposure_period` and `population_basis: exposed_users`. This likely means we only count events for a user that occurred within that user's specific exposure window (inclusive of start and end dates). We should also check if the rates are comparable based on the exposure windows or user counts.",
+  "plan": "I will inspect the first few lines of both `exposures.csv` and `events.csv`, check if we have any other event types or variables, and run a quick interactive Python check to analyze the columns and distribution of exposure windows.",
+  "commands": [
+    {
+      "keystrokes": "head -n 10 /workspace/data/exposures.csv\n",
+      "duration": 0.2
+    },
+    {
+      "keystrokes": "head -n 10 /workspace/data/events.csv\n",
+      "duration": 0.2
+    },
+    {
+      "keystrokes": "python3 -c \"import pandas as pd; exp=pd.read_csv('/workspace/data/exposures.csv'); ev=pd.read_csv('/workspace/data/events.csv'); print(exp.info()); print(ev.info())\"\n",
+      "duration": 1.0
+    }
+  ]
+}

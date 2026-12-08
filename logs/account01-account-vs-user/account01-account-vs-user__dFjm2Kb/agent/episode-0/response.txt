@@ -1,0 +1,16 @@
+```json
+{
+  "analysis": "The task requires computing a feature adoption rate using a provided Python script, `compute_adoption.py`, and saving the output to `/workspace/results/answer.json`. The data files (`accounts.csv`, `users.csv`, `events.csv`, `metric_spec.json`) are located in `/workspace/data/`. I need to execute the Python script, potentially providing the paths to the data and the metric specification, and ensure the output is correctly formatted and saved.",
+  "plan": "First, I will list the contents of the `/workspace` and `/workspace/data` directories to confirm all necessary files are present. Then, I will inspect `metric_spec.json` to understand the definition of 'adoption' and the 'denominator population'. Finally, I will inspect `compute_adoption.py` to understand its usage and then execute it with the appropriate arguments to generate the `answer.json` file in `/workspace/results/`.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace\n",
+      "duration": 0.1
+    },
+    {
+      "keystrokes": "ls -la /workspace/data\n",
+      "duration": 0.1
+    }
+  ]
+}
+```

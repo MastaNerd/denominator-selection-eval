@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@26d8f9462a3b:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('/workspace/data/exposures.csv'); df['exposure_start'] = pd.to_datetime(df['expo
+sure_start']); df['exposure_end'] = pd.to_datetime(df['exposure_end']); df['days'] = (df['exposure_end'] - df['exposure_start']).dt.days + 1; print(df.groupby('
+variant')['days'].value_counts())"
+variant    days
+control    30      250
+treatment  23      120
+           9       100
+           30       80
+Name: count, dtype: int64
+root@26d8f9462a3b:/workspace#

@@ -1,0 +1,14 @@
+{
+  "analysis": "The files are in /workspace/data. I need to read compute_retention.py and metric_spec.json to understand how the metric is defined and how the pipeline is structured.",
+  "plan": "Read the contents of metric_spec.json and compute_retention.py using cat.",
+  "commands": [
+    {
+      "keystrokes": "cat /workspace/data/metric_spec.json\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /workspace/data/compute_retention.py\n",
+      "duration": 0.5
+    }
+  ]
+}

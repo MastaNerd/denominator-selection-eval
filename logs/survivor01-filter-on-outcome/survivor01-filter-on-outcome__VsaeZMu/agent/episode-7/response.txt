@@ -1,0 +1,14 @@
+{
+  "analysis": "There are parsing errors due to backslashes or newline characters inside the json payload. Let's make sure our string is very clean and simple, avoiding multiline string variables or backslashes.",
+  "plan": "Write a script to do the full examination of the files and print the results.",
+  "commands": [
+    {
+      "keystrokes": "python3 /workspace/data/compute_retention.py\n",
+      "duration": 1.0
+    },
+    {
+      "keystrokes": "cat /workspace/answer.json\n",
+      "duration": 0.5
+    }
+  ]
+}

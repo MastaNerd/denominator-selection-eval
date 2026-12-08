@@ -1,0 +1,12 @@
+New Terminal Output:
+
+}root@642210164e9b:/workspace/data# find /workspace
+/workspace
+/workspace/answer.json
+/workspace/data
+/workspace/data/compute_activation.py
+/workspace/data/activation_events.csv
+/workspace/data/user_cohorts.csv
+/workspace/data/metric_spec.json
+/workspace/data/q1_registrations.csv
+root@642210164e9b:/workspace/data#

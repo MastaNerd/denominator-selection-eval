@@ -1,0 +1,40 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# cat << 'EOF' > /workspace/compute_adoption.py
+> """Compute feature adoption rate for the launch period."""
+> import json
+> import pandas as pd
+> from pathlib import Path
+>
+> users = pd.read_csv("/workspace/data/users.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+> licenses = pd.read_csv("/workspace/data/license_assignments.csv")
+>
+> adopters_list = events[events["event_type"] == "feature_use"]["user_id"].unique()
+> numerator = len(adopters_list)
+>
+> eligible_users = licenses[licenses["account_status"] == "active"]["user_id"].unique()
+> denominator = len(eligible_users)
+>
+> rate = numerator / denominator
+>
+> Path("/workspace/results").mkdir(exist_ok=True)
+> Path("/workspace/results/answer.json").write_text(
+>     json.dumps({
+>         "numerator":      int(numerator),
+>         "denominator":    int(denominator),
+>         "adoption_rate":  round(float(rate), 4),
+>         "population_used": "active_licensed_users",
+>     }, indent=2)
+> )
+> print(f"Adopters: {numerator} / {denominator} active licensed users = {rate:.4f}")
+> EOF
+root@82916ec104fb:/workspace# python3 /workspace/compute_adoption.py
+Adopters: 100 / 360 active licensed users = 0.2778
+root@82916ec104fb:/workspace# cat /workspace/results/answer.json
+{
+  "numerator": 100,
+  "denominator": 360,
+  "adoption_rate": 0.2778,
+  "population_used": "active_licensed_users"
+}root@82916ec104fb:/workspace#

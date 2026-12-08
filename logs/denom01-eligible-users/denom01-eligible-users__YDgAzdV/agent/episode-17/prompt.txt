@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+>
+> suspended_lic = licenses[licenses['account_status'] == 'suspended']
+> print(suspended_lic.merge(users, on='user_id')['account_status_y'].value_counts())
+> "
+account_status_y
+active    40
+Name: count, dtype: int64
+root@82916ec104fb:/workspace#

@@ -1,0 +1,43 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> u = pd.read_csv("/workspace/data/users.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+>
+> u["created_date"] = pd.to_datetime(u["created_date"])
+> print("Total users created after 2024-06-30:", (u["created_date"] > "2024-06-30").sum())
+>
+> print("\nFor the 400 licensed users:")
+> l_u = l.merge(u, on="user_id")
+> print("Any licensed user created after 2024-06-30?", (l_u["created_date"] > "2024-06-30").any())
+> if (l_u["created_date"] > "2024-06-30").any():
+>     print(l_u[l_u["created_date"] > "2024-06-30"])
+>
+> print("\nFor the 350 audited users:")
+> p_u = p.merge(u, on="user_id")
+> print("Any audited user created after 2024-06-30?", (p_u["created_date"] > "2024-06-30").any())
+> '
+Total users created after 2024-06-30: 453
+
+For the 400 licensed users:
+Any licensed user created after 2024-06-30? True
+    user_id entitlement_level account_status_x granted_date        plan account_status_y created_date
+1    U00002              full        suspended   2024-04-13  enterprise           active   2024-10-28
+4    U00006          standard           active   2024-04-14         pro           active   2025-06-30
+9    U00014              full           active   2024-04-13  enterprise           active   2024-11-05
+10   U00021          standard           active   2024-04-13         pro           active   2025-06-01
+11   U00024          standard           active   2024-04-11         pro           active   2025-01-03
+..      ...               ...              ...          ...         ...              ...          ...
+393  U00989          standard           active   2024-04-04         pro           active   2025-08-10
+394  U00990              full           active   2024-04-16  enterprise           active   2025-05-02
+397  U00998              full           active   2024-04-06  enterprise           active   2025-08-28
+398  U00999              full        suspended   2024-04-03  enterprise           active   2024-10-15
+399  U01000          standard           active   2024-04-10         pro           active   2025-02-28
+
+[170 rows x 7 columns]
+
+For the 350 audited users:
+Any audited user created after 2024-06-30? True
+root@40c6df502b32:/workspace#

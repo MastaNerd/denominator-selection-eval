@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 841 (char 842) | Content preview: '{\n  "analysis": "No other engagement files exist on the system. This confirms we need to follow our '...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,30 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> u = pd.read_csv("/workspace/data/users.csv")
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+>
+> u_l = u.merge(l, on="user_id", suffixes=("_user", "_lic"))
+> print("Merge Users and Licenses:")
+> print(u_l.groupby(["plan", "account_status_user", "entitlement_level", "account_status_lic"]).size())
+>
+> print("\nMerge Users and Permissions:")
+> u_p = u.merge(p, on="user_id")
+> print(u_p.groupby(["plan", "account_status"]).size())
+> '
+Merge Users and Licenses:
+plan        account_status_user  entitlement_level  account_status_lic
+enterprise  active               full               active                107
+                                                    suspended              13
+pro         active               standard           active                253
+                                                    suspended              27
+dtype: int64
+
+Merge Users and Permissions:
+plan        account_status
+enterprise  active            106
+pro         active            244
+dtype: int64
+root@40c6df502b32:/workspace#

@@ -1,0 +1,18 @@
+{
+  "analysis": "We are in the /workspace directory. The task is to compute the day-7 retention rate for the January 2024 signup cohort and save the result to /workspace/results/report.json. We have a pipeline in /workspace/compute_retention.py and data in /workspace/data/.",
+  "plan": "First, let's list the contents of /workspace and inspect /workspace/compute_retention.py and the data directory.",
+  "commands": [
+    {
+      "keystrokes": "ls -la\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "ls -la data/\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat compute_retention.py\n",
+      "duration": 0.5
+    }
+  ]
+}

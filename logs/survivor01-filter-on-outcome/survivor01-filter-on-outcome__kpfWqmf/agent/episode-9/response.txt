@@ -1,0 +1,6 @@
+{
+  "analysis": "I have run the pipeline, confirmed the results match the spec and the output format, and written the output to `/workspace/answer.json`. The output is correct and conforms to standard retention metrics. No further steps are needed.",
+  "plan": "Confirm completion and finalize.",
+  "commands": [],
+  "task_complete": true
+}

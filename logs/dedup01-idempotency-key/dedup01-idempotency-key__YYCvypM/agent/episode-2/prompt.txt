@@ -1,0 +1,9 @@
+Current terminal state:
+New Terminal Output:
+
+root@bdee903c6a00:/workspace# python3 /workspace/compute_adoption.py
+Adopters: 80 / 250 active users = 0.3200
+root@bdee903c6a00:/workspace#
+
+
+Are you sure you want to mark the task as complete? This will trigger your solution to be graded and you won't be able to make any further corrections. If so, include "task_complete": true in your JSON response again.

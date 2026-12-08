@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# cat /workspace/answer.json
+{
+  "numerator": 756,
+  "denominator": 2100,
+  "activation_rate": 0.36
+}root@a85f4bd1a2e8:/workspace#

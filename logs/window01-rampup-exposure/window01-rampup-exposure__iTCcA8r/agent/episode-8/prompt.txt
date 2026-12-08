@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 940 (char 941) | Content preview: '{\n  "analysis": "Wait, all 14873 events in the dataset are *already* within the exposure window! Let'...
+
+Please fix these issues and provide a proper JSON response.

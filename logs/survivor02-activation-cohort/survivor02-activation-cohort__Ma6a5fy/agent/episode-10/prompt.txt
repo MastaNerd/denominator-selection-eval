@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@612927bc2316:/workspace/data# wc -l *
+   757 activation_events.csv
+    21 compute_activation.py
+     8 metric_spec.json
+  2101 q1_registrations.csv
+  9001 user_cohorts.csv
+ 11888 total
+root@612927bc2316:/workspace/data#

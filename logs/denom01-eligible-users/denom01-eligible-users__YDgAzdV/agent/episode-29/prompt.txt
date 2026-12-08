@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# find / -name "*.py" ! -path "/usr/*" ! -path "/var/*" 2>/dev/null
+/etc/python3.13/sitecustomize.py
+/workspace/compute_adoption.py
+root@82916ec104fb:/workspace#

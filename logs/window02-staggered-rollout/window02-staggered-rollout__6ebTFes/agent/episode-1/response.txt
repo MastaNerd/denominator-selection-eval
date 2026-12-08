@@ -1,0 +1,15 @@
+{
+  "analysis": "I need to understand the contents and format of the input CSV files (`exposures.csv` and `events.csv`) to calculate the metric correctly.",
+  "plan": "I will run head on both CSV files to inspect their structure and values.",
+  "commands": [
+    {
+      "keystrokes": "head -n 20 /workspace/data/exposures.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "head -n 20 /workspace/data/events.csv\n",
+      "duration": 0.5
+    }
+  ],
+  "task_complete": false
+}

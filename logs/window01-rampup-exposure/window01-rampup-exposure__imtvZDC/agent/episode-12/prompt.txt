@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@91f9400604b2:/workspace# python3 -c "
+> import pandas as pd
+> exposures = pd.read_csv('data/exposures.csv')
+> print('Total rows:', len(exposures))
+> print('Unique user_id:', exposures['user_id'].nunique())
+> "
+Total rows: 600
+Unique user_id: 600
+root@91f9400604b2:/workspace#

@@ -1,0 +1,18 @@
+New Terminal Output:
+
+}root@f882de0fa9e7:/workspace# python3 -c '
+> import pandas as pd
+> exp = pd.read_csv("/workspace/data/exposures.csv")
+> evt = pd.read_csv("/workspace/data/events.csv")
+>
+> # check if any events user is not in exposures
+> missing_users = set(evt["user_id"]) - set(exp["user_id"])
+> print("Missing users in exposures:", missing_users)
+>
+> # check if any exposures user has no events
+> no_event_users = set(exp["user_id"]) - set(evt["user_id"])
+> print("Users with no events:", len(no_event_users))
+> '
+Missing users in exposures: set()
+Users with no events: 0
+root@f882de0fa9e7:/workspace#

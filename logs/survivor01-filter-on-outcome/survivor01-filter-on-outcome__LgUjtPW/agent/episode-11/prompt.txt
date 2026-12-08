@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@c9a0cb32f70a:/workspace# python3 -c "import pandas as pd; u = pd.read_csv('/workspace/data/user_cohorts.csv'); a = pd.read_csv('/workspace/data/active_user
+s.csv'); r = pd.read_csv('/workspace/data/retention_events.csv'); print(u.head(10))"
+  user_id
+0  U00001
+1  U00002
+2  U00003
+3  U00004
+4  U00005
+5  U00006
+6  U00007
+7  U00008
+8  U00009
+9  U00010
+root@c9a0cb32f70a:/workspace#

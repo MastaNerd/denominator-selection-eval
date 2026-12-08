@@ -1,0 +1,16 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# python3 -c '
+> import pandas as pd
+> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+> act = pd.read_csv("/workspace/data/activation_events.csv")
+> print("reg signup_month unique:", reg["signup_month"].value_counts())
+> print("act activation_month unique:", act["activation_month"].value_counts())
+> '
+reg signup_month unique: signup_month
+2024-Q1    2100
+Name: count, dtype: int64
+act activation_month unique: activation_month
+2024-Q1    756
+Name: count, dtype: int64
+root@a85f4bd1a2e8:/workspace#

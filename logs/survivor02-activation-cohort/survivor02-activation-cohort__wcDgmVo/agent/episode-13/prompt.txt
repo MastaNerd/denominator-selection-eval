@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# ps -ef
+bash: ps: command not found
+root@a85f4bd1a2e8:/workspace# find / -name "*.db" -o -name "*.sqlite" 2>/dev/null
+root@a85f4bd1a2e8:/workspace#

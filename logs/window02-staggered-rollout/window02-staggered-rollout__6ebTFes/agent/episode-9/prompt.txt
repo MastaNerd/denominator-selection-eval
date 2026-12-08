@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 652 (char 653) | Content preview: '{\n  "analysis": "There are exactly 0 events outside the exposure windows. Every event occurs within '...
+
+Please fix these issues and provide a proper JSON response.

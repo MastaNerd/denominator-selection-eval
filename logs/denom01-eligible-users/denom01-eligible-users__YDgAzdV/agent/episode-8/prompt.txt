@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+>
+> users['created_date'] = pd.to_datetime(users['created_date'])
+>
+> print('Users with licenses max created date:', users[users['user_id'].isin(licenses['user_id'])]['created_date'].max())
+> print('Users with permissions max created date:', users[users['user_id'].isin(permissions['user_id'])]['created_date'].max())
+> print('Users with events max created date:', users[users['user_id'].isin(events['user_id'])]['created_date'].max())
+> "
+Users with licenses max created date: 2025-09-23 00:00:00
+Users with permissions max created date: 2025-09-21 00:00:00
+Users with events max created date: 2025-09-26 00:00:00
+root@82916ec104fb:/workspace#

@@ -1,0 +1,14 @@
+New Terminal Output:
+
+}root@ad037e407e94:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/sessions.csv'); print(df.groupby('user_id')['group'].nunique().describe()
+)"
+count    600.0
+mean       1.0
+std        0.0
+min        1.0
+25%        1.0
+50%        1.0
+75%        1.0
+max        1.0
+Name: group, dtype: float64
+root@ad037e407e94:/workspace#

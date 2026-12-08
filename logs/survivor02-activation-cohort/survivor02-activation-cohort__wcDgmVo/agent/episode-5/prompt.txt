@@ -1,0 +1,50 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# wc -l /workspace/data/*.csv
+   757 /workspace/data/activation_events.csv
+  2101 /workspace/data/q1_registrations.csv
+  9001 /workspace/data/user_cohorts.csv
+ 11859 total
+root@a85f4bd1a2e8:/workspace# python3 -c '
+> import pandas as pd
+> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+> act = pd.read_csv("/workspace/data/activation_events.csv")
+> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+> print(reg.head(10))
+> print(act.head(10))
+> print(coh.head(10))
+> '
+  user_id signup_month
+0  U00011      2024-Q1
+1  U00013      2024-Q1
+2  U00014      2024-Q1
+3  U00015      2024-Q1
+4  U00021      2024-Q1
+5  U00028      2024-Q1
+6  U00029      2024-Q1
+7  U00035      2024-Q1
+8  U00037      2024-Q1
+9  U00038      2024-Q1
+  user_id activation_month
+0  U00014          2024-Q1
+1  U00028          2024-Q1
+2  U00037          2024-Q1
+3  U00041          2024-Q1
+4  U00043          2024-Q1
+5  U00052          2024-Q1
+6  U00060          2024-Q1
+7  U00070          2024-Q1
+8  U00072          2024-Q1
+9  U00079          2024-Q1
+  user_id
+0  U00001
+1  U00002
+2  U00003
+3  U00004
+4  U00005
+5  U00006
+6  U00007
+7  U00008
+8  U00009
+9  U00010
+root@a85f4bd1a2e8:/workspace#

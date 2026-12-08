@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# cat /workspace/results/answer.json
+{
+  "numerator": 100,
+  "denominator": 350,
+  "adoption_rate": 0.2857,
+  "population_used": "rollout_eligible_user_base"
+}root@b85ccd023056:/workspace#

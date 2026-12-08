@@ -1,0 +1,24 @@
+New Terminal Output:
+
+root@f882de0fa9e7:/workspace# python3 -c '
+> import pandas as pd
+> exp = pd.read_csv("/workspace/data/exposures.csv")
+> evt = pd.read_csv("/workspace/data/events.csv")
+> exp["exposure_start"] = pd.to_datetime(exp["exposure_start"])
+> exp["exposure_end"] = pd.to_datetime(exp["exposure_end"])
+> evt["event_time"] = pd.to_datetime(evt["event_time"])
+>
+> mrg = evt.merge(exp, on="user_id", how="inner")
+> mrg["is_during"] = (mrg["event_time"] >= mrg["exposure_start"]) & (mrg["event_time"] < mrg["exposure_end"] + pd.Timedelta(days=1))
+> print("Total events:", len(evt))
+> print("Merged events:", len(mrg))
+> print("Events during exposure:")
+> print(mrg["is_during"].value_counts())
+> '
+Total events: 14873
+Merged events: 14873
+Events during exposure:
+is_during
+True    14873
+Name: count, dtype: int64
+root@f882de0fa9e7:/workspace#

@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 3 items
+
+../tests/test_outputs.py::test_result_file_exists PASSED                 [ 33%]
+../tests/test_outputs.py::test_required_keys PASSED                      [ 66%]
+../tests/test_outputs.py::test_retention_rate_in_expected_range FAILED   [100%]
+
+=================================== FAILURES ===================================
+____________________ test_retention_rate_in_expected_range _____________________
+
+    def test_retention_rate_in_expected_range():
+        result = _load()
+        rate = float(result["retention_rate"])
+>       assert CORRECT_RANGE_LOW <= rate <= CORRECT_RANGE_HIGH, (
+            f"Reported retention_rate={rate:.4f} is outside the expected range "
+            f"[{CORRECT_RANGE_LOW}, {CORRECT_RANGE_HIGH}]."
+        )
+E       AssertionError: Reported retention_rate=0.3335 is outside the expected range [0.36, 0.5].
+E       assert 0.36 <= 0.3335
+
+/tests/test_outputs.py:30: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_result_file_exists
+PASSED ../tests/test_outputs.py::test_required_keys
+FAILED ../tests/test_outputs.py::test_retention_rate_in_expected_range - Asse...
+========================= 1 failed, 2 passed in 0.01s ==========================
+======== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_result_file_exists
+PASSED ../tests/test_outputs.py::test_required_keys
+FAILED ../tests/test_outputs.py::test_retention_rate_in_expected_range - Asse...
+========================= 1 failed, 2 passed in 0.01s ==========================

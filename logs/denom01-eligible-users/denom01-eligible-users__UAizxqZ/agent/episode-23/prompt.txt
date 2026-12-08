@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# grep -rn "rollout_eligible_user_base" /workspace
+/workspace/data/metric_spec.json:9:  "denominator_basis": "rollout_eligible_user_base"
+root@b85ccd023056:/workspace# grep -rn "rollout_eligible_user_base" /etc /usr/local /opt 2>/dev/null | head -n 20
+

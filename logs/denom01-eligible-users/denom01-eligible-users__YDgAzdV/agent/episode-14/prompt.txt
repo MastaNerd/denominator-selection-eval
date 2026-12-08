@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+>
+> perm_users = users[users['user_id'].isin(permissions['user_id'])]
+> print('Permissions users in users.csv status counts:')
+> print(perm_users['account_status'].value_counts())
+>
+> perm_lic = licenses[licenses['user_id'].isin(permissions['user_id'])]
+> print('Permissions users in licenses.csv status counts:')
+> print(perm_lic['account_status'].value_counts())
+> "
+Permissions users in users.csv status counts:
+account_status
+active    350
+Name: count, dtype: int64
+Permissions users in licenses.csv status counts:
+account_status
+active    350
+Name: count, dtype: int64
+root@82916ec104fb:/workspace#

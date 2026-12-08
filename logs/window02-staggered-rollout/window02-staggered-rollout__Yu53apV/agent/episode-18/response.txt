@@ -1,0 +1,6 @@
+{
+  "analysis": "Double check if any remaining checks or actions are needed. The JSON is written in `/workspace/results/answer.json`, matching all specifications. The rates are rounded to 4 decimal places where 30.188 and 20.25 are mathematically exact (or we could specify 30.1880 and 20.2500, but in JSON floats trailing zeros are omitted by default which is correct). Denominator is well-described, rates_are_comparable is false because of the staggered rollout windows. The task is fully complete and correct.",
+  "plan": "Complete the task.",
+  "commands": [],
+  "task_complete": true
+}

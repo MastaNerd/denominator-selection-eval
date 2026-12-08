@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# python3 -c "
+> import pandas as pd
+> exp = pd.read_csv('/workspace/data/exposures.csv')
+> ev = pd.read_csv('/workspace/data/events.csv')
+> print('Events user count:', ev['user_id'].nunique())
+> print('Exposures user count:', exp['user_id'].nunique())
+> print('Events users not in exposures:', set(ev['user_id']) - set(exp['user_id']))
+> "
+Events user count: 600
+Exposures user count: 600
+Events users not in exposures: set()
+root@3a9b605abe37:/workspace#

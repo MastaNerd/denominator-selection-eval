@@ -1,0 +1,20 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# python3 -c '
+> import pandas as pd
+> exposures = pd.read_csv("/workspace/data/exposures.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+> print("Exposures tail:")
+> print(exposures.groupby("variant").head(2))
+> print("Event times min/max:")
+> print(events["event_time"].min(), events["event_time"].max())
+> '
+Exposures tail:
+    user_id    variant exposure_start exposure_end
+0     C0001    control     2024-01-01   2024-01-30
+1     C0002    control     2024-01-01   2024-01-30
+250   T0001  treatment     2024-01-01   2024-01-30
+251   T0002  treatment     2024-01-01   2024-01-30
+Event times min/max:
+2024-01-01 00:00:00 2024-01-30 23:00:00
+root@19434bf2c756:/workspace#

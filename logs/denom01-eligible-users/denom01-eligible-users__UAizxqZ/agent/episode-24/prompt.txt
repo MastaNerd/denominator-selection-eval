@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# grep -rn "rollout_eligible_user_base" /etc /usr/local /opt 2>/dev/null | head -n 20
+root@b85ccd023056:/workspace# python3 -c "import pandas as pd; lic = pd.read_csv('/workspace/data/license_assignments.csv'); perm = pd.read_csv('/workspace/data
+/permissions_audit.csv'); m = lic.merge(perm, on='user_id'); m['granted_date'] = pd.to_datetime(m['granted_date']); m['record_ts'] = pd.to_datetime(m['record_ts
+']); print((m['record_ts'].dt.date >= m['granted_date'].dt.date).value_counts()); print((m['record_ts'].dt.date < m['granted_date'].dt.date).value_counts())"
+False    181
+True     169
+Name: count, dtype: int64
+True     181
+False    169
+Name: count, dtype: int64
+root@b85ccd023056:/workspace#

@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# find / -name "*adoption*" -o -name "*rollout*" 2>/dev/null | grep -v "/usr" | grep -v "/lib" | grep -v "/proc" | grep -v "/sys"
+/workspace/compute_adoption.py
+root@40c6df502b32:/workspace#

@@ -1,0 +1,62 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> u = pd.read_csv("/workspace/data/users.csv")
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+> e = pd.read_csv("/workspace/data/events.csv")
+>
+> active_licenses = l[l["account_status"] == "active"]
+> missing_perm = active_licenses[~active_licenses["user_id"].isin(p["user_id"])]
+> print("Users with active license but no permission audit:")
+> print(missing_perm)
+>
+> print("\nDo they have any events?")
+> print(e[e["user_id"].isin(missing_perm["user_id"])]
+>       .groupby(["user_id", "event_type"]).size())
+> '
+Users with active license but no permission audit:
+    user_id entitlement_level account_status granted_date
+19   U00041          standard         active   2024-04-06
+21   U00043          standard         active   2024-04-13
+24   U00047          standard         active   2024-04-17
+108  U00266          standard         active   2024-04-05
+111  U00271          standard         active   2024-04-12
+307  U00741              full         active   2024-04-12
+314  U00760          standard         active   2024-04-08
+346  U00870          standard         active   2024-04-06
+376  U00941          standard         active   2024-04-04
+393  U00989          standard         active   2024-04-04
+
+Do they have any events?
+user_id  event_type
+U00041   click         1
+         logout        2
+         page_view     2
+U00043   click         2
+         page_view     2
+U00047   click         1
+         logout        1
+         page_view     3
+U00266   click         2
+         page_view     2
+         search        1
+U00271   click         2
+         logout        1
+         page_view     2
+U00741   click         2
+         logout        1
+         page_view     2
+U00760   click         2
+         logout        1
+         page_view     2
+U00870   click         3
+         page_view     3
+U00941   logout        1
+         page_view     4
+U00989   click         2
+         page_view     2
+         search        2
+dtype: int64
+root@40c6df502b32:/workspace#

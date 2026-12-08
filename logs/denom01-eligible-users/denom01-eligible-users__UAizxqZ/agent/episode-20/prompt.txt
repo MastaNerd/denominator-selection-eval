@@ -1,0 +1,17 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c "import pandas as pd; events = pd.read_csv('/workspace/data/events.csv'); missing = ['U00041', 'U00043', 'U00047', 'U00
+266', 'U00271', 'U00741', 'U00760', 'U00870', 'U00941', 'U00989']; print(events[events['user_id'].isin(missing)]['user_id'].value_counts())"
+user_id
+U00989    6
+U00870    6
+U00760    5
+U00741    5
+U00271    5
+U00266    5
+U00047    5
+U00941    5
+U00041    5
+U00043    4
+Name: count, dtype: int64
+root@b85ccd023056:/workspace#

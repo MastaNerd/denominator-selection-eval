@@ -1,0 +1,117 @@
+{
+    "id": "e03a1eba-8654-4035-a8a1-9301e4844bdb",
+    "task_name": "dedup01-idempotency-key",
+    "trial_name": "dedup01-idempotency-key__YYCvypM",
+    "trial_uri": "logs/dedup01-idempotency-key/dedup01-idempotency-key__YYCvypM",
+    "task_id": {
+        "path": "samples/dedup01-idempotency-key"
+    },
+    "source": null,
+    "task_checksum": "97914e20d3950310cdb4674e76323b651222cb95d2de52e45a743e2e047513ba",
+    "config": {
+        "task": {
+            "path": "samples/dedup01-idempotency-key",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "dedup01-idempotency-key__YYCvypM",
+        "trials_dir": "jobs/2026-06-01__14-41-56",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "gemini/gemini-2.5-flash",
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "a8a5db31-a4d7-47d9-8eb4-9c7505bd108d"
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gemini-2.5-flash",
+            "provider": "gemini"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 5646,
+        "n_cache_tokens": 2011,
+        "n_output_tokens": 853,
+        "cost_usd": 0.00328333,
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 3,
+            "api_request_times_msec": [
+                2832.7560424804688,
+                1473.1388092041016,
+                1437.3271465301514
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-06-01T18:41:58.006744Z",
+    "finished_at": "2026-06-01T18:42:18.498883Z",
+    "environment_setup": {
+        "started_at": "2026-06-01T18:41:58.138209Z",
+        "finished_at": "2026-06-01T18:42:00.075327Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-06-01T18:42:00.075378Z",
+        "finished_at": "2026-06-01T18:42:06.687191Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-06-01T18:42:06.687273Z",
+        "finished_at": "2026-06-01T18:42:14.572207Z"
+    },
+    "verifier": {
+        "started_at": "2026-06-01T18:42:14.847300Z",
+        "finished_at": "2026-06-01T18:42:16.399960Z"
+    },
+    "step_results": null
+}

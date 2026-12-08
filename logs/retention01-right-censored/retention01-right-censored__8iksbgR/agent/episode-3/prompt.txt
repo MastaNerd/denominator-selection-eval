@@ -1,0 +1,6 @@
+New Terminal Output:
+
+}root@1d6ffc3a5688:/workspace# python3 /workspace/compute_retention.py
+Day-7 retention rate: 0.3335
+Saved /workspace/results/report.json
+root@1d6ffc3a5688:/workspace#

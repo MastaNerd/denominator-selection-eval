@@ -1,0 +1,31 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+>
+> permissions['record_ts'] = pd.to_datetime(permissions['record_ts'])
+> max_perm_date = permissions['record_ts'].max()
+>
+> active_lic = licenses[licenses['account_status'] == 'active']
+> not_in_perm = active_lic[~active_lic['user_id'].isin(permissions['user_id'])]
+>
+> print('Max permission grant timestamp:', max_perm_date)
+> print('Licensed users without permissions and their granted_dates:')
+> print(not_in_perm[['user_id', 'granted_date']])
+> "
+Max permission grant timestamp: 2024-04-15 13:00:00
+Licensed users without permissions and their granted_dates:
+    user_id granted_date
+19   U00041   2024-04-06
+21   U00043   2024-04-13
+24   U00047   2024-04-17
+108  U00266   2024-04-05
+111  U00271   2024-04-12
+307  U00741   2024-04-12
+314  U00760   2024-04-08
+346  U00870   2024-04-06
+376  U00941   2024-04-04
+393  U00989   2024-04-04
+root@82916ec104fb:/workspace#

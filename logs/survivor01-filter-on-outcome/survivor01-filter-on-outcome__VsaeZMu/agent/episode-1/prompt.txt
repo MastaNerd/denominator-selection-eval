@@ -1,0 +1,41 @@
+New Terminal Output:
+root@e11f480e4d08:/workspace# ls -la /workspace/
+total 12
+drwxr-xr-x 1 root root 4096 May 21 23:30 .
+drwxr-xr-x 1 root root 4096 May 22 19:59 ..
+drwxr-xr-x 2 root root 4096 May 21 23:30 data
+root@e11f480e4d08:/workspace# ls -la /workspace/data/
+total 132
+drwxr-xr-x 2 root root  4096 May 21 23:30 .
+drwxr-xr-x 1 root root  4096 May 21 23:30 ..
+-rw-r--r-- 1 root root 21921 May 21 23:30 active_users.csv
+-rw-r--r-- 1 root root   644 May 21 23:30 compute_retention.py
+-rw-r--r-- 1 root root   305 May 21 23:30 metric_spec.json
+-rw-r--r-- 1 root root 18020 May 21 23:30 retention_events.csv
+-rw-r--r-- 1 root root 70008 May 21 23:30 user_cohorts.csv
+root@e11f480e4d08:/workspace#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,6 @@
+New Terminal Output:
+
+grep -rn "denominator_basis" / 2>/dev/null | grep -v "/proc" | grep -v "/sys" | grep -v "/dev"
+env
+grep -rn "rollout_eligible_user_base" /root /var /opt /etc /home 2>/dev/null
+

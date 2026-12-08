@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+>
+> # Filter active users
+> active_users = users[users['account_status'] == 'active']
+> # Filter active license assignments
+> active_licenses = licenses[licenses['account_status'] == 'active']
+>
+> # Intersection
+> active_users_with_active_lic = active_users[active_users['user_id'].isin(active_licenses['user_id'])]
+> print('Active users with active license:', len(active_users_with_active_lic))
+> "
+Active users with active license: 360
+root@82916ec104fb:/workspace#

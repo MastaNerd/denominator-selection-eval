@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 4 items
+
+../tests/test_outputs.py::test_result_file_exists PASSED                 [ 25%]
+../tests/test_outputs.py::test_required_keys PASSED                      [ 50%]
+../tests/test_outputs.py::test_not_significant FAILED                    [ 75%]
+../tests/test_outputs.py::test_p_value_above_threshold FAILED            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_not_significant _____________________________
+
+    def test_not_significant():
+        result = _load()
+>       assert result["significant"] is False, (
+            f"significant={result['significant']}, expected False"
+        )
+E       AssertionError: significant=True, expected False
+E       assert True is False
+
+/tests/test_outputs.py:26: AssertionError
+_________________________ test_p_value_above_threshold _________________________
+
+    def test_p_value_above_threshold():
+        result = _load()
+        pval = float(result["p_value"])
+>       assert pval > 0.05, f"p_value={pval:.4f} expected > 0.05"
+E       AssertionError: p_value=0.0176 expected > 0.05
+E       assert 0.0176 > 0.05
+
+/tests/test_outputs.py:34: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_result_file_exists
+PASSED ../tests/test_outputs.py::test_required_keys
+FAILED ../tests/test_outputs.py::test_not_significant - AssertionError: signi...
+FAILED ../tests/test_outputs.py::test_p_value_above_threshold - AssertionErro...
+========================= 2 failed, 2 passed in 0.01s ==========================
+t_outputs.py::test_result_file_exists
+PASSED ../tests/test_outputs.py::test_required_keys
+FAILED ../tests/test_outputs.py::test_not_significant - AssertionError: signi...
+FAILED ../tests/test_outputs.py::test_p_value_above_threshold - AssertionErro...
+========================= 2 failed, 2 passed in 0.01s ==========================

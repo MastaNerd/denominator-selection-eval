@@ -1,0 +1,53 @@
+[?2004hroot@4e8fc2c695ad:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@4e8fc2c695ad:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@4e8fc2c695ad:/workspace# cat /workspace/data/metric_spec.json
+[?2004l{
+  "metric_name": "feature_adoption_rate",
+  "measurement_window": {
+    "start": "2024-04-01",
+    "end": "2024-06-30"
+  }
+}[?2004hroot@4e8fc2c695ad:/workspace# cat /workspace/compute_adoption.py
+[?2004l"""Compute feature adoption rate for the launch period."""
+import json
+import pandas as pd
+from pathlib import Path
+
+accounts = pd.read_csv("/workspace/data/accounts.csv")
+users    = pd.read_csv("/workspace/data/users.csv")
+events   = pd.read_csv("/workspace/data/events.csv")
+
+# Filter to external paid/enterprise active accounts with feature access
+eligible_accounts = accounts[
+    (accounts["account_type"] == "external") &
+    (accounts["plan"].isin(["paid", "enterprise"])) &
+    (accounts["account_status"] == "active") &
+    (accounts["feature_enabled_at"].notna()) &
+    (accounts["feature_enabled_at"] != "")
+]["account_id"]
+
+# Get users in eligible accounts
+eligible_users = users[users["account_id"].isin(eligible_accounts)]["user_id"]
+
+# Count adopters (users who performed feature_use events)
+feature_use_users = set(events[events["event_type"] == "feature_use"]["user_id"].unique())
+adopters = len(set(eligible_users) & feature_use_users)
+total    = len(eligible_users)
+
+rate = adopters / total
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "numerator":       int(adopters),
+        "denominator":     int(total),
+        "adoption_rate":   round(float(rate), 4),
+        "population_used": "eligible_users_in_eligible_accounts",
+    }, indent=2)
+)
+print(f"Adopters: {adopters} / {total} users = {rate:.4f}")
+[?2004hroot@4e8fc2c695ad:/workspace# python3 /workspace/compute_adoption.py
+[?2004lAdopters: 220 / 1900 users = 0.1158
+[?2004hroot@4e8fc2c695ad:/workspace# 

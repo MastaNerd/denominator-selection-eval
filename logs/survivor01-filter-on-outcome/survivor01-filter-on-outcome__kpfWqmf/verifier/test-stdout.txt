@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 5 items
+
+../tests/test_outputs.py::test_result_file_exists PASSED                 [ 20%]
+../tests/test_outputs.py::test_required_keys PASSED                      [ 40%]
+../tests/test_outputs.py::test_numerator_is_retained_users PASSED        [ 60%]
+../tests/test_outputs.py::test_denominator_is_original_cohort FAILED     [ 80%]
+../tests/test_outputs.py::test_retention_rate_in_expected_range FAILED   [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_denominator_is_original_cohort ______________________
+
+    def test_denominator_is_original_cohort():
+        result = _load()
+        expected = _expected()
+        denom = int(result["denominator"])
+>       assert denom == expected["denominator"], f"denominator={denom}"
+E       AssertionError: denominator=1460
+E       assert 1460 == 10000
+
+/tests/test_outputs.py:60: AssertionError
+____________________ test_retention_rate_in_expected_range _____________________
+
+    def test_retention_rate_in_expected_range():
+        result = _load()
+        rate = float(result["retention_rate"])
+>       assert 0.10 <= rate <= 0.16, f"retention_rate={rate:.4f}"
+E       AssertionError: retention_rate=0.8219
+E       assert 0.8219 <= 0.16
+
+/tests/test_outputs.py:66: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_result_file_exists
+PASSED ../tests/test_outputs.py::test_required_keys
+PASSED ../tests/test_outputs.py::test_numerator_is_retained_users
+FAILED ../tests/test_outputs.py::test_denominator_is_original_cohort - Assert...
+FAILED ../tests/test_outputs.py::test_retention_rate_in_expected_range - Asse...
+========================= 2 failed, 3 passed in 0.28s ==========================
+.py::test_required_keys
+PASSED ../tests/test_outputs.py::test_numerator_is_retained_users
+FAILED ../tests/test_outputs.py::test_denominator_is_original_cohort - Assert...
+FAILED ../tests/test_outputs.py::test_retention_rate_in_expected_range - Asse...
+========================= 2 failed, 3 passed in 0.28s ==========================

@@ -1,0 +1,10 @@
+{
+  "analysis": "Starting the task. I need to explore the `/workspace/data/` directory to understand the files and run/modify `compute_retention.py` to get the correct 12-month retention rate and write it to `/workspace/answer.json`.",
+  "plan": "First, I will run `ls -la /workspace/data/` to see the available files. Then, I will examine `metric_spec.json` and `compute_retention.py` to understand the logic and how to run it.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace/data/\n",
+      "duration": 0.5
+    }
+  ]
+}

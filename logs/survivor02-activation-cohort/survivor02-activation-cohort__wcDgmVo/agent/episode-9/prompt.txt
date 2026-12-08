@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# python3 -c '
+> import pandas as pd
+> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+> act = pd.read_csv("/workspace/data/activation_events.csv")
+> print("reg unique values in signup_month:", reg["signup_month"].unique())
+> print("act unique values in activation_month:", act["activation_month"].unique())
+> '
+reg unique values in signup_month: ['2024-Q1']
+act unique values in activation_month: ['2024-Q1']
+root@a85f4bd1a2e8:/workspace#

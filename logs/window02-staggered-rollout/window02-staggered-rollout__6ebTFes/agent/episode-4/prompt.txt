@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# python3 -c '
+> import pandas as pd
+> events = pd.read_csv("/workspace/data/events.csv")
+> print(events["event_type"].value_counts())
+> print(events.head())
+> '
+event_type
+engagement_action    13622
+Name: count, dtype: int64
+  user_id           event_time         event_type
+0   T0106  2024-01-19 04:00:00  engagement_action
+1   C0122  2024-01-24 02:00:00  engagement_action
+2   C0018  2024-01-20 21:00:00  engagement_action
+3   T0143  2024-01-08 11:00:00  engagement_action
+4   T0066  2024-01-10 21:00:00  engagement_action
+root@19434bf2c756:/workspace#

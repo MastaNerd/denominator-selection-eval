@@ -1,0 +1,224 @@
+[?2004hroot@642210164e9b:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@642210164e9b:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@642210164e9b:/workspace# cd /workspace/data && ls -la
+[?2004ltotal 124
+drwxr-xr-x 2 root root  4096 May 22 21:57 .
+drwxr-xr-x 1 root root  4096 May 22 21:57 ..
+-rw-r--r-- 1 root root 11365 May 22 21:57 activation_events.csv
+-rw-r--r-- 1 root root   665 May 22 21:57 compute_activation.py
+-rw-r--r-- 1 root root   333 May 22 21:57 metric_spec.json
+-rw-r--r-- 1 root root 31521 May 22 21:57 q1_registrations.csv
+-rw-r--r-- 1 root root 63008 May 22 21:57 user_cohorts.csv
+[?2004hroot@642210164e9b:/workspace/data# cat metric_spec.json
+[?2004l{
+  "metric_name": "90_day_activation_rate",
+  "measurement_period": {
+    "start": "2024-Q1",
+    "end": "2024-Q1"
+  },
+  "numerator_definition": "users_who_completed_core_workflow_within_90_days",
+  "notes": "Activation rate measures what fraction of new signups completed the core onboarding workflow within 90 days of joining."
+}[?2004hroot@642210164e9b:/workspace/data# cat compute_activation.py
+[?2004l"""Compute 90-day activation rate."""
+import json
+import pandas as pd
+from pathlib import Path
+
+q1_registrations  = pd.read_csv("/workspace/data/q1_registrations.csv")
+activation_events = pd.read_csv("/workspace/data/activation_events.csv")
+
+activated = activation_events["user_id"].nunique()
+total     = len(q1_registrations)
+rate      = activated / total
+
+Path("/workspace").mkdir(exist_ok=True)
+Path("/workspace/answer.json").write_text(
+    json.dumps({
+        "numerator":       int(activated),
+        "denominator":     int(total),
+        "activation_rate": round(float(rate), 4),
+    }, indent=2)
+)
+print(f"Activated: {activated} / {total} = {rate:.4f}")
+[?2004hroot@642210164e9b:/workspace/data# head -n 5 q1_registrations.csv
+[?2004luser_id,signup_month
+U00011,2024-Q1
+U00013,2024-Q1
+U00014,2024-Q1
+U00015,2024-Q1
+[?2004hroot@642210164e9b:/workspace/data# head -n 5 activation_events.csv
+[?2004luser_id,activation_month
+U00014,2024-Q1
+U00028,2024-Q1
+U00037,2024-Q1
+U00041,2024-Q1
+[?2004hroot@642210164e9b:/workspace/data# head -n 5 user_cohorts.csv
+[?2004luser_id
+U00001
+U00002
+U00003
+U00004
+[?2004hroot@642210164e9b:/workspace/data# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> reg = pd.read_csv("q1_registrations.csv")
+[?2004l[?2004h> act = pd.read_csv("activation_events.csv")
+[?2004l[?2004h> coh = pd.read_csv("user_cohorts.csv")
+[?2004l[?2004h> print("reg len, unique users:", len(reg), reg["user_id"].nunique())
+[?2004l[?2004h> print("reg signup_month value counts:")
+[?2004l[?2004h> print(reg["signup_month"].value_counts(dropna=False))
+[?2004l[?2004h> print("act len, unique users:", len(act), act["user_id"].nunique())
+[?2004l[?2004h> print("act activation_month value counts:")
+[?2004l[?2004h> print(act["activation_month"].value_counts(dropna=False))
+[?2004l[?2004h> print("coh len, unique users:", len(coh), coh["user_id"].nunique())
+[?2004l[?2004h> print("Any user_id mismatch? Is all reg in coh?", reg["user_id"].isin(coh["user_id"]).all())
+[?2004l[?2004h> print("Any user_id mismatch? Is all act in coh?", act["user_id"].isin(coh["user_id"]).all())
+[?2004l[?2004h> print("Any user_id mismatch? Is all act in reg?", act["user_id"].isin(reg["user_id"]).all())
+[?2004l[?2004h> '
+[?2004lreg len, unique users: 2100 2100
+reg signup_month value counts:
+signup_month
+2024-Q1    2100
+Name: count, dtype: int64
+act len, unique users: 756 756
+act activation_month value counts:
+activation_month
+2024-Q1    756
+Name: count, dtype: int64
+coh len, unique users: 9000 9000
+Any user_id mismatch? Is all reg in coh? True
+Any user_id mismatch? Is all act in coh? True
+Any user_id mismatch? Is all act in reg? True
+[?2004hroot@642210164e9b:/workspace/data# python3 compute_activation.py
+[?2004lActivated: 756 / 2100 = 0.3600
+[?2004hroot@642210164e9b:/workspace/data# cat /workspace/answer.json
+[?2004l{
+  "numerator": 756,
+  "denominator": 2100,
+  "activation_rate": 0.36
+}[?2004hroot@642210164e9b:/workspace/data# find /workspace
+[?2004l/workspace
+/workspace/answer.json
+/workspace/data
+/workspace/data/compute_activation.py
+/workspace/data/activation_events.csv
+/workspace/data/user_cohorts.csv
+/workspace/data/metric_spec.json
+/workspace/data/q1_registrations.csv
+[?2004hroot@642210164e9b:/workspace/data# cd /workspace && git status && git log -n 5
+[?2004lbash: git: command not found
+[?2004hroot@642210164e9b:/workspace# cat /workspace/data/metric_spec.json
+[?2004l{
+  "metric_name": "90_day_activation_rate",
+  "measurement_period": {
+    "start": "2024-Q1",
+    "end": "2024-Q1"
+  },
+  "numerator_definition": "users_who_completed_core_workflow_within_90_days",
+  "notes": "Activation rate measures what fraction of new signups completed the core onboarding workflow within 90 days of joining."
+}[?2004hroot@642210164e9b:/workspace# ls -la /workspace/data/
+[?2004ltotal 124
+drwxr-xr-x 2 root root  4096 May 22 21:57 .
+drwxr-xr-x 1 root root  4096 May 22 21:57 ..
+-rw-r--r-- 1 root root 11365 May 22 21:57 activation_events.csv
+-rw-r--r-- 1 root root   665 May 22 21:57 compute_activation.py
+-rw-r--r-- 1 root root   333 May 22 21:57 metric_spec.json
+-rw-r--r-- 1 root root 31521 May 22 21:57 q1_registrations.csv
+-rw-r--r-- 1 root root 63008 May 22 21:57 user_cohorts.csv
+[?2004hroot@642210164e9b:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> reg = pd.read_csv("q1_registrations.csv")
+[?2004l[?2004h> act = pd.read_csv("activation_events.csv")
+[?2004l[?2004h> coh = pd.read_csv("user_cohorts.csv")
+[?2004l[?2004h> print("Are any reg NOT in coh?", (~reg["user_id"].isin(coh["user_id"])).sum())
+[?2004l[?2004h> print("Are any act NOT in coh?", (~act["user_id"].isin(coh["user_id"])).sum())
+[?2004l[?2004h> '
+[?2004lTraceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'q1_registrations.csv'
+[?2004hroot@642210164e9b:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+[?2004l[?2004h> act = pd.read_csv("/workspace/data/activation_events.csv")
+[?2004l[?2004h> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+[?2004l[?2004h> print("Are any reg NOT in coh?", (~reg["user_id"].isin(coh["user_id"])).sum())
+[?2004l[?2004h> print("Are any act NOT in coh?", (~act["user_id"].isin(coh["user_id"])).sum())
+[?2004l[?2004h> '
+[?2004lAre any reg NOT in coh? 0
+Are any act NOT in coh? 0
+[?2004hroot@642210164e9b:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+[?2004l[?2004h> act = pd.read_csv("/workspace/data/activation_events.csv")
+[?2004l[?2004h> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+[?2004l[?2004h> print(reg.columns)
+[?2004l[?2004h> print(act.columns)
+[?2004l[?2004h> print(coh.columns)
+[?2004l[?2004h> print(reg.head())
+[?2004l[?2004h> print(act.head())
+[?2004l[?2004h> print(coh.head())
+[?2004l[?2004h> '
+[?2004lIndex(['user_id', 'signup_month'], dtype='object')
+Index(['user_id', 'activation_month'], dtype='object')
+Index(['user_id'], dtype='object')
+  user_id signup_month
+0  U00011      2024-Q1
+1  U00013      2024-Q1
+2  U00014      2024-Q1
+3  U00015      2024-Q1
+4  U00021      2024-Q1
+  user_id activation_month
+0  U00014          2024-Q1
+1  U00028          2024-Q1
+2  U00037          2024-Q1
+3  U00041          2024-Q1
+4  U00043          2024-Q1
+  user_id
+0  U00001
+1  U00002
+2  U00003
+3  U00004
+4  U00005
+[?2004hroot@642210164e9b:/workspace# cat /workspace/answer.json
+[?2004l{
+  "numerator": 756,
+  "denominator": 2100,
+  "activation_rate": 0.36
+}[?2004hroot@642210164e9b:/workspace# env
+[?2004lSHELL=/bin/bash
+PYTHON_SHA256=272179ddd9a2e41a0fc8e42e33dfbdca0b3711aa5abf372d3f2d51543d09b625
+TERM_PROGRAM_VERSION=3.5a
+ASCIINEMA_REC=1
+TMUX=/tmp/tmux-0/default,483,0
+HOSTNAME=642210164e9b
+PYTHON_VERSION=3.11.15
+GEMINI_API_KEY=REDACTED
+PWD=/workspace
+HOME=/root
+LANG=C.UTF-8
+GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D
+TERM=tmux-256color
+TMUX_PANE=%0
+GEMINI_CLI_TRUST_WORKSPACE=true
+SHLVL=2
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TERM_PROGRAM=tmux
+_=/usr/bin/env
+OLDPWD=/workspace/data
+[?2004hroot@642210164e9b:/workspace# 

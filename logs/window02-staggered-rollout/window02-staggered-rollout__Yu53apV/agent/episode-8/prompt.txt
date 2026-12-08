@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@26d8f9462a3b:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('/workspace/data/events.csv').merge(pd.read_csv('/workspace/data/exposures.csv')
+, on='user_id'); df['event_time'] = pd.to_datetime(df['event_time']); df['exposure_start'] = pd.to_datetime(df['exposure_start']); df['exposure_end'] = pd.to_da
+tetime(df['exposure_end']); df['in_exposure'] = (df['event_time'].dt.date >= df['exposure_start'].dt.date) & (df['event_time'].dt.date <= df['exposure_end'].dt.
+date); print(df['in_exposure'].value_counts())"
+in_exposure
+True    13622
+Name: count, dtype: int64
+root@26d8f9462a3b:/workspace#

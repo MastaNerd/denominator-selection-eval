@@ -1,0 +1,11 @@
+New Terminal Output:
+
+}root@e11f480e4d08:/workspace# python3 -c "import pandas as pd; u = pd.read_csv('/workspace/data/user_cohorts.csv'); a = pd.read_csv('/workspace/data/active_use
+rs.csv'); r = pd.read_csv('/workspace/data/retention_events.csv'); print(u.columns); print(a.columns); print(r.columns); print(len(u), len(a), len(r))" > /works
+pace/test_output.txt
+root@e11f480e4d08:/workspace# cat /workspace/test_output.txt
+Index(['user_id'], dtype='object')
+Index(['user_id', 'signup_month'], dtype='object')
+Index(['user_id', 'event_month'], dtype='object')
+10000 1460 1200
+root@e11f480e4d08:/workspace#

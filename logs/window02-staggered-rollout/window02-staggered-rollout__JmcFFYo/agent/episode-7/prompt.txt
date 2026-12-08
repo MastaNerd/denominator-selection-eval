@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 6 column 35 (char 1145) | Content preview: '{\n  "analysis": "All events in events.csv lie within the user\'s exposure window (0 events out of bou'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,14 @@
+{
+  "analysis": "I am starting by listing the contents of the `/workspace` directory to see the script and data directory.",
+  "plan": "I will run `ls -la` and inspect the contents of `/workspace/compute_retention.py` using `cat`.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /workspace/compute_retention.py\n",
+      "duration": 0.5
+    }
+  ]
+}

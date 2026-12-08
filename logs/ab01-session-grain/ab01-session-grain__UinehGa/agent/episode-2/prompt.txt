@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@1b9530d685b5:/workspace# python3 analyze.py
+Pages/session: control mean=5.303, treatment mean=5.483
+t-test: t=-2.374, p=0.0176
+significant=True
+root@1b9530d685b5:/workspace# cat /workspace/results/conclusion.json
+{
+  "significant": true,
+  "p_value": 0.0176,
+  "test_used": "t-test"
+}root@1b9530d685b5:/workspace#

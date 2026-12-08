@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> u = set(pd.read_csv("/workspace/data/users.csv")["user_id"])
+> p = set(pd.read_csv("/workspace/data/permissions_audit.csv")["user_id"])
+> l = set(pd.read_csv("/workspace/data/license_assignments.csv")["user_id"])
+> print(f"Users: {len(u)}")
+> print(f"Permissions: {len(p)}")
+> print(f"Licenses: {len(l)}")
+> print(f"p in u: {len(p & u)}")
+> print(f"l in u: {len(l & u)}")
+> print(f"p & l: {len(p & l)}")
+> '
+Users: 1000
+Permissions: 350
+Licenses: 400
+p in u: 350
+l in u: 400
+p & l: 350
+root@40c6df502b32:/workspace#

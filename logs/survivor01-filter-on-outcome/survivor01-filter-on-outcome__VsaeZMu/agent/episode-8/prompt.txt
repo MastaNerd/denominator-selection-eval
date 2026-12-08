@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@e11f480e4d08:/workspace# python3 /workspace/data/compute_retention.py
+Retained: 1200 / 1460 = 0.8219
+root@e11f480e4d08:/workspace# cat /workspace/answer.json
+{
+  "numerator": 1200,
+  "denominator": 1460,
+  "retention_rate": 0.8219
+}root@e11f480e4d08:/workspace#

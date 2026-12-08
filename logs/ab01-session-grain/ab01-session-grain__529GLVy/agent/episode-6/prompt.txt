@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 1591 (char 1592) | Content preview: '{\n  "analysis": "No git. Let\'s look at the result `/workspace/results/conclusion.json` that was gene'...
+
+Please fix these issues and provide a proper JSON response.

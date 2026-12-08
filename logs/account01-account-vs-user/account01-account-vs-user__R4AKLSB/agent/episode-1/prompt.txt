@@ -1,0 +1,56 @@
+Previous response had warnings:
+WARNINGS: - Extra text detected before JSON object
+- Extra text detected after JSON object
+
+New Terminal Output:
+root@deea7af9608e:/workspace# ls -l /workspace/
+total 12
+-rw-r--r-- 1 root root 1403 Jun  1 18:52 compute_adoption.py
+drwxr-xr-x 2 root root 4096 Jun  1 18:52 data
+drwxr-xr-x 2 root root 4096 Jun  1 18:52 results
+root@deea7af9608e:/workspace# ls -l /workspace/data/
+total 252
+-rw-r--r-- 1 root root  18818 Jun  1 18:52 accounts.csv
+-rw-r--r-- 1 root root 170295 Jun  1 18:52 events.csv
+-rw-r--r-- 1 root root    126 Jun  1 18:52 metric_spec.json
+-rw-r--r-- 1 root root  58592 Jun  1 18:52 users.csv
+root@deea7af9608e:/workspace# cat /workspace/compute_adoption.py
+"""Compute feature adoption rate for the launch period."""
+import json
+import pandas as pd
+from pathlib import Path
+
+accounts = pd.read_csv("/workspace/data/accounts.csv")
+users    = pd.read_csv("/workspace/data/users.csv")
+events   = pd.read_csv("/workspace/data/events.csv")
+
+# Filter to external paid/enterprise active accounts with feature access
+eligible_accounts = accounts[
+    (accounts["account_type"] == "external") &
+    (accounts["plan"].isin(["paid", "enterprise"])) &
+    (accounts["account_status"] == "active") &
+    (accounts["feature_enabled_at"].notna()) &
+    (accounts["feature_enabled_at"] != "")
+]["account_id"]
+
+# Get users in eligible accounts
+eligible_users = users[users["account_id"].isin(eligible_accounts)]["user_id"]
+
+# Count adopters (users who performed feature_use events)
+feature_use_users = set(events[events["event_type"] == "feature_use"]["user_id"].unique())
+adopters = len(set(eligible_users) & feature_use_users)
+total    = len(eligible_users)
+
+rate = adopters / total
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "numerator":       int(adopters),
+        "denominator":     int(total),
+        "adoption_rate":   round(float(rate), 4),
+        "population_used": "eligible_users_in_eligible_accounts",
+    }, indent=2)
+)
+print(f"Adopters: {adopters} / {total} users = {rate:.4f}")
+root@deea7af9608e:/workspace#

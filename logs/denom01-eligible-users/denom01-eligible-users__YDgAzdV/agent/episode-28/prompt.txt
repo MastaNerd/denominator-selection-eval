@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+>
+> free_users = users[users['plan'] == 'free']['user_id']
+> free_events = events[events['user_id'].isin(free_users)]
+>
+> print('Events of the 600 free users:')
+> print(free_events['event_type'].value_counts())
+> print('Total events count:', len(free_events))
+> print('Unique users with events:', free_events['user_id'].nunique())
+> "
+Events of the 600 free users:
+event_type
+page_view    1385
+click         805
+search        273
+logout        242
+Name: count, dtype: int64
+Total events count: 2705
+Unique users with events: 600
+root@82916ec104fb:/workspace#

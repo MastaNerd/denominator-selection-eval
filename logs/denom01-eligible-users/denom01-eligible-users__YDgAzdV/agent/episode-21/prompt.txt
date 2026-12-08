@@ -1,0 +1,20 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> events = pd.read_csv('/workspace/data/events.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+>
+> feature_events = events[events['event_type'] == 'feature_use']
+> merged = feature_events.merge(permissions, on='user_id')
+>
+> merged['event_time'] = pd.to_datetime(merged['event_time'])
+> merged['record_ts'] = pd.to_datetime(merged['record_ts'])
+>
+> after_perm = merged['event_time'] >= merged['record_ts']
+> print('Total feature_use events:', len(feature_events))
+> print('Feature events after permission granted:', after_perm.sum())
+> "
+Total feature_use events: 321
+Feature events after permission granted: 296
+root@82916ec104fb:/workspace#

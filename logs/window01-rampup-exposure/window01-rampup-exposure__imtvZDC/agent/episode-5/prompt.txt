@@ -1,0 +1,20 @@
+New Terminal Output:
+
+root@91f9400604b2:/workspace# python3 -c "
+> import pandas as pd
+> exposures = pd.read_csv('data/exposures.csv')
+> events = pd.read_csv('data/events.csv')
+> df = events.merge(exposures, on='user_id')
+> df['event_time'] = pd.to_datetime(df['event_time'])
+> df['exposure_start'] = pd.to_datetime(df['exposure_start'])
+> df['exposure_end'] = pd.to_datetime(df['exposure_end'])
+>
+> # Let's check how many events are outside [exposure_start, exposure_end + 1 day - epsilon]
+> # Actually, if exposure_end is inclusive, it means events can happen up to 23:59:59 of exposure_end.
+> df['within'] = (df['event_time'] >= df['exposure_start']) & (df['event_time'] < df['exposure_end'] + pd.Timedelta(days=1))
+> print(df['within'].value_counts())
+> "
+within
+True    14873
+Name: count, dtype: int64
+root@91f9400604b2:/workspace#

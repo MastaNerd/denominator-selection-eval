@@ -1,0 +1,22 @@
+New Terminal Output:
+
+root@e11f480e4d08:/workspace# cat << 'EOF' > inspect_data.py
+> import pandas as pd
+> cohorts = pd.read_csv('/workspace/data/user_cohorts.csv')
+> active = pd.read_csv('/workspace/data/active_users.csv')
+> events = pd.read_csv('/workspace/data/retention_events.csv')
+> print("active signup_month counts:")
+> print(active['signup_month'].value_counts())
+> print("events event_month counts:")
+> print(events['event_month'].value_counts())
+> EOF
+root@e11f480e4d08:/workspace# python3 inspect_data.py
+active signup_month counts:
+signup_month
+2024-01    1460
+Name: count, dtype: int64
+events event_month counts:
+event_month
+2025-01    1200
+Name: count, dtype: int64
+root@e11f480e4d08:/workspace#

@@ -1,0 +1,14 @@
+{
+  "analysis": "The script `/workspace/compute_retention.py` already implements the logic to compute the day-7 retention rate for January 2024 signups and outputs it to `/workspace/results/report.json`. Let's inspect the `data/config.json` file as well and run the python script.",
+  "plan": "I will run the Python script to compute the retention rate and output the JSON file, and then verify the results and `data/config.json` content.",
+  "commands": [
+    {
+      "keystrokes": "cat data/config.json\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "python3 compute_retention.py\n",
+      "duration": 1.0
+    }
+  ]
+}

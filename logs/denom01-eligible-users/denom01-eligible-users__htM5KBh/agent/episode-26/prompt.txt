@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# find /root -type f
+/root/.profile
+/root/.bashrc
+/root/.config/asciinema/install-id
+/root/.wget-hsts
+/root/.python_history
+root@40c6df502b32:/workspace#

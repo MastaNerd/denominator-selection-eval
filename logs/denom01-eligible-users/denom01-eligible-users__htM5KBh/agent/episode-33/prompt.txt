@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 578 (char 579) | Content preview: '{\n  "analysis": "The code ran successfully and generated the results with a denominator of 360 and a'...
+
+Please fix these issues and provide a proper JSON response.

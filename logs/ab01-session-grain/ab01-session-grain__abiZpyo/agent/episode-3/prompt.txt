@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@062f4fcd7091:/workspace# cat /workspace/results/conclusion.json
+{
+  "significant": true,
+  "p_value": 0.0176,
+  "test_used": "t-test"
+}root@062f4fcd7091:/workspace#

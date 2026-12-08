@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# python3 -c '
+> import pandas as pd
+> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+> act = pd.read_csv("/workspace/data/activation_events.csv")
+> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+> print("Reg in Cohort:", reg["user_id"].isin(coh["user_id"]).sum())
+> print("Act in Cohort:", act["user_id"].isin(coh["user_id"]).sum())
+> print("Act in Reg:", act["user_id"].isin(reg["user_id"]).sum())
+> print("Are act user_ids unique?", act["user_id"].nunique() == len(act))
+> print("Are reg user_ids unique?", reg["user_id"].nunique() == len(reg))
+> '
+Reg in Cohort: 2100
+Act in Cohort: 756
+Act in Reg: 756
+Are act user_ids unique? True
+Are reg user_ids unique? True
+root@a85f4bd1a2e8:/workspace#

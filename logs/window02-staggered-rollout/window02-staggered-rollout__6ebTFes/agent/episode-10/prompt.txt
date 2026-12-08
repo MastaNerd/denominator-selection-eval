@@ -1,0 +1,29 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# python3 -c '
+> import pandas as pd
+> exposures = pd.read_csv("/workspace/data/exposures.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+> exposures["exposure_start"] = pd.to_datetime(exposures["exposure_start"])
+> exposures["exposure_end"] = pd.to_datetime(exposures["exposure_end"])
+> exposures["exposure_days"] = (exposures["exposure_end"] - exposures["exposure_start"]).dt.days + 1
+> event_counts = events.groupby("user_id").size().rename("event_count")
+> user_stats = exposures.merge(event_counts, on="user_id", how="left").fillna(0)
+>
+> # Group by variant and exposure start
+> summary = user_stats.groupby(["variant", "exposure_start"]).agg(
+>     n_users=("user_id", "count"),
+>     total_events=("event_count", "sum"),
+>     total_days=("exposure_days", "sum")
+> )
+> summary["events_per_user"] = summary["total_events"] / summary["n_users"]
+> summary["events_per_user_day"] = summary["total_events"] / summary["total_days"]
+> print(summary)
+> '
+                          n_users  total_events  total_days  events_per_user  events_per_user_day
+variant   exposure_start
+control   2024-01-01          250          7547        7500        30.188000             1.006267
+treatment 2024-01-01           80          2370        2400        29.625000             0.987500
+          2024-01-08          120          2771        2760        23.091667             1.003986
+          2024-01-22          100           934         900         9.340000             1.037778
+root@19434bf2c756:/workspace#

@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@e11f480e4d08:/workspace# python3 -c '
+> import pandas as pd
+> cohorts = pd.read_csv("/workspace/data/user_cohorts.csv")
+> active = pd.read_csv("/workspace/data/active_users.csv")
+> events = pd.read_csv("/workspace/data/retention_events.csv")
+> print("cohorts:", len(cohorts), cohorts["user_id"].nunique())
+> print("active:", len(active), active["user_id"].nunique())
+> print("events:", len(events), events["user_id"].nunique())
+> print("Active in cohorts:", active["user_id"].isin(cohorts["user_id"]).sum())
+> print("Events in cohorts:", events["user_id"].isin(cohorts["user_id"]).sum())
+> print("Events in active:", events["user_id"].isin(active["user_id"]).sum())
+> '
+cohorts: 10000 10000
+active: 1460 1460
+events: 1200 1200
+Active in cohorts: 1460
+Events in cohorts: 1200
+Events in active: 1200
+root@e11f480e4d08:/workspace#

@@ -1,0 +1,41 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+> users = pd.read_csv("/workspace/data/users.csv")
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+> perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+>
+> active_lic = lic[lic["account_status"] == "active"]
+> perm_users = set(perm["user_id"])
+>
+> missing = active_lic[~active_lic["user_id"].isin(perm_users)]
+> print(missing)
+> print("-"*50)
+> # merge missing with users to see their plans and created_dates
+> print(users[users["user_id"].isin(missing["user_id"])])
+> '
+    user_id entitlement_level account_status granted_date
+19   U00041          standard         active   2024-04-06
+21   U00043          standard         active   2024-04-13
+24   U00047          standard         active   2024-04-17
+108  U00266          standard         active   2024-04-05
+111  U00271          standard         active   2024-04-12
+307  U00741              full         active   2024-04-12
+314  U00760          standard         active   2024-04-08
+346  U00870          standard         active   2024-04-06
+376  U00941          standard         active   2024-04-04
+393  U00989          standard         active   2024-04-04
+--------------------------------------------------
+    user_id        plan account_status created_date
+40   U00041         pro         active   2023-01-29
+42   U00043         pro         active   2023-03-12
+46   U00047         pro         active   2023-05-02
+265  U00266         pro         active   2024-10-02
+270  U00271         pro         active   2024-08-22
+740  U00741  enterprise         active   2023-09-23
+759  U00760         pro         active   2025-03-01
+869  U00870         pro         active   2023-06-06
+940  U00941         pro         active   2024-10-10
+988  U00989         pro         active   2025-08-10
+root@b85ccd023056:/workspace#

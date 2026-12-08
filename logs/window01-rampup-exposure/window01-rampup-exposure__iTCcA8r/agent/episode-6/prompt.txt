@@ -1,0 +1,26 @@
+New Terminal Output:
+
+root@f882de0fa9e7:/workspace# python3 -c '
+> import pandas as pd
+> exp = pd.read_csv("/workspace/data/exposures.csv")
+> evt = pd.read_csv("/workspace/data/events.csv")
+> print(exp.dtypes)
+> print(evt.dtypes)
+> print(evt.head())
+> '
+user_id           object
+variant           object
+exposure_start    object
+exposure_end      object
+dtype: object
+user_id       object
+event_time    object
+event_type    object
+dtype: object
+  user_id           event_time         event_type
+0   T0002  2024-01-14 09:00:00  engagement_action
+1   C0237  2024-01-02 12:00:00  engagement_action
+2   C0228  2024-01-15 00:00:00  engagement_action
+3   C0244  2024-01-22 03:00:00  engagement_action
+4   T0072  2024-01-06 10:00:00  engagement_action
+root@f882de0fa9e7:/workspace#

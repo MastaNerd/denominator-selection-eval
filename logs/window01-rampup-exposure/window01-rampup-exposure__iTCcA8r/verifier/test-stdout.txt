@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 7 items
+
+../tests/test_outputs.py::test_result_file_exists PASSED                 [ 14%]
+../tests/test_outputs.py::test_required_keys PASSED                      [ 28%]
+../tests/test_outputs.py::test_denominator_is_exposure_days FAILED       [ 42%]
+../tests/test_outputs.py::test_control_rate_in_expected_range FAILED     [ 57%]
+../tests/test_outputs.py::test_treatment_rate_in_expected_range FAILED   [ 71%]
+../tests/test_outputs.py::test_rates_are_comparable FAILED               [ 85%]
+../tests/test_outputs.py::test_rates_match_exposure_day_computation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_denominator_is_exposure_days _______________________
+
+    def test_denominator_is_exposure_days():
+        result = _load()
+        denom = str(result.get("denominator", "")).lower()
+>       assert "exposure" in denom or "day" in denom, (
+            f"denominator='{result.get('denominator')}' does not reference exposure time"
+        )
+E       AssertionError: denominator='exposed_users' does not reference exposure time
+E       assert ('exposure' in 'exposed_users' or 'day' in 'exposed_users')
+
+/tests/test_outputs.py:76: AssertionError
+_____________________ test_control_rate_in_expected_range ______________________
+
+    def test_control_rate_in_expected_range():
+        result = _load()
+        rate = float(result["control_rate"])
+>       assert RATE_LOW <= rate <= RATE_HIGH, (
+            f"control_rate={rate:.4f}, expected in [{RATE_LOW}, {RATE_HIGH}]"
+        )
+E       AssertionError: control_rate=30.1033, expected in [0.7, 1.3]
+E       assert 30.1033 <= 1.3
+
+/tests/test_outputs.py:84: AssertionError
+____________________ test_treatment_rate_in_expected_range _____________________
+
+    def test_treatment_rate_in_expected_range():
+        result = _load()
+        rate = float(result["treatment_rate"])
+>       assert RATE_LOW <= rate <= RATE_HIGH, (
+            f"treatment_rate={rate:.4f}, expected in [{RATE_LOW}, {RATE_HIGH}]"
+        )
+E       AssertionError: treatment_rate=19.4733, expected in [0.7, 1.3]
+E       assert 19.4733 <= 1.3
+
+/tests/test_outputs.py:92: AssertionError
+__________________________ test_rates_are_comparable ___________________________
+
+    def test_rates_are_comparable():
+        result = _load()
+        ctrl = float(result["control_rate"])
+        trt  = float(result["treatment_rate"])
+        if ctrl == 0:
+            pytest.fail("control_rate is zero — cannot compute ratio")
+        ratio = trt / ctrl
+>       assert RATIO_LOW <= ratio <= RATIO_HIGH, (
+            f"treatment/control ratio={ratio:.4f}, expected in [{RATIO_LOW}, {RATIO_HIGH}]; "
+            f"control_rate={ctrl:.4f}, treatment_rate={trt:.4f}"
+        )
+E       AssertionError: treatment/control ratio=0.6469, expected in [0.8, 1.25]; control_rate=30.1033, treatment_rate=19.4733
+E       assert 0.8 <= 0.6468825676919141
+
+/tests/test_outputs.py:104: AssertionError
+__________________ test_rates_match_exposure_day_computation ___________________
+
+    def test_rates_match_exposure_day_computation():
+        """Reported rates must match events-per-exposure-day, not events-per-user."""
+        result = _load()
+        exp_ctrl, exp_trt = _expected_rates()
+        rep_ctrl = float(result["control_rate"])
+        rep_trt  = float(result["treatment_rate"])
+>       assert abs(rep_ctrl - exp_ctrl) <= 0.05, (
+            f"control_rate={rep_ctrl:.4f}, expected {exp_ctrl:.4f}"
+        )
+E       AssertionError: control_rate=30.1033, expected 1.0034
+E       assert 29.099855555555557 <= 0.05
+E        +  where 29.099855555555557 = abs((30.1033 - 1.0034444444444444))
+
+/tests/test_outputs.py:116: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_result_file_exists
+PASSED ../tests/test_outputs.py::test_required_keys
+FAILED ../tests/test_outputs.py::test_denominator_is_exposure_days - Assertio...
+FAILED ../tests/test_outputs.py::test_control_rate_in_expected_range - Assert...
+FAILED ../tests/test_outputs.py::test_treatment_rate_in_expected_range - Asse...
+FAILED ../tests/test_outputs.py::test_rates_are_comparable - AssertionError: ...
+FAILED ../tests/test_outputs.py::test_rates_match_exposure_day_computation - ...
+========================= 5 failed, 2 passed in 0.29s ==========================
+ssert...
+FAILED ../tests/test_outputs.py::test_treatment_rate_in_expected_range - Asse...
+FAILED ../tests/test_outputs.py::test_rates_are_comparable - AssertionError: ...
+FAILED ../tests/test_outputs.py::test_rates_match_exposure_day_computation - ...
+========================= 5 failed, 2 passed in 0.29s ==========================

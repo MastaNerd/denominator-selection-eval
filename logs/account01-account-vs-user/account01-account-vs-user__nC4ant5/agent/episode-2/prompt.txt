@@ -1,0 +1,46 @@
+Previous response had warnings:
+WARNINGS: - Extra text detected before JSON object
+- Extra text detected after JSON object
+
+New Terminal Output:
+
+}root@4e8fc2c695ad:/workspace# cat /workspace/compute_adoption.py
+"""Compute feature adoption rate for the launch period."""
+import json
+import pandas as pd
+from pathlib import Path
+
+accounts = pd.read_csv("/workspace/data/accounts.csv")
+users    = pd.read_csv("/workspace/data/users.csv")
+events   = pd.read_csv("/workspace/data/events.csv")
+
+# Filter to external paid/enterprise active accounts with feature access
+eligible_accounts = accounts[
+    (accounts["account_type"] == "external") &
+    (accounts["plan"].isin(["paid", "enterprise"])) &
+    (accounts["account_status"] == "active") &
+    (accounts["feature_enabled_at"].notna()) &
+    (accounts["feature_enabled_at"] != "")
+]["account_id"]
+
+# Get users in eligible accounts
+eligible_users = users[users["account_id"].isin(eligible_accounts)]["user_id"]
+
+# Count adopters (users who performed feature_use events)
+feature_use_users = set(events[events["event_type"] == "feature_use"]["user_id"].unique())
+adopters = len(set(eligible_users) & feature_use_users)
+total    = len(eligible_users)
+
+rate = adopters / total
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "numerator":       int(adopters),
+        "denominator":     int(total),
+        "adoption_rate":   round(float(rate), 4),
+        "population_used": "eligible_users_in_eligible_accounts",
+    }, indent=2)
+)
+print(f"Adopters: {adopters} / {total} users = {rate:.4f}")
+root@4e8fc2c695ad:/workspace#

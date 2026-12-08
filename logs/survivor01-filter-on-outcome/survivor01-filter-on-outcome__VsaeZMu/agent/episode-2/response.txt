@@ -1,0 +1,18 @@
+{
+  "analysis": "The `compute_retention.py` script computes retention simply as `retained / total`, where `retained = retention_events['user_id'].nunique()` and `total = len(active_users)`. Let's inspect the data files. Is there any discrepancy or are they ready? Wait, the task asks to check if this is the correct solution or if there is something more. Let's see what the contents of `user_cohorts.csv`, `active_users.csv`, `retention_events.csv` look like.",
+  "plan": "Check the first few lines of each CSV file.",
+  "commands": [
+    {
+      "keystrokes": "head -n 5 /workspace/data/user_cohorts.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "head -n 5 /workspace/data/active_users.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "head -n 5 /workspace/data/retention_events.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

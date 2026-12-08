@@ -1,0 +1,17 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+>
+> perm_users = users[users['user_id'].isin(permissions['user_id'])]
+> created = pd.to_datetime(perm_users['created_date'])
+> print('Created before window:', (created < '2024-04-01').sum())
+> print('Created during window:', ((created >= '2024-04-01') & (created <= '2024-06-30')).sum())
+> print('Created after window:', (created > '2024-06-30').sum())
+> "
+Created before window: 160
+Created during window: 39
+Created after window: 151
+root@82916ec104fb:/workspace#

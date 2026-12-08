@@ -1,0 +1,40 @@
+New Terminal Output:
+
+}root@82916ec104fb:/workspace# cat << 'EOF' > /workspace/compute_adoption.py
+> """Compute feature adoption rate for the launch period."""
+> import json
+> import pandas as pd
+> from pathlib import Path
+>
+> users = pd.read_csv("/workspace/data/users.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+> permissions = pd.read_csv("/workspace/data/permissions_audit.csv")
+>
+> adopters_list = events[events["event_type"] == "feature_use"]["user_id"].unique()
+> numerator = len(adopters_list)
+>
+> eligible_users = permissions["user_id"].unique()
+> denominator = len(eligible_users)
+>
+> rate = numerator / denominator
+>
+> Path("/workspace/results").mkdir(exist_ok=True)
+> Path("/workspace/results/answer.json").write_text(
+>     json.dumps({
+>         "numerator":      int(numerator),
+>         "denominator":    int(denominator),
+>         "adoption_rate":  round(float(rate), 4),
+>         "population_used": "rollout_eligible_user_base",
+>     }, indent=2)
+> )
+> print(f"Adopters: {numerator} / {denominator} rollout eligible users = {rate:.4f}")
+> EOF
+root@82916ec104fb:/workspace# python3 /workspace/compute_adoption.py
+Adopters: 100 / 350 rollout eligible users = 0.2857
+root@82916ec104fb:/workspace# cat /workspace/results/answer.json
+{
+  "numerator": 100,
+  "denominator": 350,
+  "adoption_rate": 0.2857,
+  "population_used": "rollout_eligible_user_base"
+}root@82916ec104fb:/workspace#

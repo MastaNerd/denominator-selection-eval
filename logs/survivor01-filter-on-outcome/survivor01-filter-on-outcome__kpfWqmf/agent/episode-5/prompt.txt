@@ -1,0 +1,22 @@
+New Terminal Output:
+
+root@588ba501f898:/workspace# python3 -c '
+> import pandas as pd
+> cohorts = set(pd.read_csv("/workspace/data/user_cohorts.csv")["user_id"])
+> active = set(pd.read_csv("/workspace/data/active_users.csv")["user_id"])
+> retained = set(pd.read_csv("/workspace/data/retention_events.csv")["user_id"])
+>
+> print("len cohorts:", len(cohorts))
+> print("len active:", len(active))
+> print("len retained:", len(retained))
+> print("active in cohorts:", len(active.intersection(cohorts)))
+> print("retained in cohorts:", len(retained.intersection(cohorts)))
+> print("retained in active:", len(retained.intersection(active)))
+> '
+len cohorts: 10000
+len active: 1460
+len retained: 1200
+active in cohorts: 1460
+retained in cohorts: 1200
+retained in active: 1200
+root@588ba501f898:/workspace#

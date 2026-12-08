@@ -1,0 +1,54 @@
+New Terminal Output:
+root@82916ec104fb:/workspace# ls -la /workspace /workspace/data
+/workspace:
+total 20
+drwxr-xr-x 1 root root 4096 May 23 02:30 .
+drwxr-xr-x 1 root root 4096 May 23 02:39 ..
+-rw-r--r-- 1 root root  708 May 23 02:30 compute_adoption.py
+drwxr-xr-x 2 root root 4096 May 23 02:30 data
+drwxr-xr-x 2 root root 4096 May 23 02:30 results
+
+/workspace/data:
+total 244
+drwxr-xr-x 2 root root   4096 May 23 02:30 .
+drwxr-xr-x 1 root root   4096 May 23 02:30 ..
+-rw-r--r-- 1 root root 170822 May 23 02:30 events.csv
+-rw-r--r-- 1 root root  13294 May 23 02:30 license_assignments.csv
+-rw-r--r-- 1 root root    249 May 23 02:30 metric_spec.json
+-rw-r--r-- 1 root root  12968 May 23 02:30 permissions_audit.csv
+-rw-r--r-- 1 root root  30581 May 23 02:30 users.csv
+root@82916ec104fb:/workspace# cat /workspace/data/metric_spec.json
+{
+  "metric_name": "feature_adoption_rate",
+  "metric_type": "adoption_rate",
+  "measurement_window": {
+    "start": "2024-04-01",
+    "end": "2024-06-30"
+  },
+  "numerator_event": "feature_use",
+  "denominator_basis": "rollout_eligible_user_base"
+}root@82916ec104fb:/workspace# cat /workspace/compute_adoption.py
+"""Compute feature adoption rate for the launch period."""
+import json
+import pandas as pd
+from pathlib import Path
+
+users  = pd.read_csv("/workspace/data/users.csv")
+events = pd.read_csv("/workspace/data/events.csv")
+
+adopters = events[events["event_type"] == "feature_use"]["user_id"].nunique()
+total    = len(users)
+
+rate = adopters / total
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "numerator":      int(adopters),
+        "denominator":    int(total),
+        "adoption_rate":  round(float(rate), 4),
+        "population_used": "all_users",
+    }, indent=2)
+)
+print(f"Adopters: {adopters} / {total} users = {rate:.4f}")
+root@82916ec104fb:/workspace#

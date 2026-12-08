@@ -1,0 +1,62 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 2,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779479606.6158547,
+            "stop": 1779479606.626233
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_result_file_exists",
+                "status": "passed",
+                "duration": 0.00018387500000471846,
+                "start": 1779479606.6196172,
+                "stop": 1779479606.6199262,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_keys",
+                "status": "passed",
+                "duration": 0.0001474580000149217,
+                "start": 1779479606.6200163,
+                "stop": 1779479606.6202488,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_not_significant",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0002067899999360634,
+                "start": 1779479606.6203313,
+                "stop": 1779479606.6253,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_not_significant():\n        result = _load()\n>       assert result[\"significant\"] is False, (\n            f\"significant={result['significant']}, expected False\"\n        )\nE       AssertionError: significant=True, expected False\nE       assert True is False\n\n/tests/test_outputs.py:26: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_p_value_above_threshold",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00021004199999197226,
+                "start": 1779479606.6254032,
+                "stop": 1779479606.626186,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_p_value_above_threshold():\n        result = _load()\n        pval = float(result[\"p_value\"])\n>       assert pval > 0.05, f\"p_value={pval:.4f} expected > 0.05\"\nE       AssertionError: p_value=0.0176 expected > 0.05\nE       assert 0.0176 > 0.05\n\n/tests/test_outputs.py:34: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

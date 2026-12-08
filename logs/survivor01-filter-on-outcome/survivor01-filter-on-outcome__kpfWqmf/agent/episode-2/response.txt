@@ -1,0 +1,18 @@
+{
+  "analysis": "The `compute_retention.py` is quite simple, but we need to see what the inputs (`active_users.csv`, `user_cohorts.csv`, `retention_events.csv`) contain and what the actual cohort definition is. Let's look at the first few lines of each CSV file.",
+  "plan": "Print the first few lines of each CSV file to understand the structure of the data and check if there are any filters or logic we need to apply.",
+  "commands": [
+    {
+      "keystrokes": "head -n 5 /workspace/data/active_users.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "head -n 5 /workspace/data/user_cohorts.csv\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "head -n 5 /workspace/data/retention_events.csv\n",
+      "duration": 0.5
+    }
+  ]
+}

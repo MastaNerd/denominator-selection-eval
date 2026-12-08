@@ -1,0 +1,29 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+> users = pd.read_csv("/workspace/data/users.csv")
+> perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+>
+> merged = users.merge(perm, on="user_id", how="left")
+> merged = merged.merge(lic, on="user_id", how="left", suffixes=("", "_lic"))
+>
+> print("Users in permissions_audit by plan:")
+> print(merged[~merged["record_ts"].isna()].groupby("plan").size())
+> print("Users in permissions_audit by entitlement_level:")
+> print(merged[~merged["record_ts"].isna()].groupby("entitlement_level").size())
+> print("Total users in permissions_audit:", perm["user_id"].nunique())
+> '
+Users in permissions_audit by plan:
+plan
+enterprise    106
+pro           244
+dtype: int64
+Users in permissions_audit by entitlement_level:
+entitlement_level
+full        106
+standard    244
+dtype: int64
+Total users in permissions_audit: 350
+root@b85ccd023056:/workspace#

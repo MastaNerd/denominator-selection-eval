@@ -1,0 +1,11 @@
+Previous response had warnings:
+WARNINGS: - Command 1 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line.
+
+New Terminal Output:
+
+grep -rn "rollout_eligible_user_base" /root /var /opt /etc /home 2>/dev/null
+
+^C
+root@40c6df502b32:/workspace# pwd
+/workspace
+root@40c6df502b32:/workspace#

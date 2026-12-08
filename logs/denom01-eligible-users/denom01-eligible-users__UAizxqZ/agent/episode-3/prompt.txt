@@ -1,0 +1,27 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# head -n 5 /workspace/data/users.csv
+user_id,plan,account_status,created_date
+U00001,enterprise,active,2024-02-18
+U00002,enterprise,active,2024-10-28
+U00003,pro,active,2023-12-10
+U00004,enterprise,active,2023-10-25
+root@b85ccd023056:/workspace# head -n 5 /workspace/data/permissions_audit.csv
+user_id,record_ts
+U00004,2024-04-01T07:00:00.000000000
+U00006,2024-04-06T17:00:00.000000000
+U00007,2024-04-13T10:00:00.000000000
+U00010,2024-04-14T23:00:00.000000000
+root@b85ccd023056:/workspace# head -n 5 /workspace/data/license_assignments.csv
+user_id,entitlement_level,account_status,granted_date
+U00001,full,suspended,2024-04-11
+U00002,full,suspended,2024-04-13
+U00003,standard,suspended,2024-04-17
+U00004,full,active,2024-04-14
+root@b85ccd023056:/workspace# head -n 5 /workspace/data/events.csv
+user_id,event_time,event_type
+U00031,2024-04-30 06:00:00,click
+U00371,2024-05-04 09:00:00,logout
+U00843,2024-06-13 22:00:00,click
+U00835,2024-04-18 15:00:00,click
+root@b85ccd023056:/workspace#

@@ -1,0 +1,30 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+> users = pd.read_csv("/workspace/data/users.csv")
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+> perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+>
+> users["created_date"] = pd.to_datetime(users["created_date"])
+>
+> print("Created date of users with license assignment:")
+> merged_lic = users.merge(lic, on="user_id")
+> print(merged_lic["created_date"].min(), "to", merged_lic["created_date"].max())
+>
+> print("Created date of users in permissions_audit:")
+> merged_perm = users.merge(perm, on="user_id")
+> print(merged_perm["created_date"].min(), "to", merged_perm["created_date"].max())
+>
+> print("Created date of users with events:")
+> merged_events = users.merge(events.drop_duplicates("user_id"), on="user_id")
+> print(merged_events["created_date"].min(), "to", merged_events["created_date"].max())
+> '
+Created date of users with license assignment:
+2023-01-05 00:00:00 to 2025-09-23 00:00:00
+Created date of users in permissions_audit:
+2023-01-05 00:00:00 to 2025-09-21 00:00:00
+Created date of users with events:
+2023-01-01 00:00:00 to 2025-09-26 00:00:00
+root@b85ccd023056:/workspace#

@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@91f9400604b2:/workspace# python3 -c "
+> import pandas as pd
+> exposures = pd.read_csv('data/exposures.csv')
+> events = pd.read_csv('data/events.csv')
+>
+> # Join events with exposures
+> df = events.merge(exposures, on='user_id', how='left')
+> df['event_time'] = pd.to_datetime(df['event_time'])
+> df['exposure_start'] = pd.to_datetime(df['exposure_start'])
+> df['exposure_end'] = pd.to_datetime(df['exposure_end'])
+>
+> # check how many events are within exposure window
+> df['during_exposure'] = (df['event_time'] >= df['exposure_start']) & (df['event_time'] <= df['exposure_end'] + pd.Timedelta(days=1))
+> print(df['during_exposure'].value_counts())
+> "
+during_exposure
+True    14873
+Name: count, dtype: int64
+root@91f9400604b2:/workspace#

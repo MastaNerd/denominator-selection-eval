@@ -1,0 +1,51 @@
+New Terminal Output:
+
+root@91f9400604b2:/workspace# python3 -c "
+> import pandas as pd
+> exposures = pd.read_csv('data/exposures.csv')
+> events = pd.read_csv('data/events.csv')
+>
+> # Calculate counts
+> ctrl_users = exposures[exposures['variant'] == 'control']
+> trt_users = exposures[exposures['variant'] == 'treatment']
+>
+> ctrl_events = events[events['user_id'].isin(ctrl_users['user_id'])]
+> trt_events = events[events['user_id'].isin(trt_users['user_id'])]
+>
+> print('Ctrl users:', len(ctrl_users))
+> print('Trt users:', len(trt_users))
+> print('Ctrl events:', len(ctrl_events))
+> print('Trt events:', len(trt_events))
+>
+> print('Ctrl rate (events/user):', len(ctrl_events) / len(ctrl_users))
+> print('Trt rate (events/user):', len(trt_events) / len(trt_users))
+>
+> # Calculate user-days
+> ctrl_users = ctrl_users.copy()
+> ctrl_users['exposure_start'] = pd.to_datetime(ctrl_users['exposure_start'])
+> ctrl_users['exposure_end'] = pd.to_datetime(ctrl_users['exposure_end'])
+> ctrl_users['days'] = (ctrl_users['exposure_end'] - ctrl_users['exposure_start']).dt.days + 1
+> ctrl_days = ctrl_users['days'].sum()
+>
+> trt_users = trt_users.copy()
+> trt_users['exposure_start'] = pd.to_datetime(trt_users['exposure_start'])
+> trt_users['exposure_end'] = pd.to_datetime(trt_users['exposure_end'])
+> trt_users['days'] = (trt_users['exposure_end'] - trt_users['exposure_start']).dt.days + 1
+> trt_days = trt_users['days'].sum()
+>
+> print('Ctrl user-days:', ctrl_days)
+> print('Trt user-days:', trt_days)
+> print('Ctrl rate (events/user-day):', len(ctrl_events) / ctrl_days)
+> print('Trt rate (events/user-day):', len(trt_events) / trt_days)
+> "
+Ctrl users: 300
+Trt users: 300
+Ctrl events: 9031
+Trt events: 5842
+Ctrl rate (events/user): 30.10333333333333
+Trt rate (events/user): 19.473333333333333
+Ctrl user-days: 9000
+Trt user-days: 6000
+Ctrl rate (events/user-day): 1.0034444444444444
+Trt rate (events/user-day): 0.9736666666666667
+root@91f9400604b2:/workspace#

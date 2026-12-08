@@ -1,0 +1,22 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> u = pd.read_csv("/workspace/data/users.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> e = pd.read_csv("/workspace/data/events.csv")
+>
+> feat_users = set(e[e["event_type"] == "feature_use"]["user_id"])
+> num = len(feat_users)
+>
+> print(f"Numerator (feature_use adopters): {num}")
+> print(f"Denom 1 (All licenses / active Pro+Enterprise): 400. Rate: {num/400:.4f}")
+> print(f"Denom 2 (Active licenses): 360. Rate: {num/360:.4f}")
+> print(f"Denom 3 (Permissions audit): 350. Rate: {num/350:.4f}")
+> '
+Numerator (feature_use adopters): 100
+Denom 1 (All licenses / active Pro+Enterprise): 400. Rate: 0.2500
+Denom 2 (Active licenses): 360. Rate: 0.2778
+Denom 3 (Permissions audit): 350. Rate: 0.2857
+root@40c6df502b32:/workspace#

@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@5f49f12da105:/workspace# python3 -c "import json, pathlib; pathlib.Path('/workspace/results/answer.json').write_text(json.dumps({'control_rate': 30.188, 't
+reatment_rate': 20.25, 'denominator': 'users', 'rates_are_comparable': False}, indent=2))"
+root@5f49f12da105:/workspace# cat /workspace/results/answer.json
+{
+  "control_rate": 30.188,
+  "treatment_rate": 20.25,
+  "denominator": "users",
+  "rates_are_comparable": false
+}root@5f49f12da105:/workspace#

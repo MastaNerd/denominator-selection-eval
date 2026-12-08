@@ -1,0 +1,71 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 3,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780339343.157092,
+            "stop": 1780339343.1681898
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_result_file_exists",
+                "status": "passed",
+                "duration": 0.00019629100000884137,
+                "start": 1780339343.1614594,
+                "stop": 1780339343.1618016,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_keys",
+                "status": "passed",
+                "duration": 0.00016475099999979648,
+                "start": 1780339343.1618946,
+                "stop": 1780339343.1621516,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_denominator_reflects_deduplication",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00022225000000730688,
+                "start": 1780339343.1622348,
+                "stop": 1780339343.1668575,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_denominator_reflects_deduplication():\n        result = _load()\n        denom = int(result[\"denominator\"])\n>       assert DENOM_RANGE_LOW <= denom <= DENOM_RANGE_HIGH, (\n            f\"denominator={denom}, expected in [{DENOM_RANGE_LOW}, {DENOM_RANGE_HIGH}]\"\n        )\nE       AssertionError: denominator=250, expected in [190, 210]\nE       assert 250 <= 210\n\n/tests/test_outputs.py:32: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_adoption_rate_in_expected_range",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0001995410000006359,
+                "start": 1780339343.1669366,
+                "stop": 1780339343.167837,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_adoption_rate_in_expected_range():\n        result = _load()\n        rate = float(result[\"adoption_rate\"])\n>       assert RATE_RANGE_LOW <= rate <= RATE_RANGE_HIGH, (\n            f\"adoption_rate={rate:.4f}, expected in [{RATE_RANGE_LOW}, {RATE_RANGE_HIGH}]\"\n        )\nE       AssertionError: adoption_rate=0.3200, expected in [0.35, 0.45]\nE       assert 0.35 <= 0.32\n\n/tests/test_outputs.py:40: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_population_used_references_dedup",
+                "status": "passed",
+                "duration": 0.00015087599997798407,
+                "start": 1780339343.1679134,
+                "stop": 1780339343.168141,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

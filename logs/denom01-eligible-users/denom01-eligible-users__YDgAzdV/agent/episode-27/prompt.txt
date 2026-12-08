@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+>
+> suspended = licenses[licenses['account_status'] == 'suspended']['user_id']
+> suspended_events = events[events['user_id'].isin(suspended)]
+>
+> print('Events of the 40 users with suspended licenses:')
+> print(suspended_events['event_type'].value_counts())
+> print('Total events count:', len(suspended_events))
+> print('Unique users with events:', suspended_events['user_id'].nunique())
+> "
+Events of the 40 users with suspended licenses:
+event_type
+page_view    90
+click        57
+search       20
+logout       11
+Name: count, dtype: int64
+Total events count: 178
+Unique users with events: 40
+root@82916ec104fb:/workspace#

@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@c9a0cb32f70a:/workspace# python3 -c "import pandas as pd; u = pd.read_csv('/workspace/data/user_cohorts.csv'); print(u['user_id'].min(), u['user_id'].max()
+)"
+U00001 U10000
+root@c9a0cb32f70a:/workspace#

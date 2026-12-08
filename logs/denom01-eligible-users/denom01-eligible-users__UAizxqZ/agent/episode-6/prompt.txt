@@ -1,0 +1,25 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+> users = pd.read_csv("/workspace/data/users.csv")
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+> perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+>
+> merged = users.merge(lic, on="user_id", how="left", suffixes=("", "_lic"))
+> print("Merged columns:", merged.columns)
+> print(merged.groupby(["plan", "entitlement_level"], dropna=False).size())
+> print("Are all free users missing standard/full?:")
+> print(merged[merged["plan"] == "free"]["entitlement_level"].isna().all())
+> '
+Merged columns: Index(['user_id', 'plan', 'account_status', 'created_date',
+       'entitlement_level', 'account_status_lic', 'granted_date'],
+      dtype='object')
+plan        entitlement_level
+enterprise  full                 120
+free        NaN                  600
+pro         standard             280
+dtype: int64
+Are all free users missing standard/full?:
+True
+root@b85ccd023056:/workspace#

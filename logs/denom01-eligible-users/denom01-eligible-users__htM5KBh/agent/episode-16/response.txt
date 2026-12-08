@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, the command was not sent or is still running/buffering. Let's send a carriage return or C-c just in case there was a hang.",
+  "plan": "I will send a carriage return and check if the shell is responsive.",
+  "commands": [
+    {
+      "keystrokes": "\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "analysis": "The terminal is in /workspace. I need to list the files in /workspace and /workspace/data to understand what we have.",
+  "plan": "I will execute `ls -la /workspace` and `ls -la /workspace/data` to inspect the directory contents, then read the metric specification and the existing pipeline.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "ls -la /workspace/data\n",
+      "duration": 0.5
+    }
+  ]
+}

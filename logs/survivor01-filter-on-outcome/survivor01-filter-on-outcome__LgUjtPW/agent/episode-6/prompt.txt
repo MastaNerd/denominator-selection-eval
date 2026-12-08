@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@c9a0cb32f70a:/workspace# python3 -c "import pandas as pd; u = pd.read_csv('/workspace/data/user_cohorts.csv'); a = pd.read_csv('/workspace/data/active_user
+s.csv'); r = pd.read_csv('/workspace/data/retention_events.csv'); print('u intersect a:', len(set(u.user_id) & set(a.user_id))); print('u intersect r:', len(set
+(u.user_id) & set(r.user_id))); print('a intersect r:', len(set(a.user_id) & set(r.user_id))); print('r - a:', len(set(r.user_id) - set(a.user_id))); print('a -
+ u:', len(set(a.user_id) - set(u.user_id))); print('r - u:', len(set(r.user_id) - set(u.user_id)))"
+u intersect a: 1460
+u intersect r: 1200
+a intersect r: 1200
+r - a: 0
+a - u: 0
+r - u: 0
+root@c9a0cb32f70a:/workspace#

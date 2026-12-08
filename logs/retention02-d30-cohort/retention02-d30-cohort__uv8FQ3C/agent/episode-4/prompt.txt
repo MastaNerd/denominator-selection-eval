@@ -1,0 +1,28 @@
+New Terminal Output:
+
+root@cc2db0c295eb:/workspace# head -n 10 data/users.csv
+user_id,signup_date,retained_d30
+U00000,2024-02-01,False
+U00001,2024-02-01,False
+U00002,2024-02-01,False
+U00003,2024-02-01,False
+U00004,2024-02-01,True
+U00005,2024-02-01,False
+U00006,2024-02-01,False
+U00007,2024-02-01,False
+U00008,2024-02-01,True
+root@cc2db0c295eb:/workspace# tail -n 10 data/users.csv
+U02890,2024-02-29,False
+U02891,2024-02-29,False
+U02892,2024-02-29,False
+U02893,2024-02-29,False
+U02894,2024-02-29,False
+U02895,2024-02-29,True
+U02896,2024-02-29,False
+U02897,2024-02-29,False
+U02898,2024-02-29,False
+U02899,2024-02-29,False
+root@cc2db0c295eb:/workspace# cat results/report.json
+{
+  "retention_rate": 0.1917
+}root@cc2db0c295eb:/workspace#

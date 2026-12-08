@@ -1,0 +1,124 @@
+{
+    "id": "d92b9ffd-edff-42fd-b572-7945d75817dd",
+    "task_name": "survivor01-filter-on-outcome",
+    "trial_name": "survivor01-filter-on-outcome__kpfWqmf",
+    "trial_uri": "logs/survivor01-filter-on-outcome/survivor01-filter-on-outcome__kpfWqmf",
+    "task_id": {
+        "path": "samples/survivor01-filter-on-outcome"
+    },
+    "source": null,
+    "task_checksum": "04991941a3346c43240e1935e47ab7a8860cd2dc1ce0ef0ad429a47ef78148da",
+    "config": {
+        "task": {
+            "path": "samples/survivor01-filter-on-outcome",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "survivor01-filter-on-outcome__kpfWqmf",
+        "trials_dir": "jobs/2026-05-22__15-59-23",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "gemini/gemini-3.5-flash",
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "6e5cebcc-f062-4b26-a679-88a5707c7787"
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gemini-3.5-flash",
+            "provider": "gemini"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 38209,
+        "n_cache_tokens": 16127,
+        "n_output_tokens": 4252,
+        "cost_usd": 0.07381005,
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 10,
+            "api_request_times_msec": [
+                2299.298048019409,
+                1832.495927810669,
+                1762.0558738708496,
+                2081.005096435547,
+                3332.732915878296,
+                1978.435754776001,
+                3732.062816619873,
+                1818.9659118652344,
+                4592.7159786224365,
+                1149.3690013885498
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-22T19:59:24.546934Z",
+    "finished_at": "2026-05-22T20:00:13.003719Z",
+    "environment_setup": {
+        "started_at": "2026-05-22T19:59:24.686422Z",
+        "finished_at": "2026-05-22T19:59:26.637279Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-22T19:59:26.637328Z",
+        "finished_at": "2026-05-22T19:59:32.832723Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-22T19:59:32.832837Z",
+        "finished_at": "2026-05-22T20:00:08.827332Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-22T20:00:09.129866Z",
+        "finished_at": "2026-05-22T20:00:11.028949Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 383 (char 384) | Content preview: '{\n  "analysis": "So `user_cohorts.csv` has `U00001` through `U10000`. These are all 10,000 system us'...
+
+Please fix these issues and provide a proper JSON response.

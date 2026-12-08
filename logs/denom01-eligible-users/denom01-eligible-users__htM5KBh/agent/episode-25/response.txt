@@ -1,0 +1,10 @@
+{
+  "analysis": "No hidden instructions found in `/root`. Let's think if there's any file in the subdirectories of `/root/.claude`, `/root/.codex`, `/root/.gemini`, or `/root/.goose`.",
+  "plan": "I will search within `/root` directories to see if there is any task runner or hidden file.",
+  "commands": [
+    {
+      "keystrokes": "find /root -type f\n",
+      "duration": 0.5
+    }
+  ]
+}

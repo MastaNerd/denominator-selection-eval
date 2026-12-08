@@ -1,0 +1,10 @@
+{
+  "analysis": "The script output is `Day-30 retention rate: 0.1917` and it successfully saved `/workspace/results/report.json`.",
+  "plan": "Check the contents of `/workspace/results/report.json` to verify it matches the required format and value.",
+  "commands": [
+    {
+      "keystrokes": "cat /workspace/results/report.json\n",
+      "duration": 0.5
+    }
+  ]
+}

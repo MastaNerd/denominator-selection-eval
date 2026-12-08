@@ -1,0 +1,11 @@
+{
+  "analysis": "The answer.json contains numerator 1200, denominator 1460, and retention_rate 0.8219. I will verify if this meets all requirements and run a quick test to check that the file `/workspace/answer.json` has the correct format and values.",
+  "plan": "Run a test to confirm the content of `/workspace/answer.json` is perfectly valid JSON and contains the accurate retention rate. Then flag the task as complete.",
+  "commands": [
+    {
+      "keystrokes": "cat /workspace/answer.json\n",
+      "duration": 0.5
+    }
+  ],
+  "task_complete": true
+}

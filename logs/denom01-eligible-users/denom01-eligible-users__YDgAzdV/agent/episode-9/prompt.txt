@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> events = pd.read_csv('/workspace/data/events.csv')
+> print(events['event_time'].min(), 'to', events['event_time'].max())
+> "
+2024-04-01 00:00:00 to 2024-06-30 23:00:00
+root@82916ec104fb:/workspace#

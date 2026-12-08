@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 143 (char 144) | Content preview: '{\n  "analysis": "There is only one event type: `engagement_action`.\\nLet\'s see what the original `co'...
+
+Please fix these issues and provide a proper JSON response.

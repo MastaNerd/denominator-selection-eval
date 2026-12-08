@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 1315 (char 1316) | Content preview: '{\n  "analysis": "Let\'s carefully think about what constitutes \\"rollout_eligible_user_base\\".\\nWe ha'...
+
+Please fix these issues and provide a proper JSON response.

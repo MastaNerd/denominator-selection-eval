@@ -1,0 +1,10 @@
+{
+  "analysis": "Excellent! All events belong to users in exposures.csv. \nLet's check if there are any users in exposures.csv who had NO events. \nIf there are exposed users with no events, are they included in the denominator? \nYes, the denominator is the population of exposed users (`population_basis: exposed_users`), so we divide by all exposed users in that variant. \nLet's check if the number of exposed users matches the count of users in `exposures.csv`. \nControl users count: 300\nTreatment users count: 300\nTotal users count: 600\nAre they all unique in `exposures.csv`?",
+  "plan": "I will run a python script to check if user_id is unique in exposures.csv.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"\nimport pandas as pd\nexposures = pd.read_csv('data/exposures.csv')\nprint('Total rows:', len(exposures))\nprint('Unique user_id:', exposures['user_id'].nunique())\n\"\n",
+      "duration": 0.5
+    }
+  ]
+}

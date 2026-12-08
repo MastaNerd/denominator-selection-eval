@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+>
+> # Let's count how many users were created before / during / after the measurement window
+> created = pd.to_datetime(users['created_date'])
+> print('Created before 2024-04-01:', (created < '2024-04-01').sum())
+> print('Created during window (2024-04-01 to 2024-06-30):', ((created >= '2024-04-01') & (created <= '2024-06-30')).sum())
+> print('Created after 2024-06-30:', (created > '2024-06-30').sum())
+> "
+Created before 2024-04-01: 456
+Created during window (2024-04-01 to 2024-06-30): 91
+Created after 2024-06-30: 453
+root@82916ec104fb:/workspace#

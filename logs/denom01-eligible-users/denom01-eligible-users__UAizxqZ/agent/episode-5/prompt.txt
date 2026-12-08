@@ -1,0 +1,50 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+> users = pd.read_csv("/workspace/data/users.csv")
+> print("users.plan unique:")
+> print(users["plan"].value_counts())
+> print("users.account_status unique:")
+> print(users["account_status"].value_counts())
+>
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+> print("lic.entitlement_level unique:")
+> print(lic["entitlement_level"].value_counts())
+> print("lic.account_status unique:")
+> print(lic["account_status"].value_counts())
+>
+> events = pd.read_csv("/workspace/data/events.csv")
+> print("events.event_type unique:")
+> print(events["event_type"].value_counts())
+> '
+users.plan unique:
+plan
+free          600
+pro           280
+enterprise    120
+Name: count, dtype: int64
+users.account_status unique:
+account_status
+active      950
+inactive     50
+Name: count, dtype: int64
+lic.entitlement_level unique:
+entitlement_level
+standard    280
+full        120
+Name: count, dtype: int64
+lic.account_status unique:
+account_status
+active       360
+suspended     40
+Name: count, dtype: int64
+events.event_type unique:
+event_type
+page_view      2292
+click          1331
+search          438
+logout          431
+feature_use     321
+Name: count, dtype: int64
+root@b85ccd023056:/workspace#

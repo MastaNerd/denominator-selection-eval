@@ -1,0 +1,10 @@
+{
+  "analysis": "I am starting the task by exploring the workspace directory. I need to list the files in `/workspace` to see what resources we have and read the files, especially `metric_spec.json` and `compute_adoption.py`.",
+  "plan": "I will run `ls -la /workspace` and then investigate `metric_spec.json` and the content of `compute_adoption.py` to understand the logic for the adoption rate.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace\n",
+      "duration": 0.5
+    }
+  ]
+}

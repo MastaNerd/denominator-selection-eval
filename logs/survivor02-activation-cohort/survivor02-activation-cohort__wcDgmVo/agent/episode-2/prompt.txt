@@ -1,0 +1,23 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# head -n 5 /workspace/data/q1_registrations.csv
+user_id,signup_month
+U00011,2024-Q1
+U00013,2024-Q1
+U00014,2024-Q1
+U00015,2024-Q1
+root@a85f4bd1a2e8:/workspace# head -n 5 /workspace/data/activation_events.csv
+user_id,activation_month
+U00014,2024-Q1
+U00028,2024-Q1
+U00037,2024-Q1
+U00041,2024-Q1
+root@a85f4bd1a2e8:/workspace# head -n 5 /workspace/data/user_cohorts.csv
+user_id
+U00001
+U00002
+U00003
+U00004
+root@a85f4bd1a2e8:/workspace# python3 /workspace/data/compute_activation.py
+Activated: 756 / 2100 = 0.3600
+root@a85f4bd1a2e8:/workspace#

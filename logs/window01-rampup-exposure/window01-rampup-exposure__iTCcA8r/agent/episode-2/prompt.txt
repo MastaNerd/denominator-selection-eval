@@ -1,0 +1,15 @@
+New Terminal Output:
+
+root@f882de0fa9e7:/workspace# head -n 5 /workspace/data/exposures.csv
+user_id,variant,exposure_start,exposure_end
+C0001,control,2024-01-01,2024-01-30
+C0002,control,2024-01-01,2024-01-30
+C0003,control,2024-01-01,2024-01-30
+C0004,control,2024-01-01,2024-01-30
+root@f882de0fa9e7:/workspace# head -n 5 /workspace/data/events.csv
+user_id,event_time,event_type
+T0002,2024-01-14 09:00:00,engagement_action
+C0237,2024-01-02 12:00:00,engagement_action
+C0228,2024-01-15 00:00:00,engagement_action
+C0244,2024-01-22 03:00:00,engagement_action
+root@f882de0fa9e7:/workspace#

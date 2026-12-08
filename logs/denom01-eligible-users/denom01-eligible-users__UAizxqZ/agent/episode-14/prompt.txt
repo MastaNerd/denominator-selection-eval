@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+> users = pd.read_csv("/workspace/data/users.csv")
+> users["year"] = pd.to_datetime(users["created_date"]).dt.year
+> print(users["year"].value_counts())
+> '
+year
+2024    366
+2023    365
+2025    269
+Name: count, dtype: int64
+root@b85ccd023056:/workspace#

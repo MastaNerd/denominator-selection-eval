@@ -1,0 +1,22 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+>
+> print('=== License Granted Dates ===')
+> print(licenses['granted_date'].min(), 'to', licenses['granted_date'].max())
+> print('=== Permission Record Timestamps ===')
+> print(permissions['record_ts'].min(), 'to', permissions['record_ts'].max())
+> print('=== User Created Dates ===')
+> print(users['created_date'].min(), 'to', users['created_date'].max())
+> "
+=== License Granted Dates ===
+2024-04-01 to 2024-04-17
+=== Permission Record Timestamps ===
+2024-04-01T00:00:00.000000000 to 2024-04-15T13:00:00.000000000
+=== User Created Dates ===
+2023-01-01 to 2025-09-26
+root@82916ec104fb:/workspace#

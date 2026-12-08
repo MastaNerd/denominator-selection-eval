@@ -1,0 +1,20 @@
+New Terminal Output:
+
+root@ad037e407e94:/workspace# python3 analyze.py
+Pages/session: control mean=5.303, treatment mean=5.483
+t-test: t=-2.374, p=0.0176
+significant=True
+root@ad037e407e94:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/sessions.csv'); print('sessions:', len(df)); print('unique users:', df['us
+er_id'].nunique()); print(df.groupby('user_id')['session_id'].count().describe())"
+sessions: 5118
+unique users: 600
+count    600.000000
+mean       8.530000
+std        3.424224
+min        3.000000
+25%        6.000000
+50%        8.000000
+75%       11.000000
+max       14.000000
+Name: session_id, dtype: float64
+root@ad037e407e94:/workspace#

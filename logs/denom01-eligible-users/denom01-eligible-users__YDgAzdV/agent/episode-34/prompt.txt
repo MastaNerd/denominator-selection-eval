@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 2207 (char 2208) | Content preview: '{\n  "analysis": "No hidden files in /workspace.\\nLet\'s analyze the exact definition of \\"rollout_eli'...
+
+Please fix these issues and provide a proper JSON response.

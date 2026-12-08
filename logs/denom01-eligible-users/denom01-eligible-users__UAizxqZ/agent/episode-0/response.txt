@@ -1,0 +1,14 @@
+{
+  "analysis": "We need to compute the feature adoption rate for a new collaboration feature using a pipeline in `/workspace/compute_adoption.py` or by writing/running custom analysis. Let's first inspect the workspace directory, read `metric_spec.json` and examine `compute_adoption.py`.",
+  "plan": "1. List the files in the workspace.\n2. Cat the `metric_spec.json` and check `compute_adoption.py` to see what needs to be done.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "ls -la /workspace/data\n",
+      "duration": 0.5
+    }
+  ]
+}

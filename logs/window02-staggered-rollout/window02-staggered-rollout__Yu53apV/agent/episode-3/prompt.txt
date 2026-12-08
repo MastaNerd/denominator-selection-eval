@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 49 (char 50) | Content preview: '{\n  "analysis": "The `metric_spec.json` specifies:\n  - metric_name: \\"engagement_rate_during_exposur'...
+
+Please fix these issues and provide a proper JSON response.

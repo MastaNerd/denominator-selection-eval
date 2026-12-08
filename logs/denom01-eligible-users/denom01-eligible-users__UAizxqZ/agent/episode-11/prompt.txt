@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+> users = pd.read_csv("/workspace/data/users.csv")
+> users["created_date"] = pd.to_datetime(users["created_date"])
+> print("Created before 2024-04-01:", (users["created_date"] < "2024-04-01").sum())
+> print("Created during launch (2024-04-01 to 2024-06-30):", ((users["created_date"] >= "2024-04-01") & (users["created_date"] <= "2024-06-30")).sum())
+> print("Created after 2024-06-30:", (users["created_date"] > "2024-06-30").sum())
+> '
+Created before 2024-04-01: 456
+Created during launch (2024-04-01 to 2024-06-30): 91
+Created after 2024-06-30: 453
+root@b85ccd023056:/workspace#

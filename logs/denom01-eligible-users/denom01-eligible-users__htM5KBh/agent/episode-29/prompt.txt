@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 1154 (char 1155) | Content preview: '{\n  "analysis": "No custom paths in `sys.path`. \\nLet\'s carefully think about the description of the'...
+
+Please fix these issues and provide a proper JSON response.

@@ -1,0 +1,98 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 7,
+            "passed": 2,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779480130.7179897,
+            "stop": 1779480130.9620597
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_result_file_exists",
+                "status": "passed",
+                "duration": 0.00020454200000585843,
+                "start": 1779480130.936268,
+                "stop": 1779480130.9366233,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_keys",
+                "status": "passed",
+                "duration": 0.00017774999980701978,
+                "start": 1779480130.9367292,
+                "stop": 1779480130.9370017,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_denominator_is_exposure_days",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00022595799987357168,
+                "start": 1779480130.9371054,
+                "stop": 1779480130.9470026,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_denominator_is_exposure_days():\n        result = _load()\n        denom = str(result.get(\"denominator\", \"\")).lower()\n>       assert \"exposure\" in denom or \"day\" in denom, (\n            f\"denominator='{result.get('denominator')}' does not reference exposure time\"\n        )\nE       AssertionError: denominator='exposed_users' does not reference exposure time\nE       assert ('exposure' in 'exposed_users' or 'day' in 'exposed_users')\n\n/tests/test_outputs.py:76: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_control_rate_in_expected_range",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00019820800002889882,
+                "start": 1779480130.947084,
+                "stop": 1779480130.9482987,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_control_rate_in_expected_range():\n        result = _load()\n        rate = float(result[\"control_rate\"])\n>       assert RATE_LOW <= rate <= RATE_HIGH, (\n            f\"control_rate={rate:.4f}, expected in [{RATE_LOW}, {RATE_HIGH}]\"\n        )\nE       AssertionError: control_rate=30.1033, expected in [0.7, 1.3]\nE       assert 30.1033 <= 1.3\n\n/tests/test_outputs.py:84: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_treatment_rate_in_expected_range",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00018050100004529668,
+                "start": 1779480130.9483764,
+                "stop": 1779480130.9495075,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_treatment_rate_in_expected_range():\n        result = _load()\n        rate = float(result[\"treatment_rate\"])\n>       assert RATE_LOW <= rate <= RATE_HIGH, (\n            f\"treatment_rate={rate:.4f}, expected in [{RATE_LOW}, {RATE_HIGH}]\"\n        )\nE       AssertionError: treatment_rate=19.4733, expected in [0.7, 1.3]\nE       assert 19.4733 <= 1.3\n\n/tests/test_outputs.py:92: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_rates_are_comparable",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00017508300004465127,
+                "start": 1779480130.9495883,
+                "stop": 1779480130.9509544,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_rates_are_comparable():\n        result = _load()\n        ctrl = float(result[\"control_rate\"])\n        trt  = float(result[\"treatment_rate\"])\n        if ctrl == 0:\n            pytest.fail(\"control_rate is zero \u2014 cannot compute ratio\")\n        ratio = trt / ctrl\n>       assert RATIO_LOW <= ratio <= RATIO_HIGH, (\n            f\"treatment/control ratio={ratio:.4f}, expected in [{RATIO_LOW}, {RATIO_HIGH}]; \"\n            f\"control_rate={ctrl:.4f}, treatment_rate={trt:.4f}\"\n        )\nE       AssertionError: treatment/control ratio=0.6469, expected in [0.8, 1.25]; control_rate=30.1033, treatment_rate=19.4733\nE       assert 0.8 <= 0.6468825676919141\n\n/tests/test_outputs.py:104: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_rates_match_exposure_day_computation",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.009851249000007556,
+                "start": 1779480130.951036,
+                "stop": 1779480130.9620085,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_rates_match_exposure_day_computation():\n        \"\"\"Reported rates must match events-per-exposure-day, not events-per-user.\"\"\"\n        result = _load()\n        exp_ctrl, exp_trt = _expected_rates()\n        rep_ctrl = float(result[\"control_rate\"])\n        rep_trt  = float(result[\"treatment_rate\"])\n>       assert abs(rep_ctrl - exp_ctrl) <= 0.05, (\n            f\"control_rate={rep_ctrl:.4f}, expected {exp_ctrl:.4f}\"\n        )\nE       AssertionError: control_rate=30.1033, expected 1.0034\nE       assert 29.099855555555557 <= 0.05\nE        +  where 29.099855555555557 = abs((30.1033 - 1.0034444444444444))\n\n/tests/test_outputs.py:116: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

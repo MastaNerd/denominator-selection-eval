@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@26d8f9462a3b:/workspace# ls -la /workspace/data/
+total 620
+drwxr-xr-x 2 root root   4096 May 22 22:08 .
+drwxr-xr-x 1 root root   4096 May 22 22:08 ..
+-rw-r--r-- 1 root root 599398 May 22 22:08 events.csv
+-rw-r--r-- 1 root root  20444 May 22 22:08 exposures.csv
+-rw-r--r-- 1 root root    219 May 22 22:08 metric_spec.json
+root@26d8f9462a3b:/workspace# cat /workspace/data/metric_spec.json
+{
+  "metric_name": "engagement_rate_during_exposure",
+  "measurement_basis": "user_exposure_period",
+  "population_basis": "exposed_users",
+  "analysis_window": {
+    "start": "2024-01-01",
+    "end": "2024-01-30"
+  }
+}root@26d8f9462a3b:/workspace#

@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@5f49f12da105:/workspace# python3 -c "import pandas as pd; exp = pd.read_csv('/workspace/data/exposures.csv'); print(exp['user_id'].nunique(), len(exp))"
+550 550
+root@5f49f12da105:/workspace#

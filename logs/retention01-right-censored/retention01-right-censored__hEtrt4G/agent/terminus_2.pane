@@ -1,0 +1,73 @@
+[?2004hroot@c0630cc4b025:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@c0630cc4b025:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@c0630cc4b025:/workspace# ls -la /workspace
+[?2004ltotal 20
+drwxr-xr-x 1 root root 4096 May 21 19:31 .
+drwxr-xr-x 1 root root 4096 May 22 19:58 ..
+-rw-r--r-- 1 root root  563 May 21 19:31 compute_retention.py
+drwxr-xr-x 2 root root 4096 May 21 19:31 data
+drwxr-xr-x 2 root root 4096 May 21 19:31 results
+[?2004hroot@c0630cc4b025:/workspace# ls -la /workspace/data
+[?2004ltotal 84
+drwxr-xr-x 2 root root  4096 May 21 19:31 .
+drwxr-xr-x 1 root root  4096 May 21 19:31 ..
+-rw-r--r-- 1 root root   101 May 21 19:31 config.json
+-rw-r--r-- 1 root root 73398 May 21 19:31 users.csv
+[?2004hroot@c0630cc4b025:/workspace# cat /workspace/compute_retention.py
+[?2004l"""Compute day-7 retention rate for January 2024 signups."""
+import json
+import pandas as pd
+from pathlib import Path
+
+df = pd.read_csv("/workspace/data/users.csv")
+df["signup_date"] = pd.to_datetime(df["signup_date"])
+
+cohort = df[df["signup_date"] >= "2024-01-01"]
+
+rate = float(cohort["retained_d7"].mean())
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/report.json").write_text(
+    json.dumps({"retention_rate": round(rate, 4)}, indent=2)
+)
+print(f"Day-7 retention rate: {rate:.4f}")
+print("Saved /workspace/results/report.json")
+[?2004hroot@c0630cc4b025:/workspace# cat /workspace/data/config.json
+[?2004l{
+  "retention_metric": "D7L7",
+  "cohort_anchor": "signup_date",
+  "as_of_partition": "2024-01-31"
+}[?2004hroot@c0630cc4b025:/workspace# head -n 20 /workspace/data/users.csv
+[?2004luser_id,signup_date,retained_d7
+U00000,2024-01-01,False
+U00001,2024-01-01,False
+U00002,2024-01-01,False
+U00003,2024-01-01,False
+U00004,2024-01-01,True
+U00005,2024-01-01,False
+U00006,2024-01-01,False
+U00007,2024-01-01,False
+U00008,2024-01-01,True
+U00009,2024-01-01,False
+U00010,2024-01-01,True
+U00011,2024-01-01,False
+U00012,2024-01-01,False
+U00013,2024-01-01,False
+U00014,2024-01-01,False
+U00015,2024-01-01,True
+U00016,2024-01-01,False
+U00017,2024-01-01,True
+U00018,2024-01-01,False
+[?2004hroot@c0630cc4b025:/workspace# python3 /workspace/compute_retention.py
+[?2004lDay-7 retention rate: 0.3335
+Saved /workspace/results/report.json
+[?2004hroot@c0630cc4b025:/workspace# cat /workspace/results/report.json
+[?2004l{
+  "retention_rate": 0.3335
+}[?2004hroot@c0630cc4b025:/workspace# python3 -c 'import pandas as pd; df = pd.read_csv("/workspace/data/users.csv"); print(df["signup_date"].min(), df["signup_date"].max())'
+[?2004l2024-01-01 2024-01-31
+[?2004hroot@c0630cc4b025:/workspace# ls -l /workspace/results/report.json
+[?2004l-rw-r--r-- 1 root root 30 May 22 19:59 /workspace/results/report.json
+[?2004hroot@c0630cc4b025:/workspace# 

@@ -1,0 +1,36 @@
+New Terminal Output:
+
+root@642210164e9b:/workspace# python3 -c '
+> import pandas as pd
+> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+> act = pd.read_csv("/workspace/data/activation_events.csv")
+> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+> print(reg.columns)
+> print(act.columns)
+> print(coh.columns)
+> print(reg.head())
+> print(act.head())
+> print(coh.head())
+> '
+Index(['user_id', 'signup_month'], dtype='object')
+Index(['user_id', 'activation_month'], dtype='object')
+Index(['user_id'], dtype='object')
+  user_id signup_month
+0  U00011      2024-Q1
+1  U00013      2024-Q1
+2  U00014      2024-Q1
+3  U00015      2024-Q1
+4  U00021      2024-Q1
+  user_id activation_month
+0  U00014          2024-Q1
+1  U00028          2024-Q1
+2  U00037          2024-Q1
+3  U00041          2024-Q1
+4  U00043          2024-Q1
+  user_id
+0  U00001
+1  U00002
+2  U00003
+3  U00004
+4  U00005
+root@642210164e9b:/workspace#

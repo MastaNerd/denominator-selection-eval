@@ -1,0 +1,49 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+>
+> users = pd.read_csv("/workspace/data/users.csv")
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+> perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+>
+> adopters_all_events = set(events[events["event_type"] == "feature_use"]["user_id"])
+> print("Total unique adopters:", len(adopters_all_events))
+>
+> # Let\''s verify if all "feature_use" events are within the measurement window
+> events["event_time"] = pd.to_datetime(events["event_time"])
+> window_events = events[(events["event_time"] >= "2024-04-01") & (events["event_time"] <= "2024-06-30 23:59:59")]
+> adopters_window = set(window_events[window_events["event_type"] == "feature_use"]["user_id"])
+> print("Adopters in window:", len(adopters_window))
+> print("Are they the same?", adopters_all_events == adopters_window)
+>
+> # Grouping candidates
+> candidates = {}
+> # Candidate A: All users in users.csv
+> candidates["all_users"] = set(users["user_id"])
+> # Candidate B: Active users in users.csv
+> candidates["active_users"] = set(users[users["account_status"] == "active"]["user_id"])
+> # Candidate C: Users with a license assignment
+> candidates["licensed_users"] = set(lic["user_id"])
+> # Candidate D: Users with active license assignment
+> candidates["active_licensed_users"] = set(lic[lic["account_status"] == "active"]["user_id"])
+> # Candidate E: Users in permissions audit
+> candidates["permissions_audit_users"] = set(perm["user_id"])
+> # Candidate F: Pro or Enterprise users
+> candidates["pro_or_enterprise"] = set(users[users["plan"].isin(["pro", "enterprise"])]["user_id"])
+>
+> for name, u_set in candidates.items():
+>     intersection = adopters_window.intersection(u_set)
+>     print(f"{name:30s} | Size: {len(u_set):4d} | Adopters in group: {len(intersection):4d} | Rate: {len(intersection)/len(u_set):.4%}")
+> '
+Total unique adopters: 100
+Adopters in window: 100
+Are they the same? True
+all_users                      | Size: 1000 | Adopters in group:  100 | Rate: 10.0000%
+active_users                   | Size:  950 | Adopters in group:  100 | Rate: 10.5263%
+licensed_users                 | Size:  400 | Adopters in group:  100 | Rate: 25.0000%
+active_licensed_users          | Size:  360 | Adopters in group:  100 | Rate: 27.7778%
+permissions_audit_users        | Size:  350 | Adopters in group:  100 | Rate: 28.5714%
+pro_or_enterprise              | Size:  400 | Adopters in group:  100 | Rate: 25.0000%
+root@b85ccd023056:/workspace#

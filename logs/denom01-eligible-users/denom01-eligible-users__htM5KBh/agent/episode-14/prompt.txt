@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# find / -name "*test*" -o -name "*eval*" -o -name "*metric*" 2>/dev/null | grep -v "/usr" | grep -v "/lib" | grep -v "/proc" | grep
+ -v "/sys" | head -n 50
+/workspace/data/metric_spec.json
+root@40c6df502b32:/workspace#

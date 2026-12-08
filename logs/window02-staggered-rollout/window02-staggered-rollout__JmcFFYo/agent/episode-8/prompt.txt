@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@5f49f12da105:/workspace# python3 -c "import pandas as pd; exp = pd.read_csv('/workspace/data/exposures.csv'); ev = pd.read_csv('/workspace/data/events.csv'
+); exp['start'] = pd.to_datetime(exp['exposure_start']); exp['end'] = pd.to_datetime(exp['exposure_end']); exp['exposure_days'] = (exp['end'] - exp['start']).dt
+.days + 1; user_events = ev.groupby('user_id').size().rename('event_count'); df = exp.merge(user_events, on='user_id', how='left').fillna(0); df['events_per_day
+'] = df['event_count'] / df['exposure_days']; print(df.groupby('variant').agg({'event_count': ['sum', 'mean'], 'exposure_days': ['sum', 'mean'], 'events_per_day
+': ['mean']}))"
+          event_count         exposure_days       events_per_day
+                  sum    mean           sum  mean           mean
+variant
+control          7547  30.188          7500  30.0       1.006267
+treatment        6075  20.250          6060  20.2       1.010853
+root@5f49f12da105:/workspace#

@@ -1,0 +1,26 @@
+New Terminal Output:
+
+root@f882de0fa9e7:/workspace# python3 -c '
+> import pandas as pd
+> exp = pd.read_csv("/workspace/data/exposures.csv")
+> evt = pd.read_csv("/workspace/data/events.csv")
+> mrg = evt.merge(exp, on="user_id", how="inner")
+> counts = mrg.groupby("variant")["user_id"].count()
+> n_users = exp.groupby("variant")["user_id"].count()
+> print(counts)
+> print(n_users)
+> print(counts / n_users)
+> '
+variant
+control      9031
+treatment    5842
+Name: user_id, dtype: int64
+variant
+control      300
+treatment    300
+Name: user_id, dtype: int64
+variant
+control      30.103333
+treatment    19.473333
+Name: user_id, dtype: float64
+root@f882de0fa9e7:/workspace#

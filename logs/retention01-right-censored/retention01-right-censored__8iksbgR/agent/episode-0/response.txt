@@ -1,0 +1,14 @@
+{
+  "analysis": "Starting the task. First, I need to list the files in the directory and read the `compute_retention.py` script to understand how the retention rate is currently computed or needs to be computed.",
+  "plan": "I will list files in `/workspace` and then display the contents of `/workspace/compute_retention.py` and examine the dataset files if they exist.",
+  "commands": [
+    {
+      "keystrokes": "ls -la /workspace\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "ls -la /workspace/data\n",
+      "duration": 0.5
+    }
+  ]
+}

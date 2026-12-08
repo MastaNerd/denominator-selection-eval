@@ -1,0 +1,24 @@
+New Terminal Output:
+
+}root@612927bc2316:/workspace/data# head -n 20 user_cohorts.csv
+user_id
+U00001
+U00002
+U00003
+U00004
+U00005
+U00006
+U00007
+U00008
+U00009
+U00010
+U00011
+U00012
+U00013
+U00014
+U00015
+U00016
+U00017
+U00018
+U00019
+root@612927bc2316:/workspace/data#

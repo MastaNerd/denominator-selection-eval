@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 129 (char 130) | Content preview: '{\n  "analysis": "Both datasets are clean: all active users signed up in `2024-01`, and all retention'...
+
+Please fix these issues and provide a proper JSON response.

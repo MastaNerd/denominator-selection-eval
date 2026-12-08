@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 2652 (char 2653) | Content preview: '{\n  "analysis": "This is very clean and consistent! \\n100 unique users used the feature. All 100 are'...
+
+Please fix these issues and provide a proper JSON response.

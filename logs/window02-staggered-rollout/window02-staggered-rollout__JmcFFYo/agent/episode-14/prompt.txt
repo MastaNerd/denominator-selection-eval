@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 6 column 35 (char 1426) | Content preview: '{\n  "analysis": "Each user appears exactly once in the exposures.csv file. So exposures.csv uniquely'...
+
+Please fix these issues and provide a proper JSON response.

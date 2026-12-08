@@ -1,0 +1,6 @@
+{
+  "analysis": "The file `/workspace/results/report.json` was generated and contains:\n{\n  \"retention_rate\": 0.1917\n}\nThis exactly matches the requirements. The retention rate is rounded to 4 decimal places.",
+  "plan": "The task is complete. No further action is needed.",
+  "commands": [],
+  "task_complete": true
+}

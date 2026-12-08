@@ -1,0 +1,21 @@
+New Terminal Output:
+
+root@642210164e9b:/workspace/data# head -n 5 q1_registrations.csv
+user_id,signup_month
+U00011,2024-Q1
+U00013,2024-Q1
+U00014,2024-Q1
+U00015,2024-Q1
+root@642210164e9b:/workspace/data# head -n 5 activation_events.csv
+user_id,activation_month
+U00014,2024-Q1
+U00028,2024-Q1
+U00037,2024-Q1
+U00041,2024-Q1
+root@642210164e9b:/workspace/data# head -n 5 user_cohorts.csv
+user_id
+U00001
+U00002
+U00003
+U00004
+root@642210164e9b:/workspace/data#

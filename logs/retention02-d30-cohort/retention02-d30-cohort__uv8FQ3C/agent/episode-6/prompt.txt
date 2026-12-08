@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 107 (char 108) | Content preview: '{\n  "analysis": "Ah! Let\'s check: 556 / (2344 + 556) = 556 / 2900 = 0.19172413793... which rounds to'...
+
+Please fix these issues and provide a proper JSON response.

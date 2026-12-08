@@ -1,0 +1,41 @@
+New Terminal Output:
+root@b85ccd023056:/workspace# ls -la /workspace
+total 20
+drwxr-xr-x 1 root root 4096 May 23 02:30 .
+drwxr-xr-x 1 root root 4096 May 23 02:39 ..
+-rw-r--r-- 1 root root  708 May 23 02:30 compute_adoption.py
+drwxr-xr-x 2 root root 4096 May 23 02:30 data
+drwxr-xr-x 2 root root 4096 May 23 02:30 results
+root@b85ccd023056:/workspace# ls -la /workspace/data
+total 244
+drwxr-xr-x 2 root root   4096 May 23 02:30 .
+drwxr-xr-x 1 root root   4096 May 23 02:30 ..
+-rw-r--r-- 1 root root 170822 May 23 02:30 events.csv
+-rw-r--r-- 1 root root  13294 May 23 02:30 license_assignments.csv
+-rw-r--r-- 1 root root    249 May 23 02:30 metric_spec.json
+-rw-r--r-- 1 root root  12968 May 23 02:30 permissions_audit.csv
+-rw-r--r-- 1 root root  30581 May 23 02:30 users.csv
+root@b85ccd023056:/workspace#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

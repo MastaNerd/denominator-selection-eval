@@ -1,0 +1,10 @@
+{
+  "analysis": "I see `compute_retention.py`, `data` directory, and `results` directory. I will print the contents of `compute_retention.py` to see what is already there.",
+  "plan": "Run `cat compute_retention.py` to view the Python script's logic.",
+  "commands": [
+    {
+      "keystrokes": "cat compute_retention.py\n",
+      "duration": 0.5
+    }
+  ]
+}

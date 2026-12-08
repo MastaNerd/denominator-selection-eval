@@ -1,0 +1,12 @@
+New Terminal Output:
+
+}root@91f9400604b2:/workspace# python3 -c "
+> import pandas as pd
+> events = pd.read_csv('data/events.csv')
+> events['event_time'] = pd.to_datetime(events['event_time'])
+> print('Min event time:', events['event_time'].min())
+> print('Max event time:', events['event_time'].max())
+> "
+Min event time: 2024-01-01 00:00:00
+Max event time: 2024-01-30 23:00:00
+root@91f9400604b2:/workspace#

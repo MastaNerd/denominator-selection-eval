@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@e1be91bc6513:/workspace# cat data/config.json
+{
+  "retention_metric": "D7L7",
+  "cohort_anchor": "signup_date",
+  "as_of_partition": "2024-01-31"
+}root@e1be91bc6513:/workspace# python3 compute_retention.py
+Day-7 retention rate: 0.3335
+Saved /workspace/results/report.json
+root@e1be91bc6513:/workspace#

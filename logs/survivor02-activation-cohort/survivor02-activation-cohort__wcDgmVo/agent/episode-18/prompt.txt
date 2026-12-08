@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 1940 (char 1941) | Content preview: '{\n  "analysis": "That is a helper script for asciinema recording, completely unrelated to the core t'...
+
+Please fix these issues and provide a proper JSON response.

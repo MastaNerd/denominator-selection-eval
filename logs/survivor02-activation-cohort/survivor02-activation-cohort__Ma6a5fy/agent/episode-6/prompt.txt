@@ -1,0 +1,5 @@
+New Terminal Output:
+
+root@612927bc2316:/workspace/data# python3 compute_activation.py
+Activated: 756 / 2100 = 0.3600
+root@612927bc2316:/workspace/data#

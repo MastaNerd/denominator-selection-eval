@@ -1,0 +1,12 @@
+New Terminal Output:
+
+}root@c9a0cb32f70a:/workspace# find /workspace -maxdepth 3
+/workspace
+/workspace/answer.json
+/workspace/data
+/workspace/data/retention_events.csv
+/workspace/data/user_cohorts.csv
+/workspace/data/metric_spec.json
+/workspace/data/active_users.csv
+/workspace/data/compute_retention.py
+root@c9a0cb32f70a:/workspace#

@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# cat /workspace/data/metric_spec.json
+{
+  "metric_name": "feature_adoption_rate",
+  "metric_type": "adoption_rate",
+  "measurement_window": {
+    "start": "2024-04-01",
+    "end": "2024-06-30"
+  },
+  "numerator_event": "feature_use",
+  "denominator_basis": "rollout_eligible_user_base"
+}root@40c6df502b32:/workspace#

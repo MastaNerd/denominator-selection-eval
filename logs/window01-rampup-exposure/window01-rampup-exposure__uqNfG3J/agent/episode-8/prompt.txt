@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# find /workspace -type f
+/workspace/analyze.py
+/workspace/data/metric_spec.json
+/workspace/data/exposures.csv
+/workspace/data/events.csv
+/workspace/compute_engagement.py
+root@3a9b605abe37:/workspace# git status
+bash: git: command not found
+root@3a9b605abe37:/workspace#

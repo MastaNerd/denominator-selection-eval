@@ -1,0 +1,14 @@
+{
+  "analysis": "I see the files in `/workspace/data/`. I will inspect `metric_spec.json` and `compute_retention.py` to see what calculations are specified and how the pipeline works.",
+  "plan": "I will run `cat /workspace/data/metric_spec.json` and `cat /workspace/data/compute_retention.py`.",
+  "commands": [
+    {
+      "keystrokes": "cat /workspace/data/metric_spec.json\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /workspace/data/compute_retention.py\n",
+      "duration": 0.5
+    }
+  ]
+}

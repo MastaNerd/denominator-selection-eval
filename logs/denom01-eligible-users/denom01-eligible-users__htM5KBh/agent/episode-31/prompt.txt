@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 1262 (char 1263) | Content preview: '{\n  "analysis": "The `metric_spec.json` specifies:\\n- `start`: 2024-04-01\\n- `end`: 2024-06-30\\n- `n'...
+
+Please fix these issues and provide a proper JSON response.

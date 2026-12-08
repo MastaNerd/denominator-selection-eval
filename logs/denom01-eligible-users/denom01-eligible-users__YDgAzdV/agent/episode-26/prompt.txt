@@ -1,0 +1,28 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+>
+> active_lic_users = licenses[licenses['account_status'] == 'active']
+> not_in_perm = active_lic_users[~active_lic_users['user_id'].isin(permissions['user_id'])]['user_id']
+>
+> not_in_perm_events = events[events['user_id'].isin(not_in_perm)]
+> print('Events of the 10 users with active licenses but no permissions:')
+> print(not_in_perm_events['event_type'].value_counts())
+> print('Total events count:', len(not_in_perm_events))
+> print('Unique users who have events:', not_in_perm_events['user_id'].nunique())
+> "
+Events of the 10 users with active licenses but no permissions:
+event_type
+page_view    24
+click        17
+logout        7
+search        3
+Name: count, dtype: int64
+Total events count: 51
+Unique users who have events: 10
+root@82916ec104fb:/workspace#

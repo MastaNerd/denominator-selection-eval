@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# python3 -c '
+> import json
+> with open("/workspace/data/metric_spec.json") as f:
+>     print(json.load(f))
+> '
+{'metric_name': 'engagement_rate_during_exposure', 'measurement_basis': 'user_exposure_period', 'population_basis': 'exposed_users', 'analysis_window': {'start'
+: '2024-01-01', 'end': '2024-01-30'}}
+root@19434bf2c756:/workspace#

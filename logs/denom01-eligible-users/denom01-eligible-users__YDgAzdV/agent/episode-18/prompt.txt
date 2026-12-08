@@ -1,0 +1,14 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> print(users.groupby(['plan', 'account_status']).size())
+> "
+plan        account_status
+enterprise  active            120
+free        active            550
+            inactive           50
+pro         active            280
+dtype: int64
+root@82916ec104fb:/workspace#

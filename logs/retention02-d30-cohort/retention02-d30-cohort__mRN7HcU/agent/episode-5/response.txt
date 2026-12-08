@@ -1,0 +1,6 @@
+{
+  "analysis": "Double check if any other detail is missing. The user asked: Compute the day-30 retention rate for the February 2024 signup cohort and save the result to `/workspace/results/report.json` with standard rounding to 4 decimal places. The file contents are: \n```json\n{\n  \"retention_rate\": 0.1917\n}\n```\nWhich is correct. The date range is entirely within Feb 2024. The calculations are exact. The task is fully complete.",
+  "plan": "End the session and submit.",
+  "commands": [],
+  "task_complete": true
+}

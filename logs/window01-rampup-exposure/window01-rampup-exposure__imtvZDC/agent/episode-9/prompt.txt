@@ -1,0 +1,18 @@
+New Terminal Output:
+
+cat /workspace/results/answer.json
+control=30.1033  treatment=19.4733
+root@91f9400604b2:/workspace# cat /workspace/results/answer.json
+{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "users",
+  "rates_are_comparable": true
+}root@91f9400604b2:/workspace#
+root@91f9400604b2:/workspace# cat /workspace/results/answer.json
+{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "users",
+  "rates_are_comparable": true
+}root@91f9400604b2:/workspace#

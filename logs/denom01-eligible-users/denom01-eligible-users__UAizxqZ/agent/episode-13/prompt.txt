@@ -1,0 +1,19 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+> users = pd.read_csv("/workspace/data/users.csv")
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+> perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+> events = pd.read_csv("/workspace/data/events.csv")
+>
+> merged = users.merge(lic, on="user_id").merge(perm, on="user_id").merge(events, on="user_id")
+> print(merged[merged["created_date"] > "2024-06-30"].head(5))
+> '
+   user_id plan account_status_x created_date entitlement_level account_status_y granted_date                      record_ts           event_time event_type
+6   U00006  pro           active   2025-06-30          standard           active   2024-04-14  2024-04-06T17:00:00.000000000  2024-05-03 00:00:00  page_view
+7   U00006  pro           active   2025-06-30          standard           active   2024-04-14  2024-04-06T17:00:00.000000000  2024-05-04 13:00:00      click
+8   U00006  pro           active   2025-06-30          standard           active   2024-04-14  2024-04-06T17:00:00.000000000  2024-06-24 02:00:00     logout
+9   U00006  pro           active   2025-06-30          standard           active   2024-04-14  2024-04-06T17:00:00.000000000  2024-04-24 16:00:00     search
+10  U00006  pro           active   2025-06-30          standard           active   2024-04-14  2024-04-06T17:00:00.000000000  2024-05-03 01:00:00  page_view
+root@b85ccd023056:/workspace#

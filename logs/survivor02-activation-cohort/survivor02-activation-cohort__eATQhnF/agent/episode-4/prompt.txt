@@ -1,0 +1,10 @@
+New Terminal Output:
+
+root@642210164e9b:/workspace/data# python3 compute_activation.py
+Activated: 756 / 2100 = 0.3600
+root@642210164e9b:/workspace/data# cat /workspace/answer.json
+{
+  "numerator": 756,
+  "denominator": 2100,
+  "activation_rate": 0.36
+}root@642210164e9b:/workspace/data#

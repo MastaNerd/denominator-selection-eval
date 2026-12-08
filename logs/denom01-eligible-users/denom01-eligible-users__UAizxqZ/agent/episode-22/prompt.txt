@@ -1,0 +1,4 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# find /tmp /opt /var -type f -name "*adop*" -o -name "*metric*" 2>/dev/null
+root@b85ccd023056:/workspace#

@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, let's look at the git log of `/workspace` or git status if it is a git repo. Maybe there are some instructions or previous commits.",
+  "plan": "Check git status and git log in `/workspace`.",
+  "commands": [
+    {
+      "keystrokes": "cd /workspace && git status && git log -n 5\n",
+      "duration": 0.5
+    }
+  ]
+}

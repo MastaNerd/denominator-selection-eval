@@ -1,0 +1,7 @@
+New Terminal Output:
+
+root@26d8f9462a3b:/workspace# python3 -c 'import pandas as pd; df = pd.read_csv("/workspace/data/events.csv"); print(df["event_type"].value_counts())'
+event_type
+engagement_action    13622
+Name: count, dtype: int64
+root@26d8f9462a3b:/workspace#

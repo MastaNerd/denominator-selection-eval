@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 75 (char 76) | Content preview: '{\n  "analysis": "Wait, let\'s examine the description of the files carefully:\n- `user_cohorts.csv` — '...
+
+Please fix these issues and provide a proper JSON response.

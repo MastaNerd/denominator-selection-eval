@@ -1,0 +1,33 @@
+New Terminal Output:
+
+root@5f49f12da105:/workspace# python3 -c "import pandas as pd; exp = pd.read_csv('/workspace/data/exposures.csv'); print(exp.head()); print(exp.groupby('variant
+')['exposure_start'].value_counts()); print(exp.groupby('variant')['exposure_end'].value_counts())"
+  user_id  variant exposure_start exposure_end
+0   C0001  control     2024-01-01   2024-01-30
+1   C0002  control     2024-01-01   2024-01-30
+2   C0003  control     2024-01-01   2024-01-30
+3   C0004  control     2024-01-01   2024-01-30
+4   C0005  control     2024-01-01   2024-01-30
+variant    exposure_start
+control    2024-01-01        250
+treatment  2024-01-08        120
+           2024-01-22        100
+           2024-01-01         80
+Name: count, dtype: int64
+variant    exposure_end
+control    2024-01-30      250
+treatment  2024-01-30      300
+Name: count, dtype: int64
+root@5f49f12da105:/workspace# python3 -c "import pandas as pd; ev = pd.read_csv('/workspace/data/events.csv'); print(ev.head()); print(ev['event_type'].value_co
+unts()); print(ev['event_time'].min(), ev['event_time'].max())"
+  user_id           event_time         event_type
+0   T0106  2024-01-19 04:00:00  engagement_action
+1   C0122  2024-01-24 02:00:00  engagement_action
+2   C0018  2024-01-20 21:00:00  engagement_action
+3   T0143  2024-01-08 11:00:00  engagement_action
+4   T0066  2024-01-10 21:00:00  engagement_action
+event_type
+engagement_action    13622
+Name: count, dtype: int64
+2024-01-01 00:00:00 2024-01-30 23:00:00
+root@5f49f12da105:/workspace#

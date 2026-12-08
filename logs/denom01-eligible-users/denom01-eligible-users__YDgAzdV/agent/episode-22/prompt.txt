@@ -1,0 +1,31 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> events = pd.read_csv('/workspace/data/events.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+>
+> feature_events = events[events['event_type'] == 'feature_use']
+> merged = feature_events.merge(permissions, on='user_id')
+> merged['event_time'] = pd.to_datetime(merged['event_time'])
+> merged['record_ts'] = pd.to_datetime(merged['record_ts'])
+>
+> before_perm = merged[merged['event_time'] < merged['record_ts']]
+> print(before_perm[['user_id', 'event_time', 'record_ts']].head(10))
+> print('Number of such events:', len(before_perm))
+> print('Number of unique users in these events:', before_perm['user_id'].nunique())
+> "
+    user_id          event_time           record_ts
+21   U00306 2024-04-04 21:00:00 2024-04-10 20:00:00
+27   U00422 2024-04-07 23:00:00 2024-04-11 13:00:00
+43   U00066 2024-04-06 01:00:00 2024-04-11 07:00:00
+49   U00995 2024-04-13 20:00:00 2024-04-14 01:00:00
+66   U00541 2024-04-01 07:00:00 2024-04-01 11:00:00
+105  U00140 2024-04-07 17:00:00 2024-04-14 09:00:00
+132  U00859 2024-04-07 07:00:00 2024-04-12 08:00:00
+133  U00874 2024-04-03 12:00:00 2024-04-11 00:00:00
+139  U00752 2024-04-10 02:00:00 2024-04-12 15:00:00
+150  U00510 2024-04-02 09:00:00 2024-04-07 13:00:00
+Number of such events: 25
+Number of unique users in these events: 22
+root@82916ec104fb:/workspace#

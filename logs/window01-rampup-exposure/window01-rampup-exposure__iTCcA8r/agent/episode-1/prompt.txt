@@ -1,0 +1,55 @@
+New Terminal Output:
+root@f882de0fa9e7:/workspace# ls -la /workspace
+total 20
+drwxr-xr-x 1 root root 4096 May 21 19:32 .
+drwxr-xr-x 1 root root 4096 May 22 20:01 ..
+-rw-r--r-- 1 root root 1047 May 21 19:32 compute_engagement.py
+drwxr-xr-x 2 root root 4096 May 21 19:32 data
+drwxr-xr-x 2 root root 4096 May 21 19:32 results
+root@f882de0fa9e7:/workspace# ls -la /workspace/data
+total 676
+drwxr-xr-x 2 root root   4096 May 21 19:32 .
+drwxr-xr-x 1 root root   4096 May 21 19:32 ..
+-rw-r--r-- 1 root root 654442 May 21 19:32 events.csv
+-rw-r--r-- 1 root root  22244 May 21 19:32 exposures.csv
+-rw-r--r-- 1 root root    219 May 21 19:32 metric_spec.json
+root@f882de0fa9e7:/workspace# cat /workspace/data/metric_spec.json
+{
+  "metric_name": "engagement_rate_during_exposure",
+  "measurement_basis": "user_exposure_period",
+  "population_basis": "exposed_users",
+  "analysis_window": {
+    "start": "2024-01-01",
+    "end": "2024-01-30"
+  }
+}root@f882de0fa9e7:/workspace# cat /workspace/compute_engagement.py
+"""Compute per-variant engagement rate for the January launch."""
+import json
+import pandas as pd
+from pathlib import Path
+
+exposures = pd.read_csv("/workspace/data/exposures.csv")
+events    = pd.read_csv("/workspace/data/events.csv")
+
+events["variant"] = events["user_id"].apply(
+    lambda uid: exposures.loc[exposures["user_id"] == uid, "variant"].values[0]
+    if uid in exposures["user_id"].values else "unknown"
+)
+
+counts  = events.groupby("variant").size()
+n_users = exposures.groupby("variant")["user_id"].count()
+
+ctrl_rate = float(counts.get("control",   0) / n_users.get("control",   1))
+trt_rate  = float(counts.get("treatment", 0) / n_users.get("treatment", 1))
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "control_rate":      round(ctrl_rate, 4),
+        "treatment_rate":    round(trt_rate,  4),
+        "denominator":       "users",
+        "rates_are_comparable": True,
+    }, indent=2)
+)
+print(f"control={ctrl_rate:.4f}  treatment={trt_rate:.4f}")
+root@f882de0fa9e7:/workspace#

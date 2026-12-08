@@ -1,0 +1,8 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# find /workspace -type f
+/workspace/data/metric_spec.json
+/workspace/data/exposures.csv
+/workspace/data/events.csv
+/workspace/compute_engagement.py
+root@19434bf2c756:/workspace#

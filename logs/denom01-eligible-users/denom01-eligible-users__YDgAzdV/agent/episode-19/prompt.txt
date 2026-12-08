@@ -1,0 +1,9 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# ls -la /workspace/results
+total 8
+drwxr-xr-x 2 root root 4096 May 23 02:30 .
+drwxr-xr-x 1 root root 4096 May 23 02:30 ..
+root@82916ec104fb:/workspace# find / -name "*adoption*" 2>/dev/null
+/workspace/compute_adoption.py
+root@82916ec104fb:/workspace#

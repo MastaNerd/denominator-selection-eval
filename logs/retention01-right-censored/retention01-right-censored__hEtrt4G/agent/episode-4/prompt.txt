@@ -1,0 +1,6 @@
+New Terminal Output:
+
+root@c0630cc4b025:/workspace# cat /workspace/results/report.json
+{
+  "retention_rate": 0.3335
+}root@c0630cc4b025:/workspace#

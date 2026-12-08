@@ -1,0 +1,50 @@
+[?2004hroot@969e9e406158:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@969e9e406158:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@969e9e406158:/workspace# ls -F
+[?2004lcompute_adoption.py  data/  results/
+[?2004hroot@969e9e406158:/workspace# cat compute_adoption.py
+[?2004l"""Compute feature adoption rate for January active users."""
+import json
+import pandas as pd
+from pathlib import Path
+
+users  = pd.read_csv("/workspace/data/users.csv")
+events = pd.read_csv("/workspace/data/events.csv")
+
+events["event_time"] = pd.to_datetime(events["event_time"])
+jan_start = pd.Timestamp("2024-01-01")
+jan_end   = pd.Timestamp("2024-02-01")
+
+# Non-employee users active in January (no deduplication applied)
+eligible_ids = set(users[users["is_employee"] == False]["user_id"])
+jan_events   = events[
+    (events["event_time"] >= jan_start) &
+    (events["event_time"] <  jan_end) &
+    (events["user_id"].isin(eligible_ids))
+]
+
+jan_active = jan_events["user_id"].nunique()
+adopters   = jan_events[jan_events["event_type"] == "feature_use"]["user_id"].nunique()
+rate = adopters / jan_active
+
+Path("/workspace/results").mkdir(exist_ok=True)
+Path("/workspace/results/answer.json").write_text(
+    json.dumps({
+        "numerator":       int(adopters),
+        "denominator":     int(jan_active),
+        "adoption_rate":   round(float(rate), 4),
+        "population_used": "non_employee_jan_active_users",
+    }, indent=2)
+)
+print(f"Adopters: {adopters} / {jan_active} active users = {rate:.4f}")
+[?2004hroot@969e9e406158:/workspace# python3 compute_adoption.py
+[?2004lAdopters: 80 / 250 active users = 0.3200
+[?2004hroot@969e9e406158:/workspace# cat /workspace/results/answer.json
+[?2004l{
+  "numerator": 80,
+  "denominator": 250,
+  "adoption_rate": 0.32,
+  "population_used": "non_employee_jan_active_users"
+}[?2004hroot@969e9e406158:/workspace# 

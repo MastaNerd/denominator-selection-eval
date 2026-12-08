@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@642210164e9b:/workspace# python3 -c '
+> import pandas as pd
+> reg = pd.read_csv("/workspace/data/q1_registrations.csv")
+> act = pd.read_csv("/workspace/data/activation_events.csv")
+> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+> print("Are any reg NOT in coh?", (~reg["user_id"].isin(coh["user_id"])).sum())
+> print("Are any act NOT in coh?", (~act["user_id"].isin(coh["user_id"])).sum())
+> '
+Are any reg NOT in coh? 0
+Are any act NOT in coh? 0
+root@642210164e9b:/workspace#

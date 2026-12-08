@@ -1,0 +1,38 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+>
+> users = pd.read_csv("/workspace/data/users.csv")
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+> perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+>
+> merged = users.merge(lic, on="user_id", how="left", suffixes=("", "_lic"))
+> merged = merged.merge(perm, on="user_id", how="left")
+>
+> # Let\''s see cross tab of status_lic vs status
+> print(pd.crosstab(merged["account_status"], merged["account_status_lic"].fillna("None")))
+> print("-"*50)
+> print("Is there anyone in perm who is not in lic?")
+> print(merged[~merged["record_ts"].isna() & merged["entitlement_level"].isna()])
+> print("-"*50)
+> print("Cross-tab of permissions audit presence vs lic.account_status:")
+> merged["has_perm"] = ~merged["record_ts"].isna()
+> print(pd.crosstab(merged["has_perm"], merged["account_status_lic"].fillna("None")))
+> '
+account_status_lic  None  active  suspended
+account_status
+active               550     360         40
+inactive              50       0          0
+--------------------------------------------------
+Is there anyone in perm who is not in lic?
+Empty DataFrame
+Columns: [user_id, plan, account_status, created_date, entitlement_level, account_status_lic, granted_date, record_ts]
+Index: []
+--------------------------------------------------
+Cross-tab of permissions audit presence vs lic.account_status:
+account_status_lic  None  active  suspended
+has_perm
+False                600      10         40
+True                   0     350          0
+root@b85ccd023056:/workspace#

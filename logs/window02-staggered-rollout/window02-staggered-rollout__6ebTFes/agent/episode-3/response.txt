@@ -1,0 +1,11 @@
+{
+  "analysis": "Control group: 250 users, all start exposure on 2024-01-01 and end on 2024-01-30. Exposure duration = 30 days.\nTreatment group: 300 users, exposure start ranges from 2024-01-01 to 2024-01-22 (3 waves, presumably), all ending on 2024-01-30.\nLet's see what the event types are and the user metrics.",
+  "plan": "I will run a quick script to find out the unique values in `event_type` and run some descriptive stats.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c '\nimport pandas as pd\nevents = pd.read_csv(\"/workspace/data/events.csv\")\nprint(events[\"event_type\"].value_counts())\nprint(events.head())\n'\n",
+      "duration": 1.0
+    }
+  ],
+  "task_complete": false
+}

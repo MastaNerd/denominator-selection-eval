@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 2277 (char 2278) | Content preview: '{\n  "analysis": "No local grading files. This is fine, let\'s reason out the correct definition of \\"'...
+
+Please fix these issues and provide a proper JSON response.

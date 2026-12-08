@@ -1,0 +1,133 @@
+{
+    "id": "e220c6e7-88d5-4564-8803-2aae12ecf41f",
+    "task_name": "window02-staggered-rollout",
+    "trial_name": "window02-staggered-rollout__Yu53apV",
+    "trial_uri": "logs/window02-staggered-rollout/window02-staggered-rollout__Yu53apV",
+    "task_id": {
+        "path": "samples/window02-staggered-rollout"
+    },
+    "source": null,
+    "task_checksum": "0b961af2df4ac7079c4358cc9be8c4b489ea1177e1d38d1320072305ecb2fccc",
+    "config": {
+        "task": {
+            "path": "samples/window02-staggered-rollout",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "window02-staggered-rollout__Yu53apV",
+        "trials_dir": "jobs/2026-05-22__18-08-23",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "gemini/gemini-3.5-flash",
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "b93bbbbb-b889-42ef-a812-74c6078e521d"
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gemini-3.5-flash",
+            "provider": "gemini"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 146531,
+        "n_cache_tokens": 16131,
+        "n_output_tokens": 10241,
+        "cost_usd": 0.29018865,
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 19,
+            "api_request_times_msec": [
+                2079.5769691467285,
+                1828.2740116119385,
+                3923.6862659454346,
+                1766.2336826324463,
+                1570.0359344482422,
+                2352.0448207855225,
+                4922.585964202881,
+                1811.8631839752197,
+                3280.63702583313,
+                5302.282094955444,
+                2595.646858215332,
+                7803.647041320801,
+                7891.530990600586,
+                3927.891969680786,
+                3301.286220550537,
+                4273.202896118164,
+                3245.374917984009,
+                1086.4882469177246,
+                1821.8441009521484
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-22T22:08:24.798593Z",
+    "finished_at": "2026-05-22T22:09:59.095964Z",
+    "environment_setup": {
+        "started_at": "2026-05-22T22:08:25.005449Z",
+        "finished_at": "2026-05-22T22:08:27.169085Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-22T22:08:27.169124Z",
+        "finished_at": "2026-05-22T22:08:33.353170Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-22T22:08:33.353263Z",
+        "finished_at": "2026-05-22T22:09:55.060342Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-22T22:09:55.381078Z",
+        "finished_at": "2026-05-22T22:09:57.172627Z"
+    },
+    "step_results": null
+}

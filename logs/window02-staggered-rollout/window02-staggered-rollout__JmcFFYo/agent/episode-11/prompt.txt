@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 6 column 35 (char 4041) | Content preview: '{\n  "analysis": "Ah! The script `compute_engagement.py` has a draft/bug. In the script, it prints co'...
+
+Please fix these issues and provide a proper JSON response.

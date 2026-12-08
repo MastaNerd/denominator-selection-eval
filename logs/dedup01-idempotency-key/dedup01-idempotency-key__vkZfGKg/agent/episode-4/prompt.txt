@@ -1,0 +1,13 @@
+Previous response had warnings:
+WARNINGS: - Extra text detected before JSON object
+- Extra text detected after JSON object
+
+New Terminal Output:
+
+root@969e9e406158:/workspace# cat /workspace/results/answer.json
+{
+  "numerator": 80,
+  "denominator": 250,
+  "adoption_rate": 0.32,
+  "population_used": "non_employee_jan_active_users"
+}root@969e9e406158:/workspace#

@@ -1,0 +1,23 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# find / -name "*test*" -path "*workspace*" 2>/dev/null
+root@82916ec104fb:/workspace# find / -name "*grade*" 2>/dev/null
+/usr/share/zoneinfo/Europe/Belgrade
+/usr/lib/systemd/system/apt-daily-upgrade.timer
+/usr/lib/systemd/system/apt-daily-upgrade.service
+/usr/local/lib/python3.11/site-packages/tzdata/zoneinfo/Europe/Belgrade
+/usr/local/lib/python3.11/site-packages/pytz/zoneinfo/Europe/Belgrade
+/var/lib/systemd/deb-systemd-helper-enabled/apt-daily-upgrade.timer.dsh-also
+/var/lib/systemd/deb-systemd-helper-enabled/timers.target.wants/apt-daily-upgrade.timer
+/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer
+root@82916ec104fb:/workspace# find / -name "*eval*" 2>/dev/null
+/usr/local/include/python3.11/ceval.h
+/usr/local/include/python3.11/cpython/ceval.h
+/usr/local/include/python3.11/internal/pycore_ceval.h
+/usr/local/lib/python3.11/site-packages/pandas/tests/computation/__pycache__/test_eval.cpython-311.pyc
+/usr/local/lib/python3.11/site-packages/pandas/tests/computation/test_eval.py
+/usr/local/lib/python3.11/site-packages/pandas/tests/frame/__pycache__/test_query_eval.cpython-311.pyc
+/usr/local/lib/python3.11/site-packages/pandas/tests/frame/test_query_eval.py
+/usr/local/lib/python3.11/site-packages/pandas/core/computation/__pycache__/eval.cpython-311.pyc
+/usr/local/lib/python3.11/site-packages/pandas/core/computation/eval.py
+root@82916ec104fb:/workspace#

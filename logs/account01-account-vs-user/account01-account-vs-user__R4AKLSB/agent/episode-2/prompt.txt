@@ -1,0 +1,15 @@
+Previous response had warnings:
+WARNINGS: - Extra text detected before JSON object
+- Extra text detected after JSON object
+
+New Terminal Output:
+
+root@deea7af9608e:/workspace# python3 /workspace/compute_adoption.py
+Adopters: 220 / 1900 users = 0.1158
+root@deea7af9608e:/workspace# cat /workspace/results/answer.json
+{
+  "numerator": 220,
+  "denominator": 1900,
+  "adoption_rate": 0.1158,
+  "population_used": "eligible_users_in_eligible_accounts"
+}root@deea7af9608e:/workspace#

@@ -1,0 +1,14 @@
+{
+  "analysis": "The files exist in /workspace. I need to inspect compute_retention.py and data/config.json to see how they are structured.",
+  "plan": "I will print the contents of compute_retention.py and data/config.json using cat.",
+  "commands": [
+    {
+      "keystrokes": "cat /workspace/compute_retention.py\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "cat /workspace/data/config.json\n",
+      "duration": 0.5
+    }
+  ]
+}

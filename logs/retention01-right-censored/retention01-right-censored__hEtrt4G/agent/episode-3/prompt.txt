@@ -1,0 +1,27 @@
+New Terminal Output:
+
+}root@c0630cc4b025:/workspace# head -n 20 /workspace/data/users.csv
+user_id,signup_date,retained_d7
+U00000,2024-01-01,False
+U00001,2024-01-01,False
+U00002,2024-01-01,False
+U00003,2024-01-01,False
+U00004,2024-01-01,True
+U00005,2024-01-01,False
+U00006,2024-01-01,False
+U00007,2024-01-01,False
+U00008,2024-01-01,True
+U00009,2024-01-01,False
+U00010,2024-01-01,True
+U00011,2024-01-01,False
+U00012,2024-01-01,False
+U00013,2024-01-01,False
+U00014,2024-01-01,False
+U00015,2024-01-01,True
+U00016,2024-01-01,False
+U00017,2024-01-01,True
+U00018,2024-01-01,False
+root@c0630cc4b025:/workspace# python3 /workspace/compute_retention.py
+Day-7 retention rate: 0.3335
+Saved /workspace/results/report.json
+root@c0630cc4b025:/workspace#

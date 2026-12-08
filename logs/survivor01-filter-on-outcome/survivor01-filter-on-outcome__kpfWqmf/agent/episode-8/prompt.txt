@@ -1,0 +1,12 @@
+New Terminal Output:
+
+root@588ba501f898:/workspace# find /workspace
+/workspace
+/workspace/answer.json
+/workspace/data
+/workspace/data/retention_events.csv
+/workspace/data/user_cohorts.csv
+/workspace/data/metric_spec.json
+/workspace/data/active_users.csv
+/workspace/data/compute_retention.py
+root@588ba501f898:/workspace#

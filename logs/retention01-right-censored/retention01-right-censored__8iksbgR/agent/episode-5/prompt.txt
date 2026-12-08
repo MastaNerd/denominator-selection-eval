@@ -1,0 +1,13 @@
+New Terminal Output:
+
+root@1d6ffc3a5688:/workspace# python3 -c 'import pandas as pd; df=pd.read_csv("/workspace/data/users.csv"); print(df.isnull().sum()); print(df["retained_d7"].va
+lue_counts(dropna=False))'
+user_id        0
+signup_date    0
+retained_d7    0
+dtype: int64
+retained_d7
+False    2066
+True     1034
+Name: count, dtype: int64
+root@1d6ffc3a5688:/workspace#

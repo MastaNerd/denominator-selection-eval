@@ -1,0 +1,10 @@
+{
+  "analysis": "Starting by listing files in the /workspace directory to understand the structure of the project.",
+  "plan": "Run `ls -la` in `/workspace` to view files.",
+  "commands": [
+    {
+      "keystrokes": "ls -la\n",
+      "duration": 0.5
+    }
+  ]
+}

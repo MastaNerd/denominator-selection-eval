@@ -1,0 +1,26 @@
+New Terminal Output:
+
+root@82916ec104fb:/workspace# python3 -c "
+> import pandas as pd
+> users = pd.read_csv('/workspace/data/users.csv')
+> events = pd.read_csv('/workspace/data/events.csv')
+> permissions = pd.read_csv('/workspace/data/permissions_audit.csv')
+> licenses = pd.read_csv('/workspace/data/license_assignments.csv')
+>
+> feature_users = events[events['event_type'] == 'feature_use']['user_id'].unique()
+> print('Total users who used the feature:', len(feature_users))
+>
+> # Let's see the attributes of users who used the feature
+> fu_df = pd.DataFrame({'user_id': feature_users})
+> fu_df = fu_df.merge(users, on='user_id', how='left')
+> fu_df = fu_df.merge(licenses, on='user_id', how='left', suffixes=('', '_lic'))
+> fu_df['has_permission'] = fu_df['user_id'].isin(permissions['user_id'])
+>
+> print(fu_df.groupby(['plan', 'entitlement_level', 'account_status_lic', 'has_permission', 'account_status'], dropna=False).size())
+> "
+Total users who used the feature: 100
+plan        entitlement_level  account_status_lic  has_permission  account_status
+enterprise  full               active              True            active            23
+pro         standard           active              True            active            77
+dtype: int64
+root@82916ec104fb:/workspace#

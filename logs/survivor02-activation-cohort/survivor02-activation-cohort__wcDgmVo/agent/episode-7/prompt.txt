@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@a85f4bd1a2e8:/workspace# python3 -c '
+> import pandas as pd
+> coh = pd.read_csv("/workspace/data/user_cohorts.csv")
+> print("Cohorts user_id format:", coh["user_id"].head(10).tolist())
+> print("Cohorts user_id count:", coh["user_id"].nunique())
+> '
+Cohorts user_id format: ['U00001', 'U00002', 'U00003', 'U00004', 'U00005', 'U00006', 'U00007', 'U00008', 'U00009', 'U00010']
+Cohorts user_id count: 9000
+root@a85f4bd1a2e8:/workspace#

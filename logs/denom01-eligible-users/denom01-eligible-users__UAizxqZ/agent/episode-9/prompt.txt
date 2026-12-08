@@ -1,0 +1,22 @@
+New Terminal Output:
+
+root@b85ccd023056:/workspace# python3 -c '
+> import pandas as pd
+>
+> users = pd.read_csv("/workspace/data/users.csv")
+> print("users.created_date range:", users["created_date"].min(), "to", users["created_date"].max())
+>
+> perm = pd.read_csv("/workspace/data/permissions_audit.csv")
+> print("permissions_audit.record_ts range:", perm["record_ts"].min(), "to", perm["record_ts"].max())
+>
+> lic = pd.read_csv("/workspace/data/license_assignments.csv")
+> print("license_assignments.granted_date range:", lic["granted_date"].min(), "to", lic["granted_date"].max())
+>
+> events = pd.read_csv("/workspace/data/events.csv")
+> print("events.event_time range:", events["event_time"].min(), "to", events["event_time"].max())
+> '
+users.created_date range: 2023-01-01 to 2025-09-26
+permissions_audit.record_ts range: 2024-04-01T00:00:00.000000000 to 2024-04-15T13:00:00.000000000
+license_assignments.granted_date range: 2024-04-01 to 2024-04-17
+events.event_time range: 2024-04-01 00:00:00 to 2024-06-30 23:00:00
+root@b85ccd023056:/workspace#

@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@612927bc2316:/workspace/data# git status
+bash: git: command not found
+root@612927bc2316:/workspace/data# ls -la /workspace
+total 16
+drwxr-xr-x 1 root root 4096 May 22 21:57 .
+drwxr-xr-x 1 root root 4096 May 22 21:57 ..
+-rw-r--r-- 1 root root   72 May 22 21:57 answer.json
+drwxr-xr-x 2 root root 4096 May 22 21:57 data
+root@612927bc2316:/workspace/data#

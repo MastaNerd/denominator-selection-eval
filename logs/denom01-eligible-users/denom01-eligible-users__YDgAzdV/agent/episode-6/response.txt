@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, the user created dates span from 2023-01-01 to 2025-09-26. That is way into the future (since today is likely earlier, or the launch period is Q2 2024: 2024-04-01 to 2024-06-30).\nWait! Any user created after the end of the measurement window (2024-06-30) or during it? Or only existing users at the start of the window? Or all users? Or active users?\nLet's check `metric_spec.json` again. It says:\n`\"denominator_basis\": \"rollout_eligible_user_base\"`\nLet's search for any details or rules on \"rollout_eligible_user_base\". What is a rollout eligible user? Or let's see how many users are active, what their features are, and how they are defined.\nWait, what is the feature being launched? \"Your product team launched a new collaboration feature last quarter. Leadership wants to know the adoption rate for the launch period.\"\nWhat are the conditions for eligibility? Let's check permissions, license assignments, and account status.",
+  "plan": "I will run a python script to get a breakdown of users created dates, and see if there are standard conditions, e.g. active users, or users who have a license, or users with permissions, or users with specific plans.",
+  "commands": [
+    {
+      "keystrokes": "python3 -c \"\nimport pandas as pd\nusers = pd.read_csv('/workspace/data/users.csv')\nlicenses = pd.read_csv('/workspace/data/license_assignments.csv')\npermissions = pd.read_csv('/workspace/data/permissions_audit.csv')\n\n# Let's count how many users were created before / during / after the measurement window\ncreated = pd.to_datetime(users['created_date'])\nprint('Created before 2024-04-01:', (created < '2024-04-01').sum())\nprint('Created during window (2024-04-01 to 2024-06-30):', ((created >= '2024-04-01') & (created <= '2024-06-30')).sum())\nprint('Created after 2024-06-30:', (created > '2024-06-30').sum())\n\"\n",
+      "duration": 0.5
+    }
+  ]
+}

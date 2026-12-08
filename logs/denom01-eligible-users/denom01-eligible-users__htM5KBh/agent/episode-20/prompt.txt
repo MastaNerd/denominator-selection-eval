@@ -1,0 +1,41 @@
+New Terminal Output:
+
+root@40c6df502b32:/workspace# python3 -c '
+> import pandas as pd
+> p = pd.read_csv("/workspace/data/permissions_audit.csv")
+> l = pd.read_csv("/workspace/data/license_assignments.csv")
+> p_l = p.merge(l, on="user_id")
+> p_l["record_ts"] = pd.to_datetime(p_l["record_ts"])
+> p_l["granted_date"] = pd.to_datetime(p_l["granted_date"])
+> print("record_ts >= granted_date:", (p_l["record_ts"].dt.date >= p_l["granted_date"]).all())
+> print("Differences in days:", (p_l["record_ts"].dt.date - p_l["granted_date"]).value_counts())
+> '
+record_ts >= granted_date: False
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/arraylike.py", line 194, in __sub__
+    return self._arith_method(other, operator.sub)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/series.py", line 6135, in _arith_method
+    return base.IndexOpsMixin._arith_method(self, other, op)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/base.py", line 1382, in _arith_method
+    result = ops.arithmetic_op(lvalues, rvalues, op)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/ops/array_ops.py", line 273, in arithmetic_op
+    res_values = op(left, right)
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/arrays/datetimelike.py", line 2200, in __array_ufunc__
+    return super().__array_ufunc__(ufunc, method, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/arrays/base.py", line 2282, in __array_ufunc__
+    result = arraylike.maybe_dispatch_ufunc_to_dunder_op(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "ops_dispatch.pyx", line 113, in pandas._libs.ops_dispatch.maybe_dispatch_ufunc_to_dunder_op
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/arrays/datetimelike.py", line 1499, in __rsub__
+    raise TypeError(
+TypeError: cannot subtract DatetimeArray from ndarray
+root@40c6df502b32:/workspace#

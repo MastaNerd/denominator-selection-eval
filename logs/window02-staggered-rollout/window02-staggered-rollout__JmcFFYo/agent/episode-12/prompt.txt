@@ -1,0 +1,11 @@
+New Terminal Output:
+
+}root@5f49f12da105:/workspace# python3 -c "import json; print(json.dumps({'control_rate': 30.188, 'treatment_rate': 20.25, 'denominator': 'users', 'rates_are_co
+mparable': False}, indent=2))"
+{
+  "control_rate": 30.188,
+  "treatment_rate": 20.25,
+  "denominator": "users",
+  "rates_are_comparable": false
+}
+root@5f49f12da105:/workspace#

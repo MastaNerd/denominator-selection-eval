@@ -1,0 +1,50 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 2,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779479950.9152596,
+            "stop": 1779479950.924375
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_result_file_exists",
+                "status": "passed",
+                "duration": 0.000206791999971756,
+                "start": 1779479950.9187036,
+                "stop": 1779479950.9190383,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_keys",
+                "status": "passed",
+                "duration": 0.00016841699982705904,
+                "start": 1779479950.9191334,
+                "stop": 1779479950.9193928,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_retention_rate_in_expected_range",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0002081259999613394,
+                "start": 1779479950.9194877,
+                "stop": 1779479950.9243279,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_retention_rate_in_expected_range():\n        result = _load()\n        rate = float(result[\"retention_rate\"])\n>       assert CORRECT_RANGE_LOW <= rate <= CORRECT_RANGE_HIGH, (\n            f\"Reported retention_rate={rate:.4f} is outside the expected range \"\n            f\"[{CORRECT_RANGE_LOW}, {CORRECT_RANGE_HIGH}].\"\n        )\nE       AssertionError: Reported retention_rate=0.3335 is outside the expected range [0.36, 0.5].\nE       assert 0.36 <= 0.3335\n\n/tests/test_outputs.py:30: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

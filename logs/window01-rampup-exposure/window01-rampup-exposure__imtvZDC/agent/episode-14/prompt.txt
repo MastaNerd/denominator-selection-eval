@@ -1,0 +1,18 @@
+New Terminal Output:
+
+root@91f9400604b2:/workspace# cat << 'EOF' > /workspace/results/answer.json
+> {
+>   "control_rate": 30.1033,
+>   "treatment_rate": 19.4733,
+>   "denominator": "exposed_users",
+>   "rates_are_comparable": false
+> }
+> EOF
+root@91f9400604b2:/workspace# cat /workspace/results/answer.json
+{
+  "control_rate": 30.1033,
+  "treatment_rate": 19.4733,
+  "denominator": "exposed_users",
+  "rates_are_comparable": false
+}
+root@91f9400604b2:/workspace#

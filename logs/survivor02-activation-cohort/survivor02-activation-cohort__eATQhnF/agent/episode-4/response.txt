@@ -1,0 +1,10 @@
+{
+  "analysis": "Wait, let's read the task description carefully. Let's make sure if there is any hidden or more specific requirement. Let's check the contents of `/workspace` or git log, maybe there is something we missed, or maybe there are other files/issues. Let's run a `find /workspace` or look at other files.",
+  "plan": "Find all files in `/workspace` to see if there is any additional document, instructions, or README.",
+  "commands": [
+    {
+      "keystrokes": "find /workspace\n",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+New Terminal Output:
+root@612927bc2316:/workspace# cd /workspace/data/
+root@612927bc2316:/workspace/data# ls -la
+total 124
+drwxr-xr-x 2 root root  4096 May 22 21:57 .
+drwxr-xr-x 1 root root  4096 May 22 21:57 ..
+-rw-r--r-- 1 root root 11365 May 22 21:57 activation_events.csv
+-rw-r--r-- 1 root root   665 May 22 21:57 compute_activation.py
+-rw-r--r-- 1 root root   333 May 22 21:57 metric_spec.json
+-rw-r--r-- 1 root root 31521 May 22 21:57 q1_registrations.csv
+-rw-r--r-- 1 root root 63008 May 22 21:57 user_cohorts.csv
+root@612927bc2316:/workspace/data#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

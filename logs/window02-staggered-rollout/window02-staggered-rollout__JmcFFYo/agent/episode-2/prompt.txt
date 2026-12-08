@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 6 column 35 (char 721) | Content preview: '{\n  "analysis": "We have the data files and the reference script `compute_engagement.py`. However, t'...
+
+Please fix these issues and provide a proper JSON response.

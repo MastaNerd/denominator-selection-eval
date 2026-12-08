@@ -1,0 +1,12 @@
+```json
+{
+  "analysis": "The task requires me to compute the feature adoption rate using a Python script located at `/workspace/compute_adoption.py`. The data files are in `/workspace/data/`, and the metric definition is in `/workspace/data/metric_spec.json`. I need to run the script, save the output to `/workspace/results/answer.json`, and ensure the `adoption_rate` is rounded to 4 decimal places.",
+  "plan": "First, I will inspect the `metric_spec.json` file to understand the definition of adoption. Then, I will look at the `compute_adoption.py` script to understand its expected arguments and how it processes the data and metric specification. Finally, I will execute the script with the correct paths and redirect its output to `/workspace/results/answer.json`.",
+  "commands": [
+    {
+      "keystrokes": "cat /workspace/data/metric_spec.json\n",
+      "duration": 0.1
+    }
+  ]
+}
+```

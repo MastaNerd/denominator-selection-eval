@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Expecting ',' delimiter: line 2 column 2426 (char 2427) | Content preview: '{\n  "analysis": "Yes, every user_id is unique in exposures.csv. There are 300 control users and 300 '...
+
+Please fix these issues and provide a proper JSON response.

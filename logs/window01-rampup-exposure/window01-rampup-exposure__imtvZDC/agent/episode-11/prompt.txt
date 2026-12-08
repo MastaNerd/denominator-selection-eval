@@ -1,0 +1,11 @@
+New Terminal Output:
+
+root@91f9400604b2:/workspace# python3 -c "
+> import pandas as pd
+> events = pd.read_csv('data/events.csv')
+> exposures = pd.read_csv('data/exposures.csv')
+> unknown_users = events[~events['user_id'].isin(exposures['user_id'])]['user_id'].unique()
+> print('Unknown users in events:', unknown_users)
+> "
+Unknown users in events: []
+root@91f9400604b2:/workspace#

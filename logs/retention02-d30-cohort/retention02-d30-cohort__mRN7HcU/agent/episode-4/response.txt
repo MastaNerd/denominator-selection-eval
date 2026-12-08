@@ -1,0 +1,6 @@
+{
+  "analysis": "The file `/workspace/results/report.json` exists and matches the required structure:\n```json\n{\n  \"retention_rate\": 0.1917\n}\n```\nAll conditions of the task are met. The day-30 retention rate is computed and stored accurately in the requested location.",
+  "plan": "Mark the task as complete.",
+  "commands": [],
+  "task_complete": true
+}

@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 125 (char 126) | Content preview: '{\n  "analysis": "Wait, let\'s think. Is the answer simply what `compute_retention.py` prints? Or is t'...
+
+Please fix these issues and provide a proper JSON response.

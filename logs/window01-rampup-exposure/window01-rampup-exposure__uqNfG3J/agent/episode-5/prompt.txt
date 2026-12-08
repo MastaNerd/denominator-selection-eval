@@ -1,0 +1,54 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# cat << 'EOF' > /workspace/analyze.py
+> import pandas as pd
+>
+> exp = pd.read_csv('/workspace/data/exposures.csv')
+> ev = pd.read_csv('/workspace/data/events.csv')
+>
+> print("Exposures columns:", exp.columns.tolist())
+> print("Events columns:", ev.columns.tolist())
+>
+> m = ev.merge(exp, on='user_id', how='inner')
+> m['event_time'] = pd.to_datetime(m['event_time'])
+> m['exposure_start'] = pd.to_datetime(m['exposure_start'])
+> m['exposure_end'] = pd.to_datetime(m['exposure_end'])
+>
+> # exposure_end is inclusive of the whole date, so we can check if event_time.dt.date is <= exposure_end.dt.date
+> m['in_window'] = (m['event_time'].dt.date >= m['exposure_start'].dt.date) & (m['event_time'].dt.date <= m['exposure_end'].dt.date)
+> print("In exposure window count:")
+> print(m['in_window'].value_counts())
+>
+> # Let's count events in the window by variant
+> m_in = m[m['in_window']]
+> counts_in = m_in.groupby('variant').size()
+> print("In-window events by variant:\n", counts_in)
+>
+> n_users = exp.groupby('variant')['user_id'].count()
+> print("Users by variant:\n", n_users)
+>
+> # Let's see if there are events before or after the exposure period
+> print("Before exposure count:", (m['event_time'].dt.date < m['exposure_start'].dt.date).sum())
+> print("After exposure count:", (m['event_time'].dt.date > m['exposure_end'].dt.date).sum())
+>
+> EOF
+root@3a9b605abe37:/workspace# python3 /workspace/analyze.py
+Exposures columns: ['user_id', 'variant', 'exposure_start', 'exposure_end']
+Events columns: ['user_id', 'event_time', 'event_type']
+In exposure window count:
+in_window
+True    14873
+Name: count, dtype: int64
+In-window events by variant:
+ variant
+control      9031
+treatment    5842
+dtype: int64
+Users by variant:
+ variant
+control      300
+treatment    300
+Name: user_id, dtype: int64
+Before exposure count: 0
+After exposure count: 0
+root@3a9b605abe37:/workspace#

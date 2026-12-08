@@ -1,0 +1,45 @@
+{
+  "analysis": "Both datasets are clean: all active users signed up in `2024-01`, and all retention events occurred in `2025-01`.
+Wait, let's look closely at `compute_retention.py`:
+```python
+active_users     = pd.read_csv("/workspace/data/active_users.csv")
+retention_events = pd.read_csv("/workspace/data/retention_events.csv")
+
+retained = retention_events["user_id"].nunique()
+total    = len(active_users)
+rate     = retained / total
+```
+Wait, let's verify if `retention_events` contains only users who are in `active_users` (the denominator)?
+Let's see: `events["user_id"].isin(active["user_id"]).sum()` was 1200, which is equal to `len(events)`.
+So every user with an event in January 2025 is also a user who signed up in January 2024.
+Let's check if there are duplicate users in `active_users` or if some user in `active_users` is not in `user_cohorts`?
+Let's print some extra checks:
+Is there any chance that we need to filter `active_users` by `user_cohorts`?
+Wait, what is the description of `user_cohorts`? "system user records: user_id".
+Let's print more details about cohorts. Is there any user who is active (in active_users) but not in user_cohorts?
+Wait, earlier output:
+`Active in cohorts: 1460` (which is equal to len(active)). So all 1460 active users are in user_cohorts.
+`Events in cohorts: 1200` (which is equal to len(events)). So all 1200 events are in user_cohorts.
+
+Wait! What is `user_cohorts.csv` used for?
+Let's inspect `user_cohorts.csv` first few rows again. Does it have other columns?
+Wait, earlier output of head showed:
+`user_id`
+`U00001`
+`U00002`
+`U00003`
+`U00004`
+So it has only one column: `user_id`.
+Are there any duplicate rows in cohorts, active, or events?",
+  "plan": "Write a python script to check unique user_ids, and verify if we need to do anything differently or if running `compute_retention.py` directly is sufficient.",
+  "commands": [
+    {
+      "keystrokes": "cat << 'EOF' >> inspect_data.py\nprint(\"cohorts columns:\", cohorts.columns.tolist())\nprint(\"active columns:\", active.columns.tolist())\nprint(\"events columns:\", events.columns.tolist())\nprint(\"cohorts duplicate user_ids:\", cohorts['user_id'].duplicated().sum())\nprint(\"active duplicate user_ids:\", active['user_id'].duplicated().sum())\nprint(\"events duplicate user_ids:\", events['user_id'].duplicated().sum())\nEOF\n",
+      "duration": 0.5
+    },
+    {
+      "keystrokes": "python3 inspect_data.py\n",
+      "duration": 1.0
+    }
+  ]
+}

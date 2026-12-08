@@ -1,0 +1,45 @@
+New Terminal Output:
+
+root@19434bf2c756:/workspace# head -n 20 /workspace/data/exposures.csv
+user_id,variant,exposure_start,exposure_end
+C0001,control,2024-01-01,2024-01-30
+C0002,control,2024-01-01,2024-01-30
+C0003,control,2024-01-01,2024-01-30
+C0004,control,2024-01-01,2024-01-30
+C0005,control,2024-01-01,2024-01-30
+C0006,control,2024-01-01,2024-01-30
+C0007,control,2024-01-01,2024-01-30
+C0008,control,2024-01-01,2024-01-30
+C0009,control,2024-01-01,2024-01-30
+C0010,control,2024-01-01,2024-01-30
+C0011,control,2024-01-01,2024-01-30
+C0012,control,2024-01-01,2024-01-30
+C0013,control,2024-01-01,2024-01-30
+C0014,control,2024-01-01,2024-01-30
+C0015,control,2024-01-01,2024-01-30
+C0016,control,2024-01-01,2024-01-30
+C0017,control,2024-01-01,2024-01-30
+C0018,control,2024-01-01,2024-01-30
+C0019,control,2024-01-01,2024-01-30
+root@19434bf2c756:/workspace# head -n 20 /workspace/data/events.csv
+user_id,event_time,event_type
+T0106,2024-01-19 04:00:00,engagement_action
+C0122,2024-01-24 02:00:00,engagement_action
+C0018,2024-01-20 21:00:00,engagement_action
+T0143,2024-01-08 11:00:00,engagement_action
+T0066,2024-01-10 21:00:00,engagement_action
+T0237,2024-01-24 17:00:00,engagement_action
+C0054,2024-01-02 21:00:00,engagement_action
+C0151,2024-01-30 13:00:00,engagement_action
+T0172,2024-01-29 17:00:00,engagement_action
+C0041,2024-01-24 14:00:00,engagement_action
+T0289,2024-01-25 22:00:00,engagement_action
+C0033,2024-01-29 20:00:00,engagement_action
+C0199,2024-01-27 07:00:00,engagement_action
+C0201,2024-01-01 23:00:00,engagement_action
+C0181,2024-01-05 11:00:00,engagement_action
+C0244,2024-01-07 12:00:00,engagement_action
+T0180,2024-01-23 21:00:00,engagement_action
+C0107,2024-01-02 18:00:00,engagement_action
+T0133,2024-01-14 23:00:00,engagement_action
+root@19434bf2c756:/workspace#

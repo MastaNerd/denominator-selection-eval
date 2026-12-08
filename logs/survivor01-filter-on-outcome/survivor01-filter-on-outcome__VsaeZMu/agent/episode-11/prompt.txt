@@ -1,0 +1,4 @@
+Previous response had parsing errors:
+ERROR: Invalid JSON: Invalid control character at: line 2 column 226 (char 227) | Content preview: '{\n  "analysis": "The columns in each CSV are indeed exactly as we saw: user_cohorts has only user_id'...
+
+Please fix these issues and provide a proper JSON response.

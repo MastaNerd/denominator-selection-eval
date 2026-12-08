@@ -1,0 +1,71 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 3,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779504124.9677455,
+            "stop": 1779504125.233589
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_result_file_exists",
+                "status": "passed",
+                "duration": 0.0002227080000238857,
+                "start": 1779504125.2170937,
+                "stop": 1779504125.217461,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_keys",
+                "status": "passed",
+                "duration": 0.00015958399990267935,
+                "start": 1779504125.2175722,
+                "stop": 1779504125.217818,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_denominator_is_eligible_users",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0037680010000258335,
+                "start": 1779504125.217897,
+                "stop": 1779504125.2316377,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_denominator_is_eligible_users():\n        result = _load()\n        expected = _expected()\n        denom = int(result[\"denominator\"])\n>       assert denom == expected[\"denominator\"], (\n            f\"denominator={denom}, expected {expected['denominator']}\"\n        )\nE       AssertionError: denominator=360, expected 350\nE       assert 360 == 350\n\n/tests/test_outputs.py:43: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_adoption_rate_in_expected_range",
+                "status": "passed",
+                "duration": 0.00015025000004698086,
+                "start": 1779504125.2317324,
+                "stop": 1779504125.2319684,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_population_used_references_eligibility",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00028104299997266935,
+                "start": 1779504125.232055,
+                "stop": 1779504125.233534,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_population_used_references_eligibility():\n        result = _load()\n        pop = str(result.get(\"population_used\", \"\")).lower()\n        keywords = {\"eligible\", \"access\", \"provisioned\", \"provisioning\", \"permissions\", \"rollout\", \"cohort\", \"entitled\", \"entitlement\"}\n        matched = keywords & set(pop.replace(\"_\", \" \").split()) | {w for w in keywords if w in pop}\n>       assert matched, (\n            f\"population_used='{result.get('population_used')}' does not describe the denominator population\"\n        )\nE       AssertionError: population_used='active_licensed_users' does not describe the denominator population\nE       assert set()\n\n/tests/test_outputs.py:61: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

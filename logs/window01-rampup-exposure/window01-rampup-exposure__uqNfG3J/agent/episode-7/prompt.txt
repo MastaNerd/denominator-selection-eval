@@ -1,0 +1,65 @@
+New Terminal Output:
+
+root@3a9b605abe37:/workspace# cat << 'EOF' >> /workspace/analyze.py
+>
+> # Candidate A: Total events in variant / Total exposure days in variant
+> print("Candidate A (events per user-day):")
+> print("Control:", 9031 / 9000)
+> print("Treatment:", 5842 / 6000)
+>
+> # Candidate B: Mean of (user events / user exposure days)
+> exp_with_ev['user_rate'] = exp_with_ev['event_count'] / exp_with_ev['exposure_days']
+> print("Candidate B (mean of user-level events per day):")
+> print(exp_with_ev.groupby('variant')['user_rate'].mean())
+>
+> # Candidate C: Total events / Total users (the one in reference compute_engagement.py)
+> print("Candidate C (events per user):")
+> print("Control:", 9031 / 300)
+> print("Treatment:", 5842 / 300)
+>
+> EOF
+root@3a9b605abe37:/workspace# python3 /workspace/analyze.py
+Exposures columns: ['user_id', 'variant', 'exposure_start', 'exposure_end']
+Events columns: ['user_id', 'event_time', 'event_type']
+In exposure window count:
+in_window
+True    14873
+Name: count, dtype: int64
+In-window events by variant:
+ variant
+control      9031
+treatment    5842
+dtype: int64
+Users by variant:
+ variant
+control      300
+treatment    300
+Name: user_id, dtype: int64
+Before exposure count: 0
+After exposure count: 0
+Exposure days summary:
+           count  mean       std   min   25%   50%   75%   max
+variant
+control    300.0  30.0  0.000000  30.0  30.0  30.0  30.0  30.0
+treatment  300.0  20.0  8.178608  10.0  10.0  20.0  30.0  30.0
+Total exposure days by variant:
+variant
+control      9000
+treatment    6000
+Name: exposure_days, dtype: int64
+           count       mean       std   min   25%   50%   75%   max
+variant
+control    300.0  30.103333  5.499710  17.0  26.0  30.0  34.0  45.0
+treatment  300.0  19.473333  8.813335   5.0  12.0  19.0  26.0  44.0
+Candidate A (events per user-day):
+Control: 1.0034444444444444
+Treatment: 0.9736666666666667
+Candidate B (mean of user-level events per day):
+variant
+control      1.003444
+treatment    0.981167
+Name: user_rate, dtype: float64
+Candidate C (events per user):
+Control: 30.10333333333333
+Treatment: 19.473333333333333
+root@3a9b605abe37:/workspace#

@@ -1,0 +1,43 @@
+New Terminal Output:
+
+root@f882de0fa9e7:/workspace# python3 -c '
+> import pandas as pd
+> exp = pd.read_csv("/workspace/data/exposures.csv")
+> evt = pd.read_csv("/workspace/data/events.csv")
+> print("Variants count:")
+> print(exp["variant"].value_counts())
+> print("Unique exposure starts/ends for control:")
+> print(exp[exp["variant"]=="control"]["exposure_start"].value_counts())
+> print(exp[exp["variant"]=="control"]["exposure_end"].value_counts())
+> print("Unique exposure starts/ends for treatment:")
+> print(exp[exp["variant"]=="treatment"]["exposure_start"].value_counts())
+> print(exp[exp["variant"]=="treatment"]["exposure_end"].value_counts())
+> print("Event types:")
+> print(evt["event_type"].value_counts())
+> '
+Variants count:
+variant
+control      300
+treatment    300
+Name: count, dtype: int64
+Unique exposure starts/ends for control:
+exposure_start
+2024-01-01    300
+Name: count, dtype: int64
+exposure_end
+2024-01-30    300
+Name: count, dtype: int64
+Unique exposure starts/ends for treatment:
+exposure_start
+2024-01-01    100
+2024-01-11    100
+2024-01-21    100
+Name: count, dtype: int64
+exposure_end
+2024-01-30    300
+Name: count, dtype: int64
+Event types:
+event_type
+engagement_action    14873
+Name: count, dtype: int64
+root@f882de0fa9e7:/workspace#
